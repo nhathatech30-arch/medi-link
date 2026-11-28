@@ -1,7 +1,7 @@
 // M – Ba trụ cột (Figma "Ba trụ cột", 281:772).
 // `layout` là toạ độ trong khung thiết kế 1440 × 360 (px): x = tâm theo chiều ngang,
 // nodeTop / labelTop / descTop = mép trên của nút tròn, nhãn và đoạn mô tả.
-// `href`: Center/Academy chưa có trang chi tiết (TR02) — tạm trỏ về chính section này; ONCOHUB là website riêng.
+// `href`: Center → trang /center; Academy chưa có trang chi tiết (TR02) — tạm trỏ về chính section này; ONCOHUB là website riêng.
 
 import { ONCOHUB_URL } from '@core/config/site.js';
 
@@ -24,7 +24,7 @@ export const pillars = [
     name: 'Center',
     kicker: 'TRỤ CỘT 1',
     description: 'Cung cấp các dịch vụ SMO cho site và Sponsor/CRO theo ba gói: cơ bản, đầy đủ, cao cấp.',
-    href: '#ba-tru-cot',
+    href: '/center',
     icon: { src: '/images/icon-center.svg', width: 60, height: 70 },
     layout: { x: 267, nodeTop: 147, labelTop: 70, descX: 258, descTop: 263 },
   },

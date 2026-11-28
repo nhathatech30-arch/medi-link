@@ -1,0 +1,246 @@
+@use '../../../core/styles/functions' as *;
+
+// ---------- Hero trang Center (Figma 281:1827) ----------
+// Cao 378: padding 72 trên/dưới; tiêu đề, mô tả, nút cách nhau 22. Ribbon 1440 × 560 neo ở mép trên.
+.ml-center-hero {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  padding-top: sz(72);
+  padding-bottom: sz(72);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(56);
+  }
+}
+
+.ml-center-hero__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: max(100%, #{sz(1440)});
+  height: sz(560);
+  max-width: none;
+  pointer-events: none;
+}
+
+.ml-center-hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: sz(22);
+}
+
+.ml-center-hero__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(50);
+  font-weight: 700;
+  line-height: 1.2;
+
+  @media (max-width: 991.98px) {
+    font-size: sz(40);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(32);
+  }
+}
+
+.ml-center-hero__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(18);
+  line-height: 1.61; // 29/18
+
+  @media (max-width: 575.98px) {
+    font-size: sz(16);
+  }
+}
+
+// Nút "Yêu cầu báo giá  →": chữ 14, mũi tên cách 2 khoảng trắng.
+.ml-center-hero__cta {
+  --bs-btn-font-size: #{sz(14)};
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+// ---------- Mười hai nhóm dịch vụ SMO (Figma 281:1856) ----------
+.ml-services {
+  position: relative;
+  overflow: hidden;
+  padding-top: sz(88);
+  padding-bottom: sz(88);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(56);
+  }
+}
+
+// Ảnh nền phủ lớp xanh nhạt 88%.
+.ml-services__bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(229, 239, 244, 0.88);
+  }
+}
+
+.ml-services__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: sz(48);
+
+  @media (max-width: 575.98px) {
+    gap: sz(32);
+  }
+}
+
+.ml-services__heading {
+  display: flex;
+  flex-direction: column;
+  gap: sz(14);
+  text-align: center;
+}
+
+.ml-services__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(42);
+  font-weight: 700;
+  line-height: 1.25;
+
+  @media (max-width: 575.98px) {
+    font-size: sz(32);
+  }
+}
+
+.ml-services__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(17);
+  line-height: 1.53; // 26/17
+}
+
+// Lưới 3 cột, mọi thẻ cao bằng nhau (bằng thẻ cao nhất); nội dung căn giữa theo chiều dọc.
+.ml-services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: sz(24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+    gap: sz(16);
+  }
+}
+
+// Thẻ dịch vụ – State=Default; :hover → State=Hover (Figma 243:20).
+.ml-service-card {
+  display: flex;
+  align-items: center;
+  gap: sz(18);
+  padding: sz(22) sz(20) sz(22) sz(22);
+  background: #fff;
+  border: 2px solid var(--ml-primary);
+  border-radius: sz(20);
+  filter: drop-shadow(0 sz(10) sz(14) rgba(22, 78, 112, 0.12));
+  transition: background-color 0.2s ease;
+
+  * {
+    transition: inherit;
+    transition-property: background-color, color;
+  }
+
+  &:hover {
+    background: var(--ml-primary);
+
+    .ml-service-card__icon {
+      background: var(--ml-experts-accent);
+    }
+
+    .ml-service-card__number {
+      color: var(--ml-experts-accent);
+    }
+
+    .ml-service-card__title {
+      color: #fff;
+    }
+
+    .ml-service-card__desc {
+      color: var(--ml-on-dark-muted);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    * {
+      transition: none;
+    }
+  }
+}
+
+.ml-service-card__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: sz(64);
+  height: sz(64);
+  background: var(--ml-surface-blue);
+  border-radius: 50%;
+
+  img {
+    display: block;
+    width: sz(28);
+    height: sz(28);
+  }
+}
+
+.ml-service-card__body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: sz(4);
+  line-height: 1.4;
+}
+
+.ml-service-card__number {
+  color: var(--ml-primary);
+  font-size: sz(13);
+  font-weight: 700;
+}
+
+.ml-service-card__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(17);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ml-service-card__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(13);
+}

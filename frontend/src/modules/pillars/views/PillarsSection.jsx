@@ -1,5 +1,5 @@
 // Figma: "Ba trụ cột" (281:772)
-import { linkProps } from '@core/ui/linkProps.js';
+import SmartLink from '@core/ui/SmartLink.jsx';
 import { usePillars } from '../controllers/usePillars.js';
 import './pillars.scss';
 
@@ -29,13 +29,13 @@ export default function PillarsSection() {
         {items.map((p) => (
           <div className="ml-pillar" key={p.id} style={p.style}>
             <h3 className="ml-pillar__heading">
-              <a className="ml-pillar__label" {...linkProps(p.href)}>
+              <SmartLink className="ml-pillar__label" href={p.href}>
                 {p.name}
-              </a>
+              </SmartLink>
             </h3>
-            <a className="ml-pillar__node" {...linkProps(p.href)} tabIndex={-1} aria-hidden="true">
+            <SmartLink className="ml-pillar__node" href={p.href} tabIndex={-1} aria-hidden="true">
               <img src={p.icon.src} alt="" width={p.icon.width} height={p.icon.height} />
-            </a>
+            </SmartLink>
             <div className="ml-pillar__desc">
               <p className="ml-pillar__kicker">{p.kicker}</p>
               <p className="ml-pillar__text">{p.description}</p>

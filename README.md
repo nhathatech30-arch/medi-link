@@ -37,6 +37,7 @@ frontend/src/
 |---|---|
 | `about` | Trang chủ: Hero, Về chúng tôi. Trang Về MEDI-LINK: Hero, Trích dẫn người sáng lập (`portrait` trong `models/aboutPage.model.js`), Sứ mệnh – Tầm nhìn |
 | `media` | Khối media lớn: `home` (video trang chủ), `about` (ảnh banner trang Về) trong `models/media.model.js` — điền `youtubeId`, `src` hoặc `image`; để `null` thì hiện khung chờ |
+| `center` | Trang Center (SMO): Hero, 12 dịch vụ SMO — danh sách dịch vụ trong `models/center.model.js` (`description` không bắt buộc) |
 | `experts` | Đội ngũ chuyên gia (trang Về) — danh sách trong `models/experts.model.js` (`photo: null` = khung chờ) |
 | `events` | "Các sự kiện về MEDI-LINK" — danh sách sự kiện trong `models/events.model.js` (`image: null` = khung chờ) |
 | `pillars` | Ba trụ cột (Center · Academy · ONCOHUB) trên đường sóng |
@@ -51,6 +52,7 @@ Trang (route trong `src/App.jsx`, ghép module trong `src/pages/`):
 |---|---|---|
 | `/` | Trang chủ | TR01 · Trang chủ (281:463) |
 | `/ve-medi-link` | Về MEDI-LINK | TR01.2 · Về MEDI - LINK (281:1299) |
+| `/center` | Center (SMO) | TR02 · Center (281:1815) |
 
 Link nội bộ trong dữ liệu viết dạng đường dẫn (`/ve-medi-link`, `/#lien-he`) và hiển thị qua `core/ui/SmartLink.jsx`;
 `core/layout/ScrollManager.jsx` cuộn tới section theo `#` hoặc lên đầu khi đổi trang. Khi đưa lên hosting,
