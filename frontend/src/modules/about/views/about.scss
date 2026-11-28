@@ -4,7 +4,7 @@
 .ml-hero {
   background-color: #fff;
   background-size: cover;
-  background-position: center;
+  background-position: right center; // giữ line-art + lưới chấm ở bên phải khi màn hẹp
   background-repeat: no-repeat;
   padding-top: sz(72);
   padding-bottom: sz(72);
@@ -12,12 +12,14 @@
   @media (max-width: 991.98px) {
     padding-top: sz(48);
     padding-bottom: sz(56);
+    background-position: center;
   }
 }
 
 .ml-hero__inner {
   display: flex;
   align-items: center;
+  justify-content: space-between; // ảnh luôn sát lề phải như Figma
   gap: sz(112);
 
   @media (max-width: 1199.98px) {
@@ -34,6 +36,7 @@
 .ml-hero__copy {
   flex: 1 1 0;
   min-width: 0;
+  max-width: sz(660); // khối chữ Figma rộng 660 → tiêu đề xuống 3 dòng như thiết kế
   display: flex;
   flex-direction: column;
   gap: sz(26);

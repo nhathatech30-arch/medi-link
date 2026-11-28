@@ -36,6 +36,7 @@ frontend/src/
 | Module | Nội dung trên trang chủ |
 |---|---|
 | `about` | Hero, Về chúng tôi |
+| `media` | Video nổi bật dưới Hero — điền `youtubeId` hoặc `src` trong `models/media.model.js`, để `null` thì hiện khung chờ |
 | `pillars` | Ba trụ cột (Center · Academy · ONCOHUB) trên đường sóng |
 | `network` | Mô hình Hub – Spoke |
 | `contact` | Form liên hệ (validate phía client; gửi đi đang giả lập, chờ API) |

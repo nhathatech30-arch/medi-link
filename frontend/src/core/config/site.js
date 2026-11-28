@@ -7,8 +7,11 @@ export const ONCOHUB_URL = 'https://oncohub.medilinkvn.com/';
 
 export const brand = {
   name: 'MediLink',
-  // Logo chữ 2 màu: "Medi" xanh thương hiệu, "Link" vàng (#FDC159).
-  nameParts: [{ text: 'Medi' }, { text: 'Link', tone: 'gold' }],
+  // Logo chữ 2 màu (Figma 281:467): "Medi-" xanh lá #5C947C, "Link" vàng #F0B030.
+  nameParts: [
+    { text: 'Medi-', tone: 'green' },
+    { text: 'Link', tone: 'gold' },
+  ],
   fullName: 'MediLink SMO',
   tagline: 'Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư',
   logo: '/images/logo-lotus.png',
@@ -16,7 +19,7 @@ export const brand = {
 
 // Mục có `children` hiển thị thành dropdown (Figma "Nav · 3 trụ cột (dropdown)", 327:163).
 export const mainNav = [
-  { label: 'Giới thiệu', href: '#gioi-thieu' },
+  { label: 'Trang chủ', href: '#top' },
   {
     label: '3 trụ cột',
     children: [

@@ -10,8 +10,8 @@ export default function HeroSection() {
       <div className="ml-hero__inner section-inner">
         <div className="ml-hero__copy">
           <h1 className="ml-hero__title">
-            {hero.title.map((part) => (
-              <span key={part.text} className={part.accent ? 'text-accent' : undefined}>
+            {hero.title.map((part, i) => (
+              <span key={i} className={part.accent ? 'text-accent' : undefined}>
                 {part.text}
               </span>
             ))}

@@ -33,8 +33,11 @@ $ml-container: 1240px; // nội dung 1440 – 2 × 100px lề
   --ml-surface-soft: #{$ml-surface-soft};
   --ml-arch: #{$ml-arch};
   --ml-shadow-button: #{$ml-shadow-button};
-  --ml-header-height: #{sz(114)};
-  --ml-gold-logo: #fdc159;   // chữ "Link" trong logo
+  --ml-header-height: #{sz(92)};
+  --ml-logo-green: #5c947c;  // chữ "Medi-" trong logo
+  --ml-gold-logo: #f0b030;   // chữ "Link" trong logo
+  --ml-video-bg: #cfe0ea;    // khung video (Figma 351:2908)
+  --ml-video-label: #6b8da2; // chữ chờ "Video"
   --ml-border: #d9e8f0;      // viền dropdown
   --ml-muted-2: #667887;     // mô tả mục dropdown
 }

@@ -4,7 +4,9 @@
 export const hero = {
   title: [
     { text: 'Tổ chức hỗ trợ ' },
-    { text: 'nghiên cứu lâm sàng', accent: true },
+    { text: 'thử nghiệm', accent: true },
+    { text: ' ' },
+    { text: 'lâm sàng', accent: true },
     { text: ' độc lập về ung thư' },
   ],
   lead: 'Chúng tôi xây dựng đội ngũ hỗ trợ không phiền toái cho nghiên cứu của bạn.',

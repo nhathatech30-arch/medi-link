@@ -1,0 +1,68 @@
+@use '../../../core/styles/functions' as *;
+
+// Figma "Banner ảnh" (351:2905): cao 580 = 72 (trên) + 75 (tiêu đề) + 380 (khung) + 53 (dưới).
+.ml-video {
+  background: #fff;
+  padding-top: sz(72);
+  padding-bottom: sz(53);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(48);
+  }
+}
+
+.ml-video__title {
+  min-height: sz(75);
+  margin: 0;
+  color: var(--ml-primary);
+  font-size: sz(40);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+
+  @media (max-width: 991.98px) {
+    min-height: 0;
+    margin-bottom: sz(24);
+    font-size: sz(32);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(26);
+  }
+}
+
+.ml-video__frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1240 / 380;
+  min-height: sz(220);
+  overflow: hidden;
+  background: var(--ml-video-bg);
+  border-radius: sz(28);
+
+  iframe,
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+    object-fit: cover;
+  }
+
+  @media (max-width: 575.98px) {
+    border-radius: sz(20);
+  }
+}
+
+.ml-video__placeholder {
+  color: var(--ml-video-label);
+  font-size: sz(12);
+  font-weight: 600;
+  line-height: 1.4;
+}
