@@ -38,13 +38,14 @@ frontend/src/
 | `about` | Trang chủ: Hero, Về chúng tôi. Trang Về MEDI-LINK: Hero, Trích dẫn người sáng lập (`portrait` trong `models/aboutPage.model.js`), Sứ mệnh – Tầm nhìn |
 | `media` | Khối media lớn: `home` (video trang chủ), `about` (ảnh banner trang Về) trong `models/media.model.js` — điền `youtubeId`, `src` hoặc `image`; để `null` thì hiện khung chờ |
 | `center` | Trang Center (SMO): Hero, 12 dịch vụ SMO — danh sách dịch vụ trong `models/center.model.js` (`description` không bắt buộc) |
+| `academy` | Trang Academy: Hero, "Academy đào tạo những gì?" — 4 nhóm thẻ (Mục tiêu, Đối tượng, Khung chương trình, Lộ trình) trong `models/academy.model.js` |
 | `experts` | Đội ngũ chuyên gia (trang Về) — danh sách trong `models/experts.model.js` (`photo: null` = khung chờ) |
 | `events` | "Các sự kiện về MEDI-LINK" — danh sách sự kiện trong `models/events.model.js` (`image: null` = khung chờ) |
 | `pillars` | Ba trụ cột (Center · Academy · ONCOHUB) trên đường sóng |
 | `network` | Mô hình Hub – Spoke |
 | `contact` | Form liên hệ (validate phía client; gửi đi đang giả lập, chờ API) |
 
-Header/Footer nằm trong `core/layout`, menu và thông tin thương hiệu trong `core/config/site.js`.
+Hero các trang trụ cột (Center, Academy) dùng chung `core/ui/PageHero.jsx`. Header/Footer nằm trong `core/layout`, menu và thông tin thương hiệu trong `core/config/site.js`.
 
 Trang (route trong `src/App.jsx`, ghép module trong `src/pages/`):
 
@@ -53,6 +54,7 @@ Trang (route trong `src/App.jsx`, ghép module trong `src/pages/`):
 | `/` | Trang chủ | TR01 · Trang chủ (281:463) |
 | `/ve-medi-link` | Về MEDI-LINK | TR01.2 · Về MEDI - LINK (281:1299) |
 | `/center` | Center (SMO) | TR02 · Center (281:1815) |
+| `/academy` | Academy | TR02 · Academy (281:2099) |
 
 Link nội bộ trong dữ liệu viết dạng đường dẫn (`/ve-medi-link`, `/#lien-he`) và hiển thị qua `core/ui/SmartLink.jsx`;
 `core/layout/ScrollManager.jsx` cuộn tới section theo `#` hoặc lên đầu khi đổi trang. Khi đưa lên hosting,

@@ -1,7 +1,7 @@
 // M – Ba trụ cột (Figma "Ba trụ cột", 281:772).
 // `layout` là toạ độ trong khung thiết kế 1440 × 360 (px): x = tâm theo chiều ngang,
 // nodeTop / labelTop / descTop = mép trên của nút tròn, nhãn và đoạn mô tả.
-// `href`: Center → trang /center; Academy chưa có trang chi tiết (TR02) — tạm trỏ về chính section này; ONCOHUB là website riêng.
+// `href`: Center → trang /center; Academy → trang /academy; ONCOHUB là website riêng.
 
 import { ONCOHUB_URL } from '@core/config/site.js';
 
@@ -33,7 +33,7 @@ export const pillars = [
     name: 'Academy',
     kicker: 'TRỤ CỘT 2',
     description: 'Đào tạo điều phối viên nghiên cứu lâm sàng (CRC) và nhân sự nghiên cứu.',
-    href: '#ba-tru-cot',
+    href: '/academy',
     icon: { src: '/images/icon-academy.svg', width: 68, height: 74 },
     layout: { x: 740, nodeTop: 20, labelTop: 127, descX: 734, descTop: 213 },
   },

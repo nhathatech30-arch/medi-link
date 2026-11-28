@@ -1,0 +1,176 @@
+@use '../../../core/styles/functions' as *;
+
+// ---------- "Academy đào tạo những gì?" (Figma 281:2140) ----------
+// Cùng kiểu nền với "Mười hai nhóm dịch vụ SMO" trang Center: ảnh lab + lớp phủ xanh nhạt 88%,
+// padding 88/100, heading căn giữa, các khối cách nhau 48.
+.ml-curriculum {
+  position: relative;
+  overflow: hidden;
+  padding-top: sz(88);
+  padding-bottom: sz(88);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(56);
+  }
+}
+
+.ml-curriculum__bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(229, 239, 244, 0.88);
+  }
+}
+
+.ml-curriculum__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: sz(48);
+
+  @media (max-width: 575.98px) {
+    gap: sz(36);
+  }
+}
+
+.ml-curriculum__heading {
+  display: flex;
+  flex-direction: column;
+  gap: sz(14);
+  text-align: center;
+}
+
+.ml-curriculum__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(42);
+  font-weight: 700;
+  line-height: 1.25;
+
+  @media (max-width: 575.98px) {
+    font-size: sz(32);
+  }
+}
+
+.ml-curriculum__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(17);
+  line-height: 1.53; // 26/17
+}
+
+// Một nhóm: tiêu đề 28, mô tả 16 (không bắt buộc), hàng thẻ — cách nhau 20.
+.ml-curriculum__group {
+  display: flex;
+  flex-direction: column;
+  gap: sz(20);
+  line-height: 1.4;
+}
+
+.ml-curriculum__group-title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(28);
+  font-weight: 700;
+  line-height: 1.4;
+
+  @media (max-width: 575.98px) {
+    font-size: sz(24);
+  }
+}
+
+.ml-curriculum__group-desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(16);
+}
+
+// Hàng thẻ 3 hoặc 4 cột, gap 24; thẻ trong cùng hàng cao bằng nhau.
+.ml-curriculum__grid {
+  display: grid;
+  align-items: stretch;
+  gap: sz(24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 991.98px) {
+    &--3,
+    &--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    &--3,
+    &--4 {
+      grid-template-columns: 1fr;
+    }
+
+    gap: sz(16);
+  }
+}
+
+// Thẻ: bo 16, viền 1.5 xanh thương hiệu, padding 24; nhãn 13, tiêu đề 20, mô tả 15, cách nhau 8.
+.ml-academy-card {
+  display: flex;
+  flex-direction: column;
+  gap: sz(8);
+  padding: sz(24);
+  background: #fff;
+  border: 1.5px solid var(--ml-primary);
+  border-radius: sz(16);
+  line-height: 1.4;
+
+  // "Mục tiêu của Academy": nền xanh đậm.
+  &--dark {
+    background: var(--ml-primary);
+
+    .ml-academy-card__label {
+      color: var(--ml-academy-number);
+    }
+
+    .ml-academy-card__title {
+      color: #fff;
+    }
+
+    .ml-academy-card__desc {
+      color: var(--ml-on-dark-soft);
+    }
+  }
+}
+
+.ml-academy-card__label {
+  color: var(--ml-event-meta); // #8a6a1e – cùng màu nhãn vàng nâu trên nền sáng
+  font-size: sz(13);
+  font-weight: 600;
+}
+
+.ml-academy-card__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(20);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ml-academy-card__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(15);
+}

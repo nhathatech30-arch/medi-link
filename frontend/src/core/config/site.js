@@ -1,5 +1,5 @@
 // Thông tin thương hiệu + menu dùng chung cho Header/Footer (Figma page "Medilink", frame 281:463).
-// Các liên kết trỏ tới id section trên trang chủ; khi có trang riêng (TR02 Academy, Đối tác…)
+// Các liên kết trỏ tới id section trên trang chủ; khi có trang riêng (Đối tác…)
 // thì đổi `href` sang đường dẫn route.
 
 // Trang cộng đồng ONCOHUB (trụ cột 3 / Community) — website riêng.
@@ -24,7 +24,7 @@ export const mainNav = [
     label: '3 trụ cột',
     children: [
       { label: 'Center (SMO)', description: 'Trung tâm vận hành nghiên cứu', href: '/center' },
-      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '/#ba-tru-cot' },
+      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '/academy' },
       { label: 'Community', description: 'Cộng đồng bệnh nhân và chuyên gia', href: ONCOHUB_URL },
     ],
   },
@@ -40,7 +40,7 @@ export const footerNav = {
   links: [
     { label: 'Giới thiệu', href: '/#gioi-thieu' },
     { label: 'Center', href: '/center' },
-    { label: 'Academy', href: '/#ba-tru-cot' },
+    { label: 'Academy', href: '/academy' },
     { label: 'Community', href: ONCOHUB_URL },
     { label: 'Đối tác', href: '/#doi-tac' },
     { label: 'Tin tức và Tài liệu', href: '#' },

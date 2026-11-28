@@ -1,0 +1,28 @@
+// Hero dùng chung cho các trang trụ cột (Center, Academy): tiêu đề nhiều đoạn (đoạn `accent` tô màu nhấn),
+// mô tả, nút CTA và ribbon nền. Nội dung lấy từ model của từng module.
+import SmartLink from './SmartLink.jsx';
+import './pageHero.scss';
+
+export default function PageHero({ title, description, cta, background }) {
+  return (
+    <section id="top" className="ml-page-hero section-x">
+      <img className="ml-page-hero__bg" src={background} alt="" aria-hidden="true" />
+      <div className="ml-page-hero__inner section-inner">
+        <h1 className="ml-page-hero__title">
+          {title.map((part, i) => (
+            <span key={i} className={part.accent ? 'text-accent' : undefined}>
+              {part.text}
+            </span>
+          ))}
+        </h1>
+        <p className="ml-page-hero__desc">{description}</p>
+        {cta && (
+          <SmartLink className="btn btn-ml ml-page-hero__cta" href={cta.href}>
+            {cta.label}
+            <span aria-hidden="true">→</span>
+          </SmartLink>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,69 @@
+@use '../styles/functions' as *;
+
+// Hero dùng chung cho các trang trụ cột: Center (Figma 281:1827), Academy (281:2111).
+// Cao 378: padding 72 trên/dưới; tiêu đề, mô tả, nút cách nhau 22. Ribbon 1440 × 560 neo ở mép trên.
+.ml-page-hero {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  padding-top: sz(72);
+  padding-bottom: sz(72);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(56);
+  }
+}
+
+.ml-page-hero__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: max(100%, #{sz(1440)});
+  height: sz(560);
+  max-width: none;
+  pointer-events: none;
+}
+
+.ml-page-hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: sz(22);
+}
+
+.ml-page-hero__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(50);
+  font-weight: 700;
+  line-height: 1.2;
+
+  @media (max-width: 991.98px) {
+    font-size: sz(40);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(32);
+  }
+}
+
+.ml-page-hero__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(18);
+  line-height: 1.61; // 29/18
+
+  @media (max-width: 575.98px) {
+    font-size: sz(16);
+  }
+}
+
+// Nút CTA ("Yêu cầu báo giá  →", "Đăng ký tư vấn  →"): chữ 14, mũi tên cách 2 khoảng trắng.
+.ml-page-hero__cta {
+  --bs-btn-font-size: #{sz(14)};
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
