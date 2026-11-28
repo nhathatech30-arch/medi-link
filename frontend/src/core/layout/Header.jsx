@@ -1,6 +1,7 @@
 // Figma: "Header" (281:464)
 import { useState } from 'react';
 import { brand, mainNav, headerCta } from '@core/config/site.js';
+import BrandLogo from '@core/ui/BrandLogo.jsx';
 import NavDropdown from './NavDropdown.jsx';
 
 export default function Header() {
@@ -11,16 +12,7 @@ export default function Header() {
     <header className="ml-header sticky-top">
       <nav className="ml-header__bar navbar navbar-expand-lg" aria-label="Điều hướng chính">
         <a className="ml-header__brand navbar-brand" href="#top" onClick={close} aria-label={brand.name}>
-          <span className="ml-header__logo">
-            <img src={brand.logo} alt="" width="52" height="52" />
-          </span>
-          <span className="ml-header__wordmark">
-            {brand.nameParts.map((part) => (
-              <span key={part.text} className={part.tone ? `is-${part.tone}` : undefined}>
-                {part.text}
-              </span>
-            ))}
-          </span>
+          <BrandLogo />
         </a>
 
         <button

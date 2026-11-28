@@ -62,7 +62,7 @@ export default function ContactSection() {
           </button>
 
           <p className="ml-contact__status" role="status" aria-live="polite">
-            {status === 'sent' && 'Cảm ơn bạn! MediLink đã nhận được thông tin và sẽ liên hệ lại sớm.'}
+            {status === 'sent' && 'Cảm ơn bạn! MEDI-LINK đã nhận được thông tin và sẽ liên hệ lại sớm.'}
             {status === 'error' && 'Gửi chưa thành công, vui lòng thử lại.'}
           </p>
         </form>

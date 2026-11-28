@@ -21,56 +21,11 @@
   }
 }
 
+// Logo: xem core/ui/BrandLogo.jsx + brandLogo.scss.
 .ml-header__brand {
   display: flex;
-  align-items: center;
-  gap: sz(10);
   margin: 0;
   padding: 0;
-}
-
-// Ảnh hoa sen 52 × 52, vùng cắt theo Figma (281:466).
-.ml-header__logo {
-  position: relative;
-  flex: none;
-  width: sz(52);
-  height: sz(52);
-  overflow: hidden;
-
-  img {
-    position: absolute;
-    left: -2.93%;
-    top: -8.99%;
-    width: 105.85%;
-    height: 140.48%;
-    max-width: none;
-  }
-
-  @media (max-width: 575.98px) {
-    width: sz(44);
-    height: sz(44);
-  }
-}
-
-// Chữ logo 2 màu: "Medi-" xanh lá + "Link" vàng (Figma 281:467).
-.ml-header__wordmark {
-  color: var(--ml-primary);
-  font-size: sz(30);
-  font-weight: 700;
-  line-height: normal;
-  white-space: nowrap;
-
-  .is-green {
-    color: var(--ml-logo-green);
-  }
-
-  .is-gold {
-    color: var(--ml-gold-logo);
-  }
-
-  @media (max-width: 575.98px) {
-    font-size: sz(24);
-  }
 }
 
 .ml-header__nav {
@@ -245,22 +200,10 @@
   }
 }
 
+// Logo giống Header (hoa sen + "Medi-Link"), không còn khung trắng.
 .ml-footer__logo {
   display: inline-flex;
-  padding: sz(8);
-  background: #fff;
-  border-radius: sz(16);
-
-  img {
-    width: sz(64);
-    height: sz(64);
-    object-fit: contain;
-  }
-}
-
-.ml-footer__name {
-  font-size: sz(28);
-  font-weight: 700;
+  text-decoration: none;
 }
 
 .ml-footer__tagline {

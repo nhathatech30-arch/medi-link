@@ -9,11 +9,11 @@ export const DESIGN_WIDTH = 1440;
 
 export const pillarsSection = {
   title: [
-    { text: 'Ba trụ cột MediLink hướng đến và ' },
+    { text: 'Ba trụ cột MEDI-LINK hướng đến và ' },
     { text: 'đang thực hiện', accent: true },
   ],
   description:
-    'Từ dịch vụ hỗ trợ nghiên cứu, đào tạo nhân lực đến nâng cao nhận thức cộng đồng, MediLink triển khai đồng thời cả ba trụ cột.',
+    'Từ dịch vụ hỗ trợ nghiên cứu, đào tạo nhân lực đến nâng cao nhận thức cộng đồng, MEDI-LINK triển khai đồng thời cả ba trụ cột.',
   hint: '(click vào từng mục để xem chi tiết)',
   wave: '/images/pillars-wave.svg',
 };

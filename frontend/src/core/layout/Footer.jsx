@@ -1,5 +1,6 @@
 // Figma: "Footer" (281:1267)
 import { linkProps } from '@core/ui/linkProps.js';
+import BrandLogo from '@core/ui/BrandLogo.jsx';
 import { brand, footerNav, footerLegal, contactInfo, copyright } from '@core/config/site.js';
 
 function LinkList({ links }) {
@@ -20,10 +21,9 @@ export default function Footer() {
       <div className="section-inner">
         <div className="ml-footer__row">
           <div className="ml-footer__brand">
-            <span className="ml-footer__logo">
-              <img src={brand.logo} alt="" width="64" height="64" />
-            </span>
-            <p className="ml-footer__name">{brand.fullName}</p>
+            <a className="ml-footer__logo" href="#top" aria-label={brand.fullName}>
+              <BrandLogo tone="dark" />
+            </a>
             <p className="ml-footer__tagline">{brand.tagline}</p>
           </div>
 

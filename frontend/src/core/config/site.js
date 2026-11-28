@@ -6,13 +6,13 @@
 export const ONCOHUB_URL = 'https://oncohub.medilinkvn.com/';
 
 export const brand = {
-  name: 'MediLink',
+  name: 'MEDI-LINK',
   // Logo chữ 2 màu (Figma 281:467): "Medi-" xanh lá #5C947C, "Link" vàng #F0B030.
   nameParts: [
     { text: 'Medi-', tone: 'green' },
     { text: 'Link', tone: 'gold' },
   ],
-  fullName: 'MediLink SMO',
+  fullName: 'MEDI-LINK',
   tagline: 'Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư',
   logo: '/images/logo-lotus.png',
 };
@@ -29,7 +29,7 @@ export const mainNav = [
     ],
   },
   { label: 'Đối tác', href: '#doi-tac' },
-  { label: 'Về MediLink', href: '#ve-medilink' },
+  { label: 'Về MEDI-LINK', href: '#ve-medilink' },
 ];
 
 export const headerCta = { label: 'Liên hệ hợp tác', href: '#lien-he' };
@@ -62,4 +62,4 @@ export const contactInfo = {
 };
 
 export const copyright =
-  '© 2026 MediLink SMO – Công ty TNHH Đầu tư Y tế Medi - Link. Nội dung trên website mang tính thông tin, không thay thế tư vấn y khoa.';
+  '© 2026 MEDI-LINK – Công ty TNHH Đầu tư Y tế Medi - Link. Nội dung trên website mang tính thông tin, không thay thế tư vấn y khoa.';

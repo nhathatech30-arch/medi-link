@@ -2,7 +2,7 @@
 
 export const contactSection = {
   title: 'Liên hệ với chúng tôi',
-  subtitle: 'Đội ngũ MediLink luôn sẵn sàng lắng nghe và hỗ trợ bạn!',
+  subtitle: 'Đội ngũ MEDI-LINK luôn sẵn sàng lắng nghe và hỗ trợ bạn!',
   hint: 'Cho chúng tôi biết lĩnh vực nghiên cứu lâm sàng bạn quan tâm (nếu có).',
   submitLabel: 'Gửi',
   image: '/images/contact-visual.png',

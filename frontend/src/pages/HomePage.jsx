@@ -3,6 +3,7 @@
 import HeroSection from '@modules/about/views/HeroSection.jsx';
 import WhoWeAreSection from '@modules/about/views/WhoWeAreSection.jsx';
 import FeaturedVideoSection from '@modules/media/views/FeaturedVideoSection.jsx';
+import EventsSection from '@modules/events/views/EventsSection.jsx';
 import PillarsSection from '@modules/pillars/views/PillarsSection.jsx';
 import HubSpokeSection from '@modules/network/views/HubSpokeSection.jsx';
 import ContactSection from '@modules/contact/views/ContactSection.jsx';
@@ -12,6 +13,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <FeaturedVideoSection />
+      <EventsSection />
       <WhoWeAreSection />
       <PillarsSection />
       <HubSpokeSection />

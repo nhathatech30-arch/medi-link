@@ -1,0 +1,56 @@
+@use '../styles/functions' as *;
+
+// Logo (Figma 281:465): hoa sen 52 × 52 + chữ Bold 30, cách nhau 10.
+.ml-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: sz(10);
+}
+
+// Vùng cắt ảnh hoa sen theo Figma (281:466).
+.ml-logo__mark {
+  position: relative;
+  flex: none;
+  width: sz(52);
+  height: sz(52);
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    left: -2.93%;
+    top: -8.99%;
+    width: 105.85%;
+    height: 140.48%;
+    max-width: none;
+  }
+
+  @media (max-width: 575.98px) {
+    width: sz(44);
+    height: sz(44);
+  }
+}
+
+// "Medi-" xanh lá + "Link" vàng (Figma 281:467).
+.ml-logo__wordmark {
+  font-size: sz(30);
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+
+  .is-green {
+    color: var(--ml-logo-green);
+  }
+
+  .is-gold {
+    color: var(--ml-gold-logo);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(24);
+  }
+}
+
+// Trên nền tối (Footer #0E3249): xanh lá gốc chỉ đạt ~3.7:1, nâng sáng lên để dễ đọc.
+.ml-logo--dark .ml-logo__wordmark .is-green {
+  color: var(--ml-logo-green-on-dark);
+}

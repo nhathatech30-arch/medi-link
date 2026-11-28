@@ -8,23 +8,23 @@ export const hubSpoke = {
     { text: ': kết nối để cùng phục vụ người bệnh' },
   ],
   description:
-    'MediLink đóng vai trò đầu mối trung lập, kết nối các bệnh viện trong mạng lưới để người bệnh ung thư dễ tiếp cận thông tin và cơ hội điều trị phù hợp. MediLink không thay thế và không cạnh tranh với bất kỳ bệnh viện nào.',
+    'MEDI-LINK đóng vai trò đầu mối trung lập, kết nối các bệnh viện trong mạng lưới để người bệnh ung thư dễ tiếp cận thông tin và cơ hội điều trị phù hợp. MEDI-LINK không thay thế và không cạnh tranh với bất kỳ bệnh viện nào.',
   image: {
     src: '/images/hub-spoke.png',
-    alt: 'Sơ đồ Hub – Spoke: MediLink ở trung tâm kết nối với Bệnh viện 1, 2 và 3',
+    alt: 'Sơ đồ Hub – Spoke: MEDI-LINK ở trung tâm kết nối với Bệnh viện 1, 2 và 3',
   },
   roles: [
     {
       tag: 'HUB',
       tone: 'hub',
-      name: 'MediLink',
+      name: 'MEDI-LINK',
       text: 'Đầu mối trung tâm tiếp nhận nhu cầu, điều phối thông tin và kết nối người bệnh với bệnh viện phù hợp một cách trung lập, minh bạch.',
     },
     {
       tag: 'SPOKE',
       tone: 'spoke',
       name: 'Bệnh viện',
-      text: 'Các bệnh viện liên kết giữ vai trò chuyên môn và tự chủ trong chẩn đoán, điều trị. Qua MediLink, mỗi bệnh viện chia sẻ nguồn lực và thông tin chuyên môn, mở rộng cơ hội tiếp cận điều trị cho người bệnh.',
+      text: 'Các bệnh viện liên kết giữ vai trò chuyên môn và tự chủ trong chẩn đoán, điều trị. Qua MEDI-LINK, mỗi bệnh viện chia sẻ nguồn lực và thông tin chuyên môn, mở rộng cơ hội tiếp cận điều trị cho người bệnh.',
     },
     {
       tag: 'NGUYÊN TẮC',

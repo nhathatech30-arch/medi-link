@@ -37,6 +37,7 @@ frontend/src/
 |---|---|
 | `about` | Hero, Về chúng tôi |
 | `media` | Video nổi bật dưới Hero — điền `youtubeId` hoặc `src` trong `models/media.model.js`, để `null` thì hiện khung chờ |
+| `events` | "Các sự kiện về MEDI-LINK" — danh sách sự kiện trong `models/events.model.js` (`image: null` = khung chờ) |
 | `pillars` | Ba trụ cột (Center · Academy · ONCOHUB) trên đường sóng |
 | `network` | Mô hình Hub – Spoke |
 | `contact` | Form liên hệ (validate phía client; gửi đi đang giả lập, chờ API) |
