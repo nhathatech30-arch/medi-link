@@ -1,0 +1,225 @@
+@use '../../../core/styles/functions' as *;
+
+// ---------- Hero trang Về MEDI-LINK (Figma 281:1311) ----------
+// Cao 412: padding 96 trên/dưới, tiêu đề + mô tả cách 20. Ribbon 1440 × 520 đặt lệch lên 60px.
+.ml-about-hero {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  padding-top: sz(96);
+  padding-bottom: sz(96);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(64);
+    padding-bottom: sz(64);
+  }
+}
+
+// Ribbon nằm nửa phải ảnh nền → neo theo mép phải, rộng tối thiểu bằng khung thiết kế.
+.ml-about-hero__bg {
+  position: absolute;
+  top: sz(-60);
+  right: 0;
+  width: max(100%, #{sz(1440)});
+  height: sz(520);
+  max-width: none;
+  pointer-events: none;
+
+  @media (max-width: 991.98px) {
+    right: sz(-480);
+    opacity: 0.6;
+  }
+}
+
+.ml-about-hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: sz(20);
+}
+
+.ml-about-hero__title {
+  max-width: sz(860);
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(52);
+  font-weight: 700;
+  line-height: 1.4;
+
+  @media (max-width: 991.98px) {
+    font-size: sz(40);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(32);
+  }
+}
+
+.ml-about-hero__desc {
+  max-width: sz(720);
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(19);
+  line-height: 1.4;
+
+  @media (max-width: 575.98px) {
+    font-size: sz(17);
+  }
+}
+
+// ---------- Trích dẫn người sáng lập (Figma 281:1344) ----------
+.ml-quote {
+  background: var(--ml-primary);
+  color: #fff;
+  padding-top: sz(80);
+  padding-bottom: sz(80);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(56);
+  }
+}
+
+.ml-quote__inner {
+  display: flex;
+  align-items: center;
+  gap: sz(64);
+
+  @media (max-width: 991.98px) {
+    flex-direction: column-reverse;
+    gap: sz(32);
+  }
+}
+
+.ml-quote__body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: sz(24);
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.ml-quote__text {
+  max-width: sz(680);
+  margin: 0;
+  font-size: sz(28);
+  font-style: italic;
+
+  p {
+    margin: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(22);
+  }
+}
+
+.ml-quote__author {
+  font-size: sz(18);
+  font-weight: 700;
+
+  @media (max-width: 575.98px) {
+    font-size: sz(16);
+  }
+}
+
+// Ảnh chân dung tròn 300 × 300, viền trắng 4px.
+.ml-quote__portrait {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: sz(300);
+  height: sz(300);
+  overflow: hidden;
+  background: var(--ml-video-bg);
+  border: 4px solid #fff;
+  border-radius: 50%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  @media (max-width: 991.98px) {
+    width: sz(220);
+    height: sz(220);
+  }
+}
+
+.ml-quote__placeholder {
+  color: var(--ml-video-label);
+  font-size: sz(12);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+// ---------- Sứ mệnh và Tầm nhìn (Figma 281:1350) ----------
+.ml-mission {
+  background: var(--ml-surface-blue);
+  padding-top: sz(88);
+  padding-bottom: sz(88);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(56);
+  }
+}
+
+.ml-mission__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: sz(24);
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ml-mission__card {
+  display: flex;
+  flex-direction: column;
+  gap: sz(14);
+  padding: sz(40);
+  background: #fff;
+  border-radius: sz(28);
+  line-height: 1.4;
+
+  p,
+  h2 {
+    margin: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    padding: sz(28) sz(24);
+    border-radius: sz(20);
+  }
+}
+
+.ml-mission__label {
+  color: var(--ml-event-meta);
+  font-size: sz(13);
+  font-weight: 700;
+}
+
+.ml-mission__title {
+  color: var(--ml-primary);
+  font-size: sz(28);
+  font-weight: 700;
+  line-height: 1.4;
+
+  @media (max-width: 575.98px) {
+    font-size: sz(23);
+  }
+}
+
+.ml-mission__text {
+  color: var(--ml-text);
+  font-size: sz(16);
+}

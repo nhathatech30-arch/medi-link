@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { brand, mainNav, headerCta } from '@core/config/site.js';
 import BrandLogo from '@core/ui/BrandLogo.jsx';
+import SmartLink from '@core/ui/SmartLink.jsx';
 import NavDropdown from './NavDropdown.jsx';
 
 export default function Header() {
@@ -11,9 +12,9 @@ export default function Header() {
   return (
     <header className="ml-header sticky-top">
       <nav className="ml-header__bar navbar navbar-expand-lg" aria-label="Điều hướng chính">
-        <a className="ml-header__brand navbar-brand" href="#top" onClick={close} aria-label={brand.name}>
+        <SmartLink className="ml-header__brand navbar-brand" href="/" onClick={close} aria-label={brand.name}>
           <BrandLogo />
-        </a>
+        </SmartLink>
 
         <button
           className="navbar-toggler"
@@ -33,16 +34,16 @@ export default function Header() {
                 <NavDropdown key={item.label} item={item} onNavigate={close} />
               ) : (
                 <li className="nav-item" key={item.label}>
-                  <a className="nav-link" href={item.href} onClick={close}>
+                  <SmartLink className="nav-link" href={item.href} onClick={close}>
                     {item.label}
-                  </a>
+                  </SmartLink>
                 </li>
               ),
             )}
           </ul>
-          <a className="btn btn-ml ml-header__cta" href={headerCta.href} onClick={close}>
+          <SmartLink className="btn btn-ml ml-header__cta" href={headerCta.href} onClick={close}>
             {headerCta.label}
-          </a>
+          </SmartLink>
         </div>
       </nav>
     </header>

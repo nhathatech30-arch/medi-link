@@ -2,7 +2,7 @@
 // Desktop: mở khi rê chuột hoặc bấm; mobile (menu thu gọn): bấm để xổ danh sách lồng bên dưới.
 // Đóng khi bấm ra ngoài, nhấn Esc hoặc chọn một mục.
 import { useEffect, useId, useRef, useState } from 'react';
-import { linkProps } from '@core/ui/linkProps.js';
+import SmartLink from '@core/ui/SmartLink.jsx';
 
 const canHover = () => window.matchMedia('(hover: hover) and (min-width: 992px)').matches;
 
@@ -60,10 +60,10 @@ export default function NavDropdown({ item, onNavigate }) {
       <ul id={menuId} className="ml-dropdown__menu" hidden={!open}>
         {item.children.map((child) => (
           <li key={child.label}>
-            <a className="ml-dropdown__item" {...linkProps(child.href)} onClick={choose}>
+            <SmartLink className="ml-dropdown__item" href={child.href} onClick={choose}>
               <span className="ml-dropdown__title">{child.label}</span>
               <span className="ml-dropdown__desc">{child.description}</span>
-            </a>
+            </SmartLink>
           </li>
         ))}
       </ul>

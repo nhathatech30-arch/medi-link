@@ -35,14 +35,26 @@ frontend/src/
 
 | Module | Nội dung trên trang chủ |
 |---|---|
-| `about` | Hero, Về chúng tôi |
-| `media` | Video nổi bật dưới Hero — điền `youtubeId` hoặc `src` trong `models/media.model.js`, để `null` thì hiện khung chờ |
+| `about` | Trang chủ: Hero, Về chúng tôi. Trang Về MEDI-LINK: Hero, Trích dẫn người sáng lập (`portrait` trong `models/aboutPage.model.js`), Sứ mệnh – Tầm nhìn |
+| `media` | Khối media lớn: `home` (video trang chủ), `about` (ảnh banner trang Về) trong `models/media.model.js` — điền `youtubeId`, `src` hoặc `image`; để `null` thì hiện khung chờ |
+| `experts` | Đội ngũ chuyên gia (trang Về) — danh sách trong `models/experts.model.js` (`photo: null` = khung chờ) |
 | `events` | "Các sự kiện về MEDI-LINK" — danh sách sự kiện trong `models/events.model.js` (`image: null` = khung chờ) |
 | `pillars` | Ba trụ cột (Center · Academy · ONCOHUB) trên đường sóng |
 | `network` | Mô hình Hub – Spoke |
 | `contact` | Form liên hệ (validate phía client; gửi đi đang giả lập, chờ API) |
 
 Header/Footer nằm trong `core/layout`, menu và thông tin thương hiệu trong `core/config/site.js`.
+
+Trang (route trong `src/App.jsx`, ghép module trong `src/pages/`):
+
+| Route | Trang | Figma |
+|---|---|---|
+| `/` | Trang chủ | TR01 · Trang chủ (281:463) |
+| `/ve-medi-link` | Về MEDI-LINK | TR01.2 · Về MEDI - LINK (281:1299) |
+
+Link nội bộ trong dữ liệu viết dạng đường dẫn (`/ve-medi-link`, `/#lien-he`) và hiển thị qua `core/ui/SmartLink.jsx`;
+`core/layout/ScrollManager.jsx` cuộn tới section theo `#` hoặc lên đầu khi đổi trang. Khi đưa lên hosting,
+cấu hình mọi đường dẫn trả về `index.html` (SPA fallback) để mở thẳng `/ve-medi-link` không bị 404.
 
 Các frame đang **ẩn** trong Figma (Tin tức, Kiến thức cơ bản, Đội ngũ chuyên gia, Dịch vụ SMO, Bệnh viện kết nối…) chưa được dựng.
 

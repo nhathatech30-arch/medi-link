@@ -10,7 +10,7 @@ export const hubSpoke = {
   description:
     'MEDI-LINK đóng vai trò đầu mối trung lập, kết nối các bệnh viện trong mạng lưới để người bệnh ung thư dễ tiếp cận thông tin và cơ hội điều trị phù hợp. MEDI-LINK không thay thế và không cạnh tranh với bất kỳ bệnh viện nào.',
   image: {
-    src: '/images/hub-spoke.png',
+    src: '/images/hub-spoke.webp',
     alt: 'Sơ đồ Hub – Spoke: MEDI-LINK ở trung tâm kết nối với Bệnh viện 1, 2 và 3',
   },
   roles: [
@@ -34,5 +34,5 @@ export const hubSpoke = {
     },
   ],
   // Trang bản đồ mạng lưới chưa có — tạm trỏ về form liên hệ.
-  cta: { label: 'Xem bản đồ mạng lưới', href: '#lien-he' },
+  cta: { label: 'Xem bản đồ mạng lưới', href: '/#lien-he' },
 };

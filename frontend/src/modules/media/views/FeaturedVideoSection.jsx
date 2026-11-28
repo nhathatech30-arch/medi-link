@@ -1,34 +1,39 @@
-// Figma: "Banner ảnh" (351:2905) – tiêu đề + khung video.
+// Figma: "Banner ảnh" – tiêu đề + khung media 1240 × 380.
+//   source="home"  → video trang chủ (351:2905)
+//   source="about" → ảnh banner trang Về MEDI-LINK (281:1359); `spaced` thêm khoảng trắng 72px phía dưới.
+import { useId } from 'react';
 import { useFeaturedVideo } from '../controllers/useFeaturedVideo.js';
 import './media.scss';
 
-export default function FeaturedVideoSection() {
-  const video = useFeaturedVideo();
+export default function FeaturedVideoSection({ source = 'home', spaced = false }) {
+  const media = useFeaturedVideo(source);
+  const titleId = useId();
 
   return (
-    <section className="ml-video section-x" aria-labelledby="ml-video-title">
+    <section className={`ml-video section-x${spaced ? ' ml-video--spaced' : ''}`} aria-labelledby={titleId}>
       <div className="section-inner">
-        <h2 id="ml-video-title" className="ml-video__title">
-          {video.title}
+        <h2 id={titleId} className="ml-video__title">
+          {media.title}
         </h2>
 
         <div className="ml-video__frame">
-          {video.kind === 'youtube' && (
+          {media.kind === 'youtube' && (
             <iframe
-              src={video.embedUrl}
-              title={video.title}
+              src={media.embedUrl}
+              title={media.title}
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
           )}
-          {video.kind === 'file' && (
-            <video src={video.src} poster={video.poster ?? undefined} controls preload="metadata">
-              {video.title}
+          {media.kind === 'file' && (
+            <video src={media.src} poster={media.poster ?? undefined} controls preload="metadata">
+              {media.title}
             </video>
           )}
-          {video.kind === 'placeholder' && <span className="ml-video__placeholder">{video.placeholder}</span>}
+          {media.kind === 'image' && <img src={media.image.src} alt={media.image.alt ?? ''} loading="lazy" />}
+          {media.kind === 'placeholder' && <span className="ml-video__placeholder">{media.placeholder}</span>}
         </div>
       </div>
     </section>

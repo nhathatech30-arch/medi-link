@@ -1,0 +1,115 @@
+@use '../../../core/styles/functions' as *;
+
+// Figma "Đội ngũ chuyên gia" (281:1372): ảnh nền + lớp phủ rgba(15,58,85,.9); padding 88/100; tiêu đề cách lưới 48.
+.ml-experts {
+  position: relative;
+  color: #fff;
+  background:
+    linear-gradient(rgba(15, 58, 85, 0.9), rgba(15, 58, 85, 0.9)),
+    var(--ml-experts-bg) center / cover no-repeat,
+    #0f3a55;
+  padding-top: sz(88);
+  padding-bottom: sz(88);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(64);
+    padding-bottom: sz(64);
+  }
+}
+
+.ml-experts__head {
+  display: flex;
+  flex-direction: column;
+  gap: sz(14);
+  margin-bottom: sz(48);
+  text-align: center;
+}
+
+.ml-experts__title {
+  margin: 0;
+  color: #fff;
+  font-size: sz(42);
+  font-weight: 700;
+  line-height: sz(52);
+
+  .is-accent {
+    color: var(--ml-experts-accent);
+  }
+
+  @media (max-width: 991.98px) {
+    font-size: sz(34);
+    line-height: sz(44);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(28);
+    line-height: sz(36);
+  }
+}
+
+.ml-experts__desc {
+  margin: 0;
+  color: var(--ml-arch);
+  font-size: sz(17);
+  line-height: sz(26);
+}
+
+// Thẻ rộng 280, cách nhau 64 (ngang) / 48 (dọc), các hàng căn giữa → 3 + 2 như Figma.
+.ml-experts__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: sz(48) sz(64);
+  max-width: sz(968); // 3 × 280 + 2 × 64
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 575.98px) {
+    gap: sz(36) sz(24);
+  }
+}
+
+.ml-expert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: sz(6);
+  width: sz(280);
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.ml-expert__photo {
+  width: sz(260);
+  height: sz(260);
+  overflow: hidden;
+  border-radius: sz(14);
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  &.is-empty {
+    border: 1.5px dashed rgba(255, 255, 255, 0.45);
+  }
+}
+
+.ml-expert__name {
+  color: var(--ml-experts-name);
+  font-size: sz(20);
+  font-weight: 600;
+  line-height: sz(26);
+}
+
+.ml-expert__role {
+  color: var(--ml-experts-role);
+  font-size: sz(15);
+  line-height: sz(20);
+}

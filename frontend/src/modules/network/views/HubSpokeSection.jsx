@@ -1,4 +1,5 @@
 // Figma: "Mạng lưới Site" (281:1052)
+import SmartLink from '@core/ui/SmartLink.jsx';
 import { useHubSpoke } from '../controllers/useNetwork.js';
 import './network.scss';
 
@@ -32,9 +33,9 @@ export default function HubSpokeSection() {
             </article>
           ))}
 
-          <a className="btn btn-ml" href={data.cta.href}>
+          <SmartLink className="btn btn-ml" href={data.cta.href}>
             {data.cta.label}&nbsp;&nbsp;<span aria-hidden="true">→</span>
-          </a>
+          </SmartLink>
         </div>
       </div>
     </section>

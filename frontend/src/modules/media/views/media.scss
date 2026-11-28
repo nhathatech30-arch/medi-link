@@ -10,6 +10,15 @@
     padding-top: sz(56);
     padding-bottom: sz(48);
   }
+
+  // Trang Về MEDI-LINK: thêm "Khoảng trắng" 72px (Figma 281:1371) → 53 + 72.
+  &--spaced {
+    padding-bottom: sz(125);
+
+    @media (max-width: 991.98px) {
+      padding-bottom: sz(72);
+    }
+  }
 }
 
 .ml-video__title {
@@ -45,7 +54,8 @@
   border-radius: sz(28);
 
   iframe,
-  video {
+  video,
+  img {
     position: absolute;
     inset: 0;
     width: 100%;

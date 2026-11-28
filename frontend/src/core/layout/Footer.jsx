@@ -1,5 +1,5 @@
 // Figma: "Footer" (281:1267)
-import { linkProps } from '@core/ui/linkProps.js';
+import SmartLink from '@core/ui/SmartLink.jsx';
 import BrandLogo from '@core/ui/BrandLogo.jsx';
 import { brand, footerNav, footerLegal, contactInfo, copyright } from '@core/config/site.js';
 
@@ -8,7 +8,7 @@ function LinkList({ links }) {
     <ul className="ml-footer__list">
       {links.map((link) => (
         <li key={link.label}>
-          <a {...linkProps(link.href)}>{link.label}</a>
+          <SmartLink href={link.href}>{link.label}</SmartLink>
         </li>
       ))}
     </ul>
@@ -21,9 +21,9 @@ export default function Footer() {
       <div className="section-inner">
         <div className="ml-footer__row">
           <div className="ml-footer__brand">
-            <a className="ml-footer__logo" href="#top" aria-label={brand.fullName}>
+            <SmartLink className="ml-footer__logo" href="/" aria-label={brand.fullName}>
               <BrandLogo tone="dark" />
-            </a>
+            </SmartLink>
             <p className="ml-footer__tagline">{brand.tagline}</p>
           </div>
 

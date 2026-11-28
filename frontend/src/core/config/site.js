@@ -14,37 +14,37 @@ export const brand = {
   ],
   fullName: 'MEDI-LINK',
   tagline: 'Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư',
-  logo: '/images/logo-lotus.png',
+  logo: '/images/logo-lotus.webp',
 };
 
 // Mục có `children` hiển thị thành dropdown (Figma "Nav · 3 trụ cột (dropdown)", 327:163).
 export const mainNav = [
-  { label: 'Trang chủ', href: '#top' },
+  { label: 'Trang chủ', href: '/' },
   {
     label: '3 trụ cột',
     children: [
-      { label: 'Center (SMO)', description: 'Trung tâm vận hành nghiên cứu', href: '#ba-tru-cot' },
-      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '#ba-tru-cot' },
+      { label: 'Center (SMO)', description: 'Trung tâm vận hành nghiên cứu', href: '/#ba-tru-cot' },
+      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '/#ba-tru-cot' },
       { label: 'Community', description: 'Cộng đồng bệnh nhân và chuyên gia', href: ONCOHUB_URL },
     ],
   },
-  { label: 'Đối tác', href: '#doi-tac' },
-  { label: 'Về MEDI-LINK', href: '#ve-medilink' },
+  { label: 'Đối tác', href: '/#doi-tac' },
+  { label: 'Về MEDI-LINK', href: '/ve-medi-link' },
 ];
 
-export const headerCta = { label: 'Liên hệ hợp tác', href: '#lien-he' };
+export const headerCta = { label: 'Liên hệ hợp tác', href: '/#lien-he' };
 
 // Footer (Figma 281:1267)
 export const footerNav = {
   title: 'ĐIỀU HƯỚNG',
   links: [
-    { label: 'Giới thiệu', href: '#gioi-thieu' },
-    { label: 'Center', href: '#ba-tru-cot' },
-    { label: 'Academy', href: '#ba-tru-cot' },
+    { label: 'Giới thiệu', href: '/#gioi-thieu' },
+    { label: 'Center', href: '/#ba-tru-cot' },
+    { label: 'Academy', href: '/#ba-tru-cot' },
     { label: 'Community', href: ONCOHUB_URL },
-    { label: 'Đối tác', href: '#doi-tac' },
+    { label: 'Đối tác', href: '/#doi-tac' },
     { label: 'Tin tức và Tài liệu', href: '#' },
-    { label: 'Liên hệ', href: '#lien-he' },
+    { label: 'Liên hệ', href: '/#lien-he' },
   ],
 };
 

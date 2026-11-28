@@ -39,8 +39,13 @@
     padding: 0;
 
     &:hover,
-    &:focus-visible {
+    &:focus-visible,
+    &[aria-current='page'] {
       color: var(--ml-primary);
+    }
+
+    &[aria-current='page'] {
+      font-weight: 600;
     }
   }
 }

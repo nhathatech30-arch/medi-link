@@ -5,7 +5,7 @@ export const contactSection = {
   subtitle: 'Đội ngũ MEDI-LINK luôn sẵn sàng lắng nghe và hỗ trợ bạn!',
   hint: 'Cho chúng tôi biết lĩnh vực nghiên cứu lâm sàng bạn quan tâm (nếu có).',
   submitLabel: 'Gửi',
-  image: '/images/contact-visual.png',
+  image: '/images/contact-visual.webp',
 };
 
 // `row` gom các trường đứng cạnh nhau (Họ + Tên).
