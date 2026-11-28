@@ -1,0 +1,71 @@
+// Tỉ lệ toàn trang: mọi kích thước viết bằng sz() (rem) co theo font-size gốc.
+// Desktop (≥ 1200px) hiển thị 85% so với Figma; mobile/tablet giữ 100%.
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+
+  @media (min-width: 1200px) {
+    font-size: 85%;
+  }
+
+  scroll-padding-top: var(--ml-header-height);
+}
+
+body {
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+}
+
+// Nút bo tròn dùng chung (Figma: "Button · …", padding 16 × 28, chữ 15/600).
+.btn-ml {
+  --bs-btn-padding-x: #{sz(28)};
+  --bs-btn-padding-y: #{sz(16)};
+  --bs-btn-font-size: #{sz(15)};
+  --bs-btn-font-weight: 600;
+  --bs-btn-line-height: 1.2;
+  --bs-btn-border-radius: #{sz(100)};
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--ml-primary);
+  --bs-btn-border-color: var(--ml-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--ml-primary-dark);
+  --bs-btn-hover-border-color: var(--ml-primary-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--ml-primary-dark);
+  --bs-btn-active-border-color: var(--ml-primary-dark);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--ml-primary);
+  --bs-btn-disabled-border-color: var(--ml-primary);
+  box-shadow: var(--ml-shadow-button);
+}
+
+// Phần chữ được tô màu nhấn trong tiêu đề.
+.text-accent {
+  color: var(--ml-primary);
+}
+
+// Lề ngang của section theo thiết kế (100px trên màn 1440).
+.section-x {
+  padding-left: sz(100);
+  padding-right: sz(100);
+
+  @media (max-width: 1199.98px) {
+    padding-left: sz(48);
+    padding-right: sz(48);
+  }
+
+  @media (max-width: 575.98px) {
+    padding-left: sz(16);
+    padding-right: sz(16);
+  }
+}
+
+.section-inner {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}

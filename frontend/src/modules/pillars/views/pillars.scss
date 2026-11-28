@@ -1,0 +1,251 @@
+@use '../../../core/styles/functions' as *;
+
+// Figma "Ba trụ cột" (281:772): tiêu đề + "con đường" 1440 × 360 với sóng và 3 nút.
+.ml-pillars {
+  background: var(--ml-surface-blue);
+  padding-top: sz(88);
+  padding-bottom: sz(72);
+  overflow: hidden;
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(64);
+    padding-bottom: sz(64);
+  }
+}
+
+.ml-pillars__head {
+  display: flex;
+  flex-direction: column;
+  gap: sz(14);
+  max-width: 1440px;
+  margin: 0 auto sz(20);
+  text-align: center;
+}
+
+.ml-pillars__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(46);
+  font-weight: 700;
+  line-height: sz(56);
+
+  @media (max-width: 991.98px) {
+    font-size: sz(36);
+    line-height: sz(44);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(28);
+    line-height: sz(36);
+  }
+}
+
+.ml-pillars__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(18);
+  line-height: sz(28);
+}
+
+// ---- Desktop (≥ 992px): bố cục tuyệt đối trên khung 1440 × 360 ----
+.ml-pillars__stage {
+  position: relative;
+  max-width: 1440px;
+  height: sz(360);
+  margin: 0 auto;
+}
+
+// Sóng (Figma 281:778): SVG 1611.97 × 153.257, lật dọc như trong Figma (scaleX(-1) + rotate(-179.64deg)).
+// Chỉ giãn theo chiều ngang để các nút luôn nằm trên đường.
+.ml-pillars__wave {
+  position: absolute;
+  left: -8.55%; // -123.1 / 1440
+  top: sz(63.2);
+  width: 111.94%; // 1611.97 / 1440
+  height: sz(153.257);
+  max-width: none;
+  transform: rotate(-179.64deg) scaleX(-1);
+  pointer-events: none;
+}
+
+.ml-pillar {
+  display: contents;
+}
+
+.ml-pillar__heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+// Nhãn + nút tròn là liên kết tới chi tiết từng trụ cột.
+.ml-pillar__label,
+.ml-pillar__node {
+  text-decoration: none;
+  transition: box-shadow 0.15s, color 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ml-primary);
+    box-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.28);
+  }
+}
+
+.ml-pillar__label,
+.ml-pillar__node,
+.ml-pillar__desc {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.ml-pillar__label {
+  left: var(--x);
+  top: var(--label-top);
+  margin: 0;
+  padding: sz(14) sz(38);
+  background: #fff;
+  border-radius: sz(100);
+  box-shadow: 0 sz(6) sz(18) rgba(23, 79, 112, 0.12);
+  color: var(--ml-ink);
+  font-size: sz(24);
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.ml-pillar__node {
+  left: var(--x);
+  top: var(--node-top);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: sz(96);
+  height: sz(96);
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 sz(8) sz(24) rgba(23, 79, 112, 0.18);
+}
+
+.ml-pillar__desc {
+  left: var(--desc-x);
+  top: var(--desc-top);
+  width: 26.39%; // 380 / 1440
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: sz(8);
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.ml-pillar__kicker {
+  color: var(--ml-gold);
+  font-size: sz(12);
+  font-weight: 600;
+  letter-spacing: sz(1.44);
+}
+
+.ml-pillar__text {
+  color: var(--ml-text);
+  font-size: sz(16);
+  line-height: sz(25);
+}
+
+// Màn 992–1199: thu nhỏ nhãn để không chồng lên nhau.
+@media (max-width: 1199.98px) and (min-width: 992px) {
+  .ml-pillar__label {
+    padding: sz(10) sz(28);
+    font-size: sz(20);
+  }
+
+  .ml-pillar__text {
+    font-size: sz(15);
+    line-height: sz(23);
+  }
+}
+
+// ---- Tablet/mobile (< 992px): danh sách dọc, bỏ sóng ----
+@media (max-width: 991.98px) {
+  .ml-pillars__stage {
+    height: auto;
+    display: grid;
+    gap: sz(20);
+    padding: sz(20) sz(48) 0;
+  }
+
+  .ml-pillars__wave {
+    display: none;
+  }
+
+  .ml-pillar {
+    display: grid;
+    grid-template-columns: sz(96) 1fr;
+    grid-template-areas:
+      'node label'
+      'node desc';
+    column-gap: sz(20);
+    row-gap: sz(6);
+    align-items: center;
+    padding: sz(20);
+    background: #fff;
+    border-radius: sz(16);
+    box-shadow: 0 sz(6) sz(18) rgba(23, 79, 112, 0.08);
+  }
+
+  .ml-pillar__label,
+  .ml-pillar__node,
+  .ml-pillar__desc {
+    position: static;
+    transform: none;
+  }
+
+  .ml-pillar__heading {
+    grid-area: label;
+  }
+
+  .ml-pillar__label {
+    padding: 0;
+    box-shadow: none;
+    font-size: sz(22);
+  }
+
+  .ml-pillar__node {
+    grid-area: node;
+    box-shadow: 0 sz(8) sz(24) rgba(23, 79, 112, 0.18);
+  }
+
+  .ml-pillar__desc {
+    grid-area: desc;
+    width: auto;
+    align-items: flex-start;
+    text-align: left;
+    gap: sz(4);
+  }
+
+  .ml-pillar__kicker {
+    order: -1;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ml-pillars__stage {
+    padding: sz(16) sz(16) 0;
+  }
+
+  .ml-pillar {
+    grid-template-columns: sz(72) 1fr;
+    column-gap: sz(16);
+    padding: sz(16);
+  }
+
+  .ml-pillar__node {
+    width: sz(72);
+    height: sz(72);
+
+    img {
+      transform: scale(0.75);
+    }
+  }
+}

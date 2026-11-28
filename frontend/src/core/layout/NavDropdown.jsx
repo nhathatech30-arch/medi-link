@@ -1,0 +1,72 @@
+// Figma: "Nav · 3 trụ cột (dropdown)" (327:163)
+// Desktop: mở khi rê chuột hoặc bấm; mobile (menu thu gọn): bấm để xổ danh sách lồng bên dưới.
+// Đóng khi bấm ra ngoài, nhấn Esc hoặc chọn một mục.
+import { useEffect, useId, useRef, useState } from 'react';
+import { linkProps } from '@core/ui/linkProps.js';
+
+const canHover = () => window.matchMedia('(hover: hover) and (min-width: 992px)').matches;
+
+export default function NavDropdown({ item, onNavigate }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const buttonRef = useRef(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (e) => {
+      if (!rootRef.current?.contains(e.target)) setOpen(false);
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  const choose = () => {
+    setOpen(false);
+    onNavigate?.();
+  };
+
+  return (
+    <li
+      ref={rootRef}
+      className={`nav-item ml-dropdown${open ? ' is-open' : ''}`}
+      onMouseEnter={() => canHover() && setOpen(true)}
+      onMouseLeave={() => canHover() && setOpen(false)}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        className="nav-link ml-dropdown__toggle"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {item.label}
+        <span className="ml-dropdown__caret" aria-hidden="true">
+          ▾
+        </span>
+      </button>
+
+      <ul id={menuId} className="ml-dropdown__menu" hidden={!open}>
+        {item.children.map((child) => (
+          <li key={child.label}>
+            <a className="ml-dropdown__item" {...linkProps(child.href)} onClick={choose}>
+              <span className="ml-dropdown__title">{child.label}</span>
+              <span className="ml-dropdown__desc">{child.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}

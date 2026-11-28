@@ -1,0 +1,42 @@
+// Figma: "Mạng lưới Site" (281:1052)
+import { useHubSpoke } from '../controllers/useNetwork.js';
+import './network.scss';
+
+export default function HubSpokeSection() {
+  const data = useHubSpoke();
+
+  return (
+    <section id="doi-tac" className="ml-network">
+      <div className="ml-network__inner section-inner">
+        <div className="ml-network__media">
+          <img src={data.image.src} alt={data.image.alt} width="630" height="460" />
+        </div>
+
+        <div className="ml-network__copy">
+          <h2 className="ml-network__title">
+            {data.title.map((part) => (
+              <span key={part.text} className={part.accent ? 'text-accent' : undefined}>
+                {part.text}
+              </span>
+            ))}
+          </h2>
+          <p className="ml-network__desc">{data.description}</p>
+
+          {data.roles.map((role) => (
+            <article className="ml-role" key={role.tag}>
+              <header className="ml-role__head">
+                <span className={`ml-role__tag ml-role__tag--${role.tone}`}>{role.tag}</span>
+                <h3 className="ml-role__name">{role.name}</h3>
+              </header>
+              <p className="ml-role__text">{role.text}</p>
+            </article>
+          ))}
+
+          <a className="btn btn-ml" href={data.cta.href}>
+            {data.cta.label}&nbsp;&nbsp;<span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

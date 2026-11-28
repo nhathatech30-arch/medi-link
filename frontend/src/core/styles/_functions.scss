@@ -1,0 +1,8 @@
+@use 'sass:math';
+
+// sz(N): đổi số đo px trong Figma sang rem.
+// Gốc html = 16px trên mobile/tablet và 85% (13.6px) từ 1200px trở lên (xem _base.scss),
+// nên mọi kích thước viết bằng sz() tự co theo một tỉ lệ duy nhất.
+@function sz($px) {
+  @return math.div($px, 16) * 1rem;
+}

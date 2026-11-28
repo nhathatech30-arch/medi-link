@@ -1,0 +1,62 @@
+// Thông tin thương hiệu + menu dùng chung cho Header/Footer (Figma page "Medilink", frame 281:463).
+// Các liên kết trỏ tới id section trên trang chủ; khi có trang riêng (TR02 Center/Academy, Đối tác…)
+// thì đổi `href` sang đường dẫn route.
+
+// Trang cộng đồng ONCOHUB (trụ cột 3 / Community) — website riêng.
+export const ONCOHUB_URL = 'https://oncohub.medilinkvn.com/';
+
+export const brand = {
+  name: 'MediLink',
+  // Logo chữ 2 màu: "Medi" xanh thương hiệu, "Link" vàng (#FDC159).
+  nameParts: [{ text: 'Medi' }, { text: 'Link', tone: 'gold' }],
+  fullName: 'MediLink SMO',
+  tagline: 'Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư',
+  logo: '/images/logo-lotus.png',
+};
+
+// Mục có `children` hiển thị thành dropdown (Figma "Nav · 3 trụ cột (dropdown)", 327:163).
+export const mainNav = [
+  { label: 'Giới thiệu', href: '#gioi-thieu' },
+  {
+    label: '3 trụ cột',
+    children: [
+      { label: 'Center (SMO)', description: 'Trung tâm vận hành nghiên cứu', href: '#ba-tru-cot' },
+      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '#ba-tru-cot' },
+      { label: 'Community', description: 'Cộng đồng bệnh nhân và chuyên gia', href: ONCOHUB_URL },
+    ],
+  },
+  { label: 'Đối tác', href: '#doi-tac' },
+  { label: 'Về MediLink', href: '#ve-medilink' },
+];
+
+export const headerCta = { label: 'Liên hệ hợp tác', href: '#lien-he' };
+
+// Footer (Figma 281:1267)
+export const footerNav = {
+  title: 'ĐIỀU HƯỚNG',
+  links: [
+    { label: 'Giới thiệu', href: '#gioi-thieu' },
+    { label: 'Center', href: '#ba-tru-cot' },
+    { label: 'Academy', href: '#ba-tru-cot' },
+    { label: 'Community', href: ONCOHUB_URL },
+    { label: 'Đối tác', href: '#doi-tac' },
+    { label: 'Tin tức và Tài liệu', href: '#' },
+    { label: 'Liên hệ', href: '#lien-he' },
+  ],
+};
+
+export const footerLegal = {
+  title: 'PHÁP LÝ',
+  links: [{ label: 'Chính sách bảo mật và điều khoản', href: '#' }],
+};
+
+export const contactInfo = {
+  title: 'LIÊN HỆ',
+  company: 'CÔNG TY TNHH ĐẦU TƯ Y TẾ MEDI - LINK',
+  taxCode: '0402365152',
+  phone: { label: '0901 141 599', href: 'tel:+84901141599' },
+  email: { label: 'Info@medilinkvn.com', href: 'mailto:Info@medilinkvn.com' },
+};
+
+export const copyright =
+  '© 2026 MediLink SMO – Công ty TNHH Đầu tư Y tế Medi - Link. Nội dung trên website mang tính thông tin, không thay thế tư vấn y khoa.';

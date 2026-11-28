@@ -1,0 +1,40 @@
+// Design tokens lấy từ Figma "TR01 · Trang chủ" (node 281:463, page "Medilink").
+// Biến SCSS dùng để cấu hình Bootstrap; CSS custom properties (--ml-*) dùng trong style của module.
+
+$ml-primary: #164e70;      // xanh thương hiệu: nút, chữ nhấn, tag HUB
+$ml-primary-dark: #0e3249; // nền footer, chữ tag NGUYÊN TẮC
+$ml-ink: #0b1b28;          // tiêu đề
+$ml-text: #263746;         // đoạn văn
+$ml-text-strong: #1b2a37;  // đoạn văn phần "Về chúng tôi"
+$ml-muted: #6b7f8e;        // chú thích
+$ml-gold: #c2a05a;         // nhãn "TRỤ CỘT", tiêu đề cột footer
+$ml-gold-soft: #eac26f;    // tag NGUYÊN TẮC
+$ml-sky: #89d6fd;          // tag SPOKE
+$ml-surface-blue: #e5eff4; // nền "Ba trụ cột", chữ phụ footer
+$ml-surface-soft: #f4f8fa; // thẻ Hub–Spoke, nền form liên hệ
+$ml-arch: #d6e6ee;         // khối nền sau ảnh vòm
+
+$ml-font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+$ml-shadow-button: 0 10px 28px rgba(23, 79, 112, 0.12);
+$ml-container: 1240px; // nội dung 1440 – 2 × 100px lề
+
+:root {
+  --ml-primary: #{$ml-primary};
+  --ml-primary-dark: #{$ml-primary-dark};
+  --ml-ink: #{$ml-ink};
+  --ml-text: #{$ml-text};
+  --ml-text-strong: #{$ml-text-strong};
+  --ml-muted: #{$ml-muted};
+  --ml-gold: #{$ml-gold};
+  --ml-gold-soft: #{$ml-gold-soft};
+  --ml-sky: #{$ml-sky};
+  --ml-surface-blue: #{$ml-surface-blue};
+  --ml-surface-soft: #{$ml-surface-soft};
+  --ml-arch: #{$ml-arch};
+  --ml-shadow-button: #{$ml-shadow-button};
+  --ml-header-height: #{sz(114)};
+  --ml-gold-logo: #fdc159;   // chữ "Link" trong logo
+  --ml-border: #d9e8f0;      // viền dropdown
+  --ml-muted-2: #667887;     // mô tả mục dropdown
+}

@@ -1,0 +1,157 @@
+@use '../../../core/styles/functions' as *;
+
+// Figma "Liên hệ" (205:2): ảnh 640px bên trái, form bên phải (lề 80 / 100).
+.ml-contact {
+  display: flex;
+  align-items: stretch;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: var(--ml-surface-soft);
+
+  @media (max-width: 991.98px) {
+    flex-direction: column;
+  }
+}
+
+.ml-contact__visual {
+  flex: 0 0 44.44%; // 640 / 1440
+  min-height: sz(320);
+  background-size: cover;
+  background-position: center;
+
+  @media (max-width: 991.98px) {
+    flex-basis: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.ml-contact__body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: sz(28);
+  padding: sz(80) sz(100) sz(80) sz(80);
+
+  @media (max-width: 1199.98px) {
+    padding: sz(64) sz(48);
+  }
+
+  @media (max-width: 575.98px) {
+    padding: sz(48) sz(16);
+  }
+}
+
+.ml-contact__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(48);
+  font-weight: 700;
+  line-height: sz(52);
+
+  @media (max-width: 575.98px) {
+    font-size: sz(34);
+    line-height: sz(40);
+  }
+}
+
+.ml-contact__subtitle {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(20);
+  line-height: sz(28);
+}
+
+.ml-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: sz(28);
+}
+
+.ml-contact__row {
+  display: flex;
+  gap: sz(24);
+
+  > .ml-field {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    flex-direction: column;
+    gap: sz(28);
+  }
+}
+
+// Trường dạng gạch chân: nhãn 14/22, ô nhập cao 28px (56px với ô nhiều dòng), viền dưới 1px.
+.ml-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  label {
+    color: var(--ml-text);
+    font-size: sz(14);
+    line-height: sz(22);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    height: sz(29);
+    padding: sz(4) 0 sz(2);
+    border: 0;
+    border-bottom: 1px solid rgba(22, 78, 112, 0.4);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ml-ink);
+    font-size: sz(16);
+    line-height: sz(22);
+    transition: border-color 0.15s;
+
+    &:focus {
+      outline: none;
+      border-bottom-color: var(--ml-primary);
+      box-shadow: 0 1px 0 var(--ml-primary);
+    }
+
+    &[aria-invalid='true'] {
+      border-bottom-color: #c0392b;
+    }
+  }
+
+  &--multiline textarea {
+    height: sz(57);
+    resize: vertical;
+  }
+}
+
+.ml-field__error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: sz(2);
+  color: #c0392b;
+  font-size: sz(12);
+  line-height: sz(16);
+}
+
+.ml-contact__hint {
+  margin: 0;
+  color: var(--ml-muted);
+  font-size: sz(13);
+  line-height: sz(22);
+}
+
+.ml-contact__status {
+  margin: sz(-12) 0 0;
+  min-height: sz(22);
+  color: var(--ml-primary);
+  font-size: sz(14);
+  line-height: sz(22);
+
+  &:empty {
+    display: none;
+  }
+}

@@ -1,0 +1,29 @@
+// Figma: "Hero" (281:475)
+import { useHero } from '../controllers/useAbout.js';
+import './about.scss';
+
+export default function HeroSection() {
+  const hero = useHero();
+
+  return (
+    <section id="top" className="ml-hero section-x" style={{ backgroundImage: `url(${hero.background})` }}>
+      <div className="ml-hero__inner section-inner">
+        <div className="ml-hero__copy">
+          <h1 className="ml-hero__title">
+            {hero.title.map((part) => (
+              <span key={part.text} className={part.accent ? 'text-accent' : undefined}>
+                {part.text}
+              </span>
+            ))}
+          </h1>
+          <p className="ml-hero__lead">{hero.lead}</p>
+          <p className="ml-hero__desc">{hero.description}</p>
+        </div>
+
+        <div className="ml-hero__media">
+          <img src={hero.image.src} alt={hero.image.alt} width="468" height="497" />
+        </div>
+      </div>
+    </section>
+  );
+}

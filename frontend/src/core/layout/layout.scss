@@ -1,0 +1,305 @@
+@use '../styles/functions' as *;
+
+// ---------- Header (Figma 281:464, dropdown 327:163) ----------
+.ml-header {
+  background: #fff;
+  box-shadow: 0 sz(2) sz(12) rgba(0, 0, 0, 0.06);
+}
+
+.ml-header__bar {
+  max-width: 1440px;
+  min-height: var(--ml-header-height);
+  margin: 0 auto;
+  padding: sz(14) sz(90);
+
+  @media (max-width: 1199.98px) {
+    padding: sz(10) sz(32);
+  }
+
+  @media (max-width: 575.98px) {
+    padding: sz(8) sz(16);
+  }
+}
+
+.ml-header__brand {
+  display: flex;
+  align-items: center;
+  gap: sz(10);
+  margin: 0;
+  padding: 0;
+
+  img {
+    width: sz(86);
+    height: sz(86);
+    object-fit: contain;
+  }
+
+  @media (max-width: 575.98px) {
+    img {
+      width: sz(56);
+      height: sz(56);
+    }
+  }
+}
+
+// Chữ logo 2 màu: "Medi" xanh thương hiệu + "Link" vàng.
+.ml-header__wordmark {
+  color: var(--ml-primary);
+  font-size: sz(30);
+  font-weight: 700;
+  line-height: 1;
+
+  .is-gold {
+    color: var(--ml-gold-logo);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(24);
+  }
+}
+
+.ml-header__nav {
+  align-items: center;
+  gap: sz(36);
+
+  .nav-link {
+    color: var(--ml-ink);
+    font-size: sz(16);
+    font-weight: 500;
+    padding: 0;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--ml-primary);
+    }
+  }
+}
+
+.ml-header__cta {
+  margin-left: sz(36);
+}
+
+// ---------- Dropdown "3 trụ cột" (Figma 327:163) ----------
+.ml-dropdown {
+  position: relative;
+}
+
+.ml-dropdown__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: sz(8);
+  border: 0;
+  background: none;
+}
+
+// Tam giác ▾ vẽ bằng CSS (font Be Vietnam Pro không có ký tự này).
+.ml-dropdown__caret {
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  border-left: sz(4) solid transparent;
+  border-right: sz(4) solid transparent;
+  border-top: sz(5) solid currentColor;
+  transition: transform 0.15s;
+
+  .is-open & {
+    transform: rotate(180deg);
+  }
+}
+
+.ml-dropdown__menu {
+  position: absolute;
+  top: calc(100% + #{sz(18)});
+  left: sz(-8); // mép trái panel thẳng hàng với chữ "3 trụ cột"
+  z-index: 1050;
+  width: sz(290);
+  margin: 0;
+  padding: sz(8);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: sz(2);
+  background: #fff;
+  border: 1px solid var(--ml-border);
+  border-radius: sz(14);
+  box-shadow: 0 sz(10) sz(28) rgba(20, 51, 77, 0.18);
+
+  // Cầu nối vô hình để rê chuột từ nút xuống menu không bị đóng.
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: sz(16);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ml-dropdown__item {
+  display: flex;
+  flex-direction: column;
+  gap: sz(2);
+  padding: sz(10) sz(14);
+  border-radius: sz(10);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--ml-surface-soft);
+  }
+}
+
+.ml-dropdown__title {
+  color: var(--ml-ink);
+  font-size: sz(15);
+  font-weight: 600;
+}
+
+.ml-dropdown__desc {
+  color: var(--ml-muted-2);
+  font-size: sz(12);
+}
+
+@media (max-width: 991.98px) {
+  .ml-header__nav {
+    align-items: flex-start;
+    gap: 0;
+    padding-top: sz(8);
+
+    .nav-link {
+      padding: sz(12) 0;
+    }
+  }
+
+  .ml-header__cta {
+    margin: sz(8) 0 sz(16);
+  }
+
+  // Trong menu thu gọn: danh sách lồng, không nổi.
+  .ml-dropdown__menu {
+    position: static;
+    width: 100%;
+    padding: 0 0 sz(8) sz(12);
+    border: 0;
+    border-left: 2px solid var(--ml-border);
+    border-radius: 0;
+    box-shadow: none;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// ---------- Footer (Figma 281:1267) ----------
+.ml-footer {
+  background: var(--ml-primary-dark);
+  color: #fff;
+  padding-top: sz(88);
+  padding-bottom: sz(88);
+
+  @media (max-width: 767.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(56);
+  }
+}
+
+.ml-footer__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: sz(64);
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+    gap: sz(36);
+  }
+}
+
+.ml-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: sz(12);
+
+  p {
+    margin: 0;
+  }
+}
+
+.ml-footer__logo {
+  display: inline-flex;
+  padding: sz(8);
+  background: #fff;
+  border-radius: sz(16);
+
+  img {
+    width: sz(64);
+    height: sz(64);
+    object-fit: contain;
+  }
+}
+
+.ml-footer__name {
+  font-size: sz(28);
+  font-weight: 700;
+}
+
+.ml-footer__tagline {
+  color: var(--ml-surface-blue);
+  font-size: sz(15);
+  line-height: sz(24);
+}
+
+.ml-footer__col {
+  color: #fff;
+  font-size: sz(15);
+
+  a {
+    color: #fff;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--ml-gold-soft);
+    }
+  }
+}
+
+.ml-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: sz(12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-style: normal;
+}
+
+.ml-footer__title {
+  margin: 0 0 sz(12);
+  color: var(--ml-gold);
+  font-size: sz(12);
+  font-weight: 600;
+  letter-spacing: sz(1.2);
+
+  // Khoảng cách giữa PHÁP LÝ và LIÊN HỆ: gap 12 + spacer 8 + gap 12 trong Figma.
+  &--spaced {
+    margin-top: sz(32);
+  }
+}
+
+.ml-footer__rule {
+  margin: sz(36) 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 1;
+}
+
+.ml-footer__copy {
+  margin: 0;
+  color: var(--ml-surface-blue);
+  font-size: sz(13);
+}

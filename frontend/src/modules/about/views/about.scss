@@ -1,0 +1,259 @@
+@use '../../../core/styles/functions' as *;
+
+// ---------- Hero (Figma 281:475) ----------
+.ml-hero {
+  background-color: #fff;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: sz(72);
+  padding-bottom: sz(72);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(48);
+    padding-bottom: sz(56);
+  }
+}
+
+.ml-hero__inner {
+  display: flex;
+  align-items: center;
+  gap: sz(112);
+
+  @media (max-width: 1199.98px) {
+    gap: sz(56);
+  }
+
+  @media (max-width: 991.98px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: sz(40);
+  }
+}
+
+.ml-hero__copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: sz(26);
+
+  p {
+    margin: 0;
+  }
+}
+
+.ml-hero__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(54);
+  font-weight: 700;
+  line-height: sz(64);
+
+  @media (max-width: 1199.98px) {
+    font-size: sz(44);
+    line-height: sz(54);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(34);
+    line-height: sz(42);
+  }
+}
+
+.ml-hero__lead {
+  color: var(--ml-primary);
+  font-size: sz(21);
+  font-weight: 600;
+  line-height: sz(30);
+
+  @media (max-width: 575.98px) {
+    font-size: sz(18);
+    line-height: sz(26);
+  }
+}
+
+.ml-hero__desc {
+  color: var(--ml-text);
+  font-size: sz(17);
+  line-height: sz(28);
+}
+
+.ml-hero__media {
+  flex: 0 0 sz(468);
+  height: sz(497);
+  overflow: hidden;
+  border-top-left-radius: sz(130);
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 10% center; // khớp vùng cắt ảnh trong Figma
+  }
+
+  @media (max-width: 1199.98px) {
+    flex-basis: sz(400);
+    height: sz(440);
+  }
+
+  @media (max-width: 991.98px) {
+    flex-basis: auto;
+    width: 100%;
+    max-width: sz(468);
+    height: auto;
+    aspect-ratio: 468 / 497;
+    align-self: center;
+    border-top-left-radius: sz(96);
+  }
+}
+
+// ---------- Về chúng tôi (Figma 199:2) ----------
+.ml-about {
+  background: #fff;
+  padding-top: sz(80);
+  padding-bottom: sz(80);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(64);
+  }
+}
+
+.ml-about__inner {
+  display: flex;
+  align-items: center;
+  gap: sz(80);
+
+  @media (max-width: 1199.98px) {
+    gap: sz(48);
+  }
+
+  @media (max-width: 991.98px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// Khối ảnh vòm 500 × 530: nền xanh lệch phải-dưới, ảnh, chấm vàng và vòng tròn trang trí.
+// Toạ độ tính theo % của khung để co giãn được trên màn nhỏ.
+.ml-about__visual {
+  position: relative;
+  flex: 0 0 sz(500);
+  aspect-ratio: 500 / 530;
+
+  @media (max-width: 1199.98px) {
+    flex-basis: sz(420);
+  }
+
+  @media (max-width: 991.98px) {
+    flex-basis: auto;
+    width: min(100%, sz(500));
+    align-self: center;
+  }
+}
+
+.ml-about__backdrop,
+.ml-about__photo {
+  position: absolute;
+  width: 86.6%; // 433 / 500
+  height: 89.81%; // 476 / 530
+  border-radius: sz(260) sz(260) 0 0;
+}
+
+.ml-about__backdrop {
+  left: 13.4%; // 67 / 500
+  top: 10.19%; // 54 / 530
+  background: var(--ml-arch);
+}
+
+.ml-about__photo {
+  left: 7%; // 35 / 500
+  top: 6.42%; // 34 / 530
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 14% center;
+  }
+}
+
+// SVG chấm vàng 100 × 100 (hình tròn 88px + viền trắng 6px tràn ra ngoài).
+.ml-about__dot {
+  position: absolute;
+  left: -6.8%; // (-28 - 6) / 500
+  top: 76.23%; // (410 - 6) / 530
+  width: 20%;
+  height: auto;
+}
+
+.ml-about__ring {
+  position: absolute;
+  left: 88%; // 440 / 500
+  top: 4.53%; // 24 / 530
+  width: 11.2%;
+  height: auto;
+}
+
+.ml-about__content {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: sz(24);
+}
+
+.ml-about__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(64);
+  font-weight: 700;
+  line-height: 1.15;
+
+  @media (max-width: 575.98px) {
+    font-size: sz(44);
+  }
+}
+
+.ml-about__desc {
+  margin: 0;
+  color: var(--ml-text-strong);
+  font-size: sz(18);
+  line-height: sz(28);
+}
+
+.ml-about__checklist {
+  display: flex;
+  flex-direction: column;
+  gap: sz(14);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: sz(14);
+    color: var(--ml-text-strong);
+    font-size: sz(22);
+    font-weight: 600;
+    line-height: sz(28);
+
+    @media (max-width: 575.98px) {
+      font-size: sz(18);
+      line-height: sz(24);
+    }
+  }
+
+  img {
+    flex: 0 0 sz(30);
+    width: sz(30);
+    height: sz(30);
+  }
+}

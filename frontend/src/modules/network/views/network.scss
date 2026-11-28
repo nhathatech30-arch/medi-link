@@ -1,0 +1,132 @@
+@use '../../../core/styles/functions' as *;
+
+// Figma "Mạng lưới Site" (281:1052): sơ đồ 630 × 460 bên trái, nội dung bên phải. Lề ngang 50px.
+.ml-network {
+  background: #fff;
+  padding: sz(88) sz(50);
+
+  @media (max-width: 991.98px) {
+    padding: sz(64) sz(48);
+  }
+
+  @media (max-width: 575.98px) {
+    padding: sz(48) sz(16);
+  }
+}
+
+.ml-network__inner {
+  display: flex;
+  align-items: center;
+  gap: sz(50);
+
+  @media (max-width: 991.98px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: sz(40);
+  }
+}
+
+.ml-network__media {
+  flex: 0 1 sz(630);
+  aspect-ratio: 630 / 460;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  @media (max-width: 991.98px) {
+    flex-basis: auto;
+    width: min(100%, sz(630));
+    align-self: center;
+  }
+}
+
+.ml-network__copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: sz(20);
+}
+
+.ml-network__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(40);
+  font-weight: 700;
+  line-height: sz(52);
+
+  @media (max-width: 575.98px) {
+    font-size: sz(30);
+    line-height: sz(38);
+  }
+}
+
+.ml-network__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(17);
+  line-height: sz(26);
+}
+
+.ml-role {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: sz(10);
+  padding: sz(22) sz(24);
+  background: var(--ml-surface-soft);
+  border-radius: sz(12);
+}
+
+.ml-role__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: sz(12);
+}
+
+.ml-role__tag {
+  padding: sz(5) sz(14);
+  border-radius: sz(100);
+  font-size: sz(12);
+  font-weight: 600;
+  letter-spacing: sz(1.2);
+  line-height: normal;
+
+  &--hub {
+    background: var(--ml-primary);
+    color: #fff;
+  }
+
+  &--spoke {
+    background: var(--ml-sky);
+    color: var(--ml-primary);
+  }
+
+  &--principle {
+    background: var(--ml-gold-soft);
+    color: var(--ml-primary-dark);
+  }
+}
+
+.ml-role__name {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(20);
+  font-weight: 600;
+  line-height: normal;
+}
+
+.ml-role__text {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(15);
+  line-height: sz(23);
+}
