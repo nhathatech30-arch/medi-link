@@ -28,7 +28,7 @@ export const whoWeAre = {
     'Hệ sinh thái ung thư hàng đầu',
     'Kết nối · Tri thức · Cộng đồng',
   ],
-  cta: { label: 'Tìm hiểu MEDI-LINK Onco', href: '#ba-tru-cot' },
+  cta: { label: 'Tìm hiểu MEDI-LINK', href: '/ve-medi-link' },
   image: { src: '/images/photo-lab.webp', alt: 'Nhà nghiên cứu MEDI-LINK làm việc trong phòng thí nghiệm' },
   icons: {
     check: '/images/icon-check.svg',

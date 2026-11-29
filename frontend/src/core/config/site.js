@@ -29,7 +29,8 @@ export const mainNav = [
     label: '3 trụ cột',
     children: [
       { label: 'Center (SMO)', description: 'Trung tâm vận hành nghiên cứu', href: '/center' },
-      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '/academy' },
+      // Tạm ẩn khỏi dropdown; trang /academy vẫn giữ. Bỏ `hidden` để hiện lại.
+      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '/academy', hidden: true },
       { label: 'Community', description: 'Cộng đồng bệnh nhân và chuyên gia', href: ONCOHUB_URL },
     ],
   },

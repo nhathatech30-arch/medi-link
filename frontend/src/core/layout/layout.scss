@@ -99,6 +99,35 @@
   border-radius: sz(14);
   box-shadow: 0 sz(10) sz(28) rgba(20, 51, 77, 0.18);
 
+  // Đóng: mờ đi + nhích lên 8px rồi mới ẩn hẳn (visibility đổi sau khi hiệu ứng chạy xong,
+  // để menu đang đóng không bấm / tab tới được). Mở: hiện ngay, mờ dần vào + trượt nhẹ xuống.
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(sz(-8));
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s;
+
+  .is-open > & {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s linear 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+
+    .is-open > & {
+      transition: none;
+    }
+  }
+
   // Cầu nối vô hình để rê chuột từ nút xuống menu không bị đóng.
   &::before {
     content: '';
@@ -107,10 +136,6 @@
     right: 0;
     bottom: 100%;
     height: sz(16);
-  }
-
-  &[hidden] {
-    display: none;
   }
 }
 

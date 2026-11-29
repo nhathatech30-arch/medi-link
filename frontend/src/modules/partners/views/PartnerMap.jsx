@@ -116,7 +116,7 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
   };
 
   return (
-    <div className="ml-partner-map">
+    <div id="ban-do" className="ml-partner-map">
       <header className="ml-partner-map__head">
         <p className="ml-partner-map__eyebrow">{map.eyebrow}</p>
         <h2 className="ml-partner-map__title">{map.title}</h2>

@@ -68,6 +68,7 @@ $partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
 
 // ---------- Khung bản đồ khu vực (281:2729) ----------
 .ml-partner-map {
+  scroll-margin-top: sz(16); // link /doi-tac#ban-do: chừa khoảng thở dưới header
   min-width: 0;
   display: flex;
   flex-direction: column;
