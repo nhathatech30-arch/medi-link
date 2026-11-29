@@ -15,6 +15,20 @@
   }
 }
 
+// Khi Hub–Spoke đứng ngay sau "Về chúng tôi" (section "Ba trụ cột" ở giữa đang ẩn): hai section cùng nền
+// trắng nên không cộng đủ hai lớp đệm. Bật lại "Ba trụ cột" thì selector này hết khớp, khoảng cách gốc tự trở lại.
+.ml-about + .ml-network {
+  padding-top: sz(40);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(32);
+  }
+
+  @media (max-width: 575.98px) {
+    padding-top: sz(24);
+  }
+}
+
 .ml-network__inner {
   display: flex;
   align-items: center;

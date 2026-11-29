@@ -6,6 +6,9 @@ import './pillars.scss';
 export default function PillarsSection() {
   const { section, items, count } = usePillars();
 
+  // Cờ ẩn/hiện trong pillars.model.js (`pillarsSection.hidden`).
+  if (section.hidden) return null;
+
   return (
     <section id="ba-tru-cot" className="ml-pillars">
       <div className="ml-pillars__head section-x">

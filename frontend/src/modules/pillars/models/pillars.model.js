@@ -11,6 +11,8 @@ import { ONCOHUB_URL } from '@core/config/site.js';
 export const DESIGN_WIDTH = 1440;
 
 export const pillarsSection = {
+  // Tạm ẩn cả section trên trang chủ (desktop + mobile). Bỏ dòng này để hiện lại; dữ liệu bên dưới giữ nguyên.
+  hidden: true,
   title: [
     { text: 'Ba trụ cột MEDI-LINK hướng đến và ' },
     { text: 'đang thực hiện', accent: true },
