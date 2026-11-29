@@ -22,11 +22,11 @@ export const brand = {
   logo: '/images/logo-lotus.webp',
 };
 
-// Mục có `children` hiển thị thành dropdown (Figma "Nav · 3 trụ cột (dropdown)", 327:163).
+// Mục có `children` hiển thị thành dropdown "Các trụ cột" (Figma "Nav · 3 trụ cột (dropdown)", 327:163).
 export const mainNav = [
   { label: 'Trang chủ', href: '/' },
   {
-    label: '3 trụ cột',
+    label: 'Các trụ cột',
     children: [
       { label: 'Center (SMO)', description: 'Trung tâm vận hành nghiên cứu', href: '/center' },
       // Tạm ẩn khỏi dropdown; trang /academy vẫn giữ. Bỏ `hidden` để hiện lại.

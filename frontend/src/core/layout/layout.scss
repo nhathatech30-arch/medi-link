@@ -54,7 +54,7 @@
   margin-left: sz(36);
 }
 
-// ---------- Dropdown "3 trụ cột" (Figma 327:163) ----------
+// ---------- Dropdown "Các trụ cột" (Figma "Nav · 3 trụ cột", 327:163) ----------
 .ml-dropdown {
   position: relative;
 }
@@ -85,7 +85,7 @@
 .ml-dropdown__menu {
   position: absolute;
   top: calc(100% + #{sz(18)});
-  left: sz(-8); // mép trái panel thẳng hàng với chữ "3 trụ cột"
+  left: sz(-8); // mép trái panel thẳng hàng với chữ "Các trụ cột"
   z-index: 1050;
   width: sz(290);
   margin: 0;
@@ -228,7 +228,7 @@
     gap: sz(6);
   }
 
-  // Panel "3 trụ cột": nổi ngay dưới header, rộng gần hết màn (neo vào .navbar, không theo nút).
+  // Panel "Các trụ cột": nổi ngay dưới header, rộng gần hết màn (neo vào .navbar, không theo nút).
   .ml-dropdown {
     position: static;
   }
@@ -265,7 +265,23 @@
   }
 }
 
-// Màn rất hẹp: thu chữ menu để 4 mục vẫn nằm trên một hàng.
+// Nhãn "Các trụ cột" dài hơn "3 trụ cột" của Figma → dưới 390px thu nhẹ chữ menu và bỏ khoảng cách tối
+// thiểu (vẫn chia đều bằng space-between) để 4 mục nằm gọn trên một hàng trong lề 20px.
+@media (max-width: 389.98px) {
+  .ml-header__nav {
+    gap: 0;
+
+    .nav-link {
+      font-size: sz(13.5);
+    }
+  }
+
+  .ml-dropdown__toggle {
+    gap: sz(4);
+  }
+}
+
+// Màn rất hẹp: thu thêm chữ menu và lề để 4 mục vẫn nằm trên một hàng.
 @media (max-width: 359.98px) {
   .ml-header__bar {
     padding-left: sz(12);
@@ -273,7 +289,7 @@
   }
 
   .ml-header__nav .nav-link {
-    font-size: sz(13);
+    font-size: sz(12.5);
   }
 
   .ml-header__cta-mobile {

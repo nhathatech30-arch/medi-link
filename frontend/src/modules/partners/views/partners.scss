@@ -16,6 +16,12 @@ $partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
     padding-top: sz(56);
     padding-bottom: sz(56);
   }
+
+  // Figma mobile (423:1814): đệm 48 trên/dưới.
+  @media (max-width: 575.98px) {
+    padding-top: sz(48);
+    padding-bottom: sz(48);
+  }
 }
 
 .ml-partners-network__inner {
@@ -23,8 +29,9 @@ $partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
   flex-direction: column;
   gap: sz(48);
 
+  // Figma mobile: tiêu đề cách thẻ bản đồ 28.
   @media (max-width: 575.98px) {
-    gap: sz(32);
+    gap: sz(28);
   }
 }
 
@@ -42,9 +49,10 @@ $partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
   font-weight: 700;
   line-height: 1.24; // 52/42
 
+  // Figma mobile (423:1816): 28/35. "MEDI-LINK" không bị ngắt giữa chữ (useBrandNoBreak).
   @media (max-width: 575.98px) {
     font-size: sz(28);
-    line-height: 1.25;
+    line-height: sz(35);
   }
 }
 
@@ -375,6 +383,12 @@ $partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
   @media (max-width: 991.98px) {
     min-height: 0;
   }
+
+  // Figma mobile ẩn danh sách cạnh bản đồ (423:1906, hidden): chạm vào tỉnh thì thông tin hiện ngay
+  // dưới bản đồ (.ml-partner-map__panel); danh sách đầy đủ nằm ở phần thẻ đối tác phía dưới.
+  @media (max-width: 575.98px) {
+    display: none;
+  }
 }
 
 // Phủ kín cột (cao bằng khung bản đồ) và cuộn dọc; phần đệm chừa chỗ cho bóng thẻ.
@@ -557,6 +571,11 @@ a.ml-partner-card__link:hover {
     padding-top: sz(48);
     padding-bottom: sz(64);
   }
+
+  // Figma mobile (423:2002): danh sách kết thúc cách footer 32.
+  @media (max-width: 575.98px) {
+    padding-bottom: sz(32);
+  }
 }
 
 .ml-partner-tabs {
@@ -565,9 +584,9 @@ a.ml-partner-card__link:hover {
   gap: sz(12);
   margin-bottom: sz(40);
 
+  // Figma mobile (423:1993): tab cách nhau 10, cách danh sách 40.
   @media (max-width: 575.98px) {
-    gap: sz(8);
-    margin-bottom: sz(28);
+    gap: sz(10);
   }
 }
 
@@ -600,9 +619,10 @@ a.ml-partner-card__link:hover {
     outline-offset: 2px;
   }
 
+  // Figma mobile (423:1994): đệm 12 × 20, chữ 15 → cao 45 (đủ vùng chạm).
   @media (max-width: 575.98px) {
     min-height: sz(44);
-    padding: sz(10) sz(18);
+    padding: sz(12) sz(20);
     font-size: sz(15);
   }
 
@@ -631,9 +651,10 @@ a.ml-partner-card__link:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  // Figma mobile (423:2002): 1 cột, thẻ cách nhau 12.
   @media (max-width: 575.98px) {
     grid-template-columns: 1fr;
-    gap: sz(16);
+    gap: sz(12);
   }
 }
 
@@ -654,9 +675,12 @@ a.ml-partner-card__link:hover {
     filter: none;
   }
 
+  // Figma mobile (423:2003): đệm 14, các dòng cách 8, bo 16.
   @media (max-width: 575.98px) {
     min-height: 0;
-    padding: sz(22);
+    gap: sz(8);
+    padding: sz(14);
+    border-radius: sz(16);
   }
 }
 
@@ -686,6 +710,16 @@ a.ml-partner-card__link:hover {
     padding: sz(20);
     background: var(--ml-surface-blue);
   }
+
+  // Figma mobile (423:2004): logo nằm gọn trong khung cao 80 (thẻ "sắp ra mắt": khung 44).
+  @media (max-width: 575.98px) {
+    height: sz(80);
+
+    .ml-partner-card--soon & {
+      height: sz(44);
+      padding: 0;
+    }
+  }
 }
 
 .ml-partner-card__label {
@@ -706,6 +740,11 @@ a.ml-partner-card__link:hover {
   font-size: sz(20);
   font-weight: 700;
   line-height: 1.4;
+
+  // Figma mobile (423:2007): 17.
+  @media (max-width: 575.98px) {
+    font-size: sz(17);
+  }
 }
 
 .ml-partner-card__desc {
