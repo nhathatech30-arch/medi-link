@@ -3,10 +3,11 @@ import SmartLink from '@core/ui/SmartLink.jsx';
 import BrandLogo from '@core/ui/BrandLogo.jsx';
 import { brand, footerNav, footerLegal, contactInfo, copyright } from '@core/config/site.js';
 
+// Link có `hidden: true` trong site.js không hiện (dữ liệu vẫn giữ để mở lại sau).
 function LinkList({ links }) {
   return (
     <ul className="ml-footer__list">
-      {links.map((link) => (
+      {links.filter((link) => !link.hidden).map((link) => (
         <li key={link.label}>
           <SmartLink href={link.href}>{link.label}</SmartLink>
         </li>

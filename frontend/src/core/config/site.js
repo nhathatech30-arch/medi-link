@@ -46,7 +46,7 @@ export const footerNav = {
   links: [
     { label: 'Giới thiệu', href: '/#gioi-thieu' },
     { label: 'Center', href: '/center' },
-    { label: 'Academy', href: '/academy' },
+    { label: 'Academy', href: '/academy', hidden: true }, // tạm ẩn, trang /academy vẫn giữ
     { label: 'Community', href: ONCOHUB_URL },
     { label: 'Đối tác', href: '/doi-tac' },
     { label: 'Tin tức và Tài liệu', href: '#' },

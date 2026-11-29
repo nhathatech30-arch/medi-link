@@ -4,7 +4,7 @@ import { usePillars } from '../controllers/usePillars.js';
 import './pillars.scss';
 
 export default function PillarsSection() {
-  const { section, items } = usePillars();
+  const { section, items, count } = usePillars();
 
   return (
     <section id="ba-tru-cot" className="ml-pillars">
@@ -23,7 +23,7 @@ export default function PillarsSection() {
         </p>
       </div>
 
-      <div className="ml-pillars__stage">
+      <div className={`ml-pillars__stage${count === 2 ? ' ml-pillars__stage--two' : ''}`}>
         <img className="ml-pillars__wave" src={section.wave} alt="" width="1611.97" height="153.257" />
 
         {items.map((p) => (
