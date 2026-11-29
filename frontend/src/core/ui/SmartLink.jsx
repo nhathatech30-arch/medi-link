@@ -1,7 +1,7 @@
 // Liên kết dùng chung cho mọi trang:
 // - http(s)://… → <a> mở tab mới (website ngoài, ví dụ OncoHub)
 // - '#', mailto:, tel: → <a> thường
-// - đường dẫn nội bộ ('/', '/ve-medi-link', '/#lien-he') → <Link> của react-router, không tải lại trang.
+// - đường dẫn nội bộ ('/', '/ve-medi-link', '/lien-he?chu-de=smo') → <Link> của react-router, không tải lại trang.
 // Mục trỏ tới trang đang xem (không có #) được gắn aria-current="page".
 import { Link, useLocation } from 'react-router-dom';
 import { linkProps } from './linkProps.js';

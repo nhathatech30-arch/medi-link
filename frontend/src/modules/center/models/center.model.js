@@ -1,5 +1,6 @@
 // M – nội dung trang Center (SMO) (Figma "TR02 · Center", 281:1815).
 // Các frame bị ẩn trong Figma ("Ba gói dịch vụ" 281:1877, băng CTA 281:1906) chưa làm.
+import { contactLink } from '@core/config/site.js';
 
 // Hero (281:1827)
 export const centerHero = {
@@ -10,8 +11,8 @@ export const centerHero = {
   ],
   description:
     'Mười hai nhóm dịch vụ và ba gói cho Sponsor/CRO và các site, để nghiên cứu vận hành đúng quy trình.',
-  // Cuộn tới form liên hệ ở cuối chính trang này.
-  cta: { label: 'Yêu cầu báo giá', href: '/center#lien-he' },
+  // Mở trang Liên hệ, chọn sẵn chủ đề "Dịch vụ SMO".
+  cta: { label: 'Yêu cầu báo giá', href: contactLink('smo') },
   background: '/images/center-hero-ribbon.svg',
 };
 

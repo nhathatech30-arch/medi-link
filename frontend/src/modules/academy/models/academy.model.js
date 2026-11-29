@@ -1,13 +1,14 @@
 // M – nội dung trang Academy (Figma "TR02 · Academy", 281:2099).
 // Các frame bị ẩn trong Figma ("Ba cấp độ đào tạo" 281:2161, băng CTA 281:2190) chưa làm.
+import { contactLink } from '@core/config/site.js';
 
 // Hero (281:2111) – ribbon nền giống hệt trang Center nên dùng chung file.
 export const academyHero = {
   title: [{ text: 'Academy – Nhà máy đào tạo CRC cho mạng lưới nghiên cứu lâm sàng' }],
   description:
     'Chuẩn hoá năng lực CRC, nhân sự site và nghiên cứu viên theo ICH-GCP, góp phần giải quyết bài toán thiếu CRC có kinh nghiệm tại Việt Nam.',
-  // Cuộn tới form liên hệ ở cuối chính trang này.
-  cta: { label: 'Đăng ký tư vấn', href: '/academy#lien-he' },
+  // Mở trang Liên hệ, chọn sẵn chủ đề "Academy".
+  cta: { label: 'Đăng ký tư vấn', href: contactLink('academy') },
   background: '/images/center-hero-ribbon.svg',
 };
 

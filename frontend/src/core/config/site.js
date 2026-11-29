@@ -2,6 +2,11 @@
 // Các liên kết trỏ tới route riêng hoặc id section trên trang chủ; khi có trang riêng
 // thì đổi `href` sang đường dẫn route.
 
+// Trang Liên hệ (Figma "Trang liên hệ", 281:2372). Thêm `?chu-de=<id>` để chọn sẵn chủ đề trong form
+// (id xem `contactTopics` trong modules/contact/models/contactPage.model.js), ví dụ '/lien-he?chu-de=smo'.
+export const CONTACT_PATH = '/lien-he';
+export const contactLink = (topic) => (topic ? `${CONTACT_PATH}?chu-de=${topic}` : CONTACT_PATH);
+
 // Trang cộng đồng ONCOHUB (trụ cột 3 / Community) — website riêng.
 export const ONCOHUB_URL = 'https://oncohub.medilinkvn.com/';
 
@@ -33,7 +38,7 @@ export const mainNav = [
 ];
 
 // `shortLabel`: nút gọn trên thanh header ở mobile/tablet (menu thu gọn).
-export const headerCta = { label: 'Liên hệ hợp tác', shortLabel: 'Liên hệ', href: '/#lien-he' };
+export const headerCta = { label: 'Liên hệ hợp tác', shortLabel: 'Liên hệ', href: CONTACT_PATH };
 
 // Footer (Figma 281:1267)
 export const footerNav = {
@@ -45,7 +50,7 @@ export const footerNav = {
     { label: 'Community', href: ONCOHUB_URL },
     { label: 'Đối tác', href: '/doi-tac' },
     { label: 'Tin tức và Tài liệu', href: '#' },
-    { label: 'Liên hệ', href: '/#lien-he' },
+    { label: 'Liên hệ', href: CONTACT_PATH },
   ],
 };
 
@@ -54,12 +59,14 @@ export const footerLegal = {
   links: [{ label: 'Chính sách bảo mật và điều khoản', href: '#' }],
 };
 
+// Thông tin liên hệ của công ty — dùng chung cho footer và trang Liên hệ (sửa ở đây là đổi cả hai nơi).
 export const contactInfo = {
   title: 'LIÊN HỆ',
   company: 'CÔNG TY TNHH ĐẦU TƯ Y TẾ MEDI - LINK',
   taxCode: '0402365152',
   phone: { label: '0901 141 599', href: 'tel:+84901141599' },
   email: { label: 'Info@medilinkvn.com', href: 'mailto:Info@medilinkvn.com' },
+  address: 'Số 08 Trần Nam Trung, Phường Hòa Xuân, Thành phố Đà Nẵng, Việt Nam',
 };
 
 export const copyright =
