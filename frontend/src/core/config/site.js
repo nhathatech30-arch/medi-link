@@ -1,5 +1,5 @@
 // Thông tin thương hiệu + menu dùng chung cho Header/Footer (Figma page "Medilink", frame 281:463).
-// Các liên kết trỏ tới id section trên trang chủ; khi có trang riêng (Đối tác…)
+// Các liên kết trỏ tới route riêng hoặc id section trên trang chủ; khi có trang riêng
 // thì đổi `href` sang đường dẫn route.
 
 // Trang cộng đồng ONCOHUB (trụ cột 3 / Community) — website riêng.
@@ -28,7 +28,7 @@ export const mainNav = [
       { label: 'Community', description: 'Cộng đồng bệnh nhân và chuyên gia', href: ONCOHUB_URL },
     ],
   },
-  { label: 'Đối tác', href: '/#doi-tac' },
+  { label: 'Đối tác', href: '/doi-tac' },
   { label: 'Về MEDI-LINK', href: '/ve-medi-link' },
 ];
 
@@ -42,7 +42,7 @@ export const footerNav = {
     { label: 'Center', href: '/center' },
     { label: 'Academy', href: '/academy' },
     { label: 'Community', href: ONCOHUB_URL },
-    { label: 'Đối tác', href: '/#doi-tac' },
+    { label: 'Đối tác', href: '/doi-tac' },
     { label: 'Tin tức và Tài liệu', href: '#' },
     { label: 'Liên hệ', href: '/#lien-he' },
   ],

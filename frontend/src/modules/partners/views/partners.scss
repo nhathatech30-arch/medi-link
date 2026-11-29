@@ -1,0 +1,504 @@
+@use '../../../core/styles/functions' as *;
+
+// Màu riêng của trang Đối tác (Figma 281:2645).
+$partners-line: #cfe0ea;        // viền tab, viền thẻ lưới
+$partners-caption: #5c7385;     // chú thích quần đảo
+$partners-placeholder: #7f98a8; // chữ "[Logo]"
+$partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
+
+// ---------- Bệnh viện kết nối (281:2724) ----------
+.ml-partners-network {
+  padding-top: sz(88);
+  padding-bottom: sz(88);
+  background: var(--ml-surface-blue);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(56);
+    padding-bottom: sz(56);
+  }
+}
+
+.ml-partners-network__inner {
+  display: flex;
+  flex-direction: column;
+  gap: sz(48);
+
+  @media (max-width: 575.98px) {
+    gap: sz(32);
+  }
+}
+
+.ml-partners-network__heading {
+  display: flex;
+  flex-direction: column;
+  gap: sz(14);
+  text-align: center;
+}
+
+.ml-partners-network__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(42);
+  font-weight: 700;
+  line-height: 1.24; // 52/42
+
+  @media (max-width: 575.98px) {
+    font-size: sz(32);
+  }
+}
+
+.ml-partners-network__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(17);
+  line-height: 1.53; // 26/17
+}
+
+// Bản đồ 480px | danh sách. Hàng lưới cao bằng khung bản đồ; danh sách cuộn bên trong.
+.ml-partners-network__body {
+  display: grid;
+  grid-template-columns: sz(480) minmax(0, 1fr);
+  gap: sz(32);
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// ---------- Khung bản đồ khu vực (281:2729) ----------
+.ml-partner-map {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: sz(16);
+  padding: sz(32);
+  background: #fff;
+  border-radius: sz(32);
+  box-shadow: $partners-card-shadow;
+
+  @media (max-width: 991.98px) {
+    width: 100%;
+    max-width: sz(480);
+    margin-inline: auto;
+  }
+
+  @media (max-width: 575.98px) {
+    padding: sz(24) sz(20);
+    border-radius: sz(24);
+  }
+}
+
+.ml-partner-map__head {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: sz(4);
+  font-weight: 600;
+}
+
+.ml-partner-map__eyebrow {
+  margin: 0;
+  color: var(--ml-primary);
+  font-size: sz(12);
+  letter-spacing: 0.12em;
+}
+
+.ml-partner-map__title {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(22);
+  font-weight: 600;
+  line-height: 1.27;
+}
+
+.ml-partner-map__canvas {
+  position: relative;
+  width: 100%;
+  max-width: sz(400);
+  aspect-ratio: 400 / 560;
+}
+
+.ml-partner-map__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ml-partner-map__pin {
+  position: absolute;
+  height: auto;
+}
+
+.ml-partner-map__tag {
+  position: absolute;
+  padding: sz(7) sz(14);
+  color: var(--ml-ink);
+  font-size: sz(14);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: #fff;
+  border-radius: sz(100);
+  box-shadow: $partners-card-shadow;
+
+  @media (max-width: 575.98px) {
+    padding: sz(4) sz(10);
+    font-size: sz(12);
+  }
+}
+
+.ml-partner-map__caption {
+  position: absolute;
+  color: $partners-caption;
+  font-size: sz(9);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ml-partner-map__legend {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: sz(10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ml-text);
+  font-size: sz(14);
+  font-weight: 500;
+  line-height: 1.3;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: sz(10);
+  }
+}
+
+.ml-partner-map__swatch {
+  flex: none;
+  width: sz(16);
+  height: sz(16);
+  border-radius: sz(5);
+}
+
+// ---------- Danh sách đối tác cạnh bản đồ (281:2795) ----------
+.ml-partner-list {
+  position: relative;
+  min-height: sz(320);
+
+  @media (max-width: 991.98px) {
+    min-height: 0;
+  }
+}
+
+// Phủ kín cột (cao bằng khung bản đồ) và cuộn dọc; phần đệm chừa chỗ cho bóng thẻ.
+.ml-partner-list__scroll {
+  position: absolute;
+  inset: sz(-4) sz(-20);
+  display: flex;
+  flex-direction: column;
+  gap: sz(20);
+  margin: 0;
+  padding: sz(4) sz(20) sz(32);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: $partners-line transparent;
+
+  @media (max-width: 991.98px) {
+    position: static;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.ml-partner-row {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: sz(20);
+  min-height: sz(144);
+  padding: sz(24) sz(28);
+  background: #fff;
+  border-radius: sz(24);
+  box-shadow: $partners-card-shadow;
+
+  &--soon {
+    box-shadow: none;
+  }
+
+  @media (max-width: 575.98px) {
+    flex-wrap: wrap;
+    gap: sz(14) sz(16);
+    padding: sz(20);
+  }
+}
+
+.ml-partner-row__logo {
+  flex: none;
+  width: sz(72);
+  height: sz(72);
+  border-radius: 50%;
+
+  @media (max-width: 575.98px) {
+    width: sz(56);
+    height: sz(56);
+  }
+}
+
+.ml-partner-row__body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: sz(6);
+}
+
+.ml-partner-row__place {
+  display: flex;
+  align-items: center;
+  gap: sz(8);
+  margin: 0;
+  color: var(--ml-primary);
+  font-size: sz(12);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.ml-partner-row__dot {
+  flex: none;
+  width: sz(10);
+  height: sz(10);
+  border-radius: 50%;
+}
+
+.ml-partner-row__name {
+  margin: 0;
+  color: var(--ml-ink);
+  font-size: sz(20);
+  font-weight: 600;
+  line-height: 1.4; // 28/20
+
+  @media (max-width: 575.98px) {
+    font-size: sz(17);
+  }
+}
+
+.ml-partner-row__summary {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(14);
+  line-height: 1.5; // 21/14
+}
+
+.ml-partner-row__side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: sz(10);
+
+  @media (max-width: 575.98px) {
+    flex: 1 1 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.ml-partner-row__tag {
+  padding: sz(5) sz(14);
+  color: var(--ml-primary);
+  font-size: sz(12);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  white-space: nowrap;
+  background: var(--ml-surface-blue);
+  border-radius: sz(100);
+}
+
+.ml-partner-row__link {
+  color: var(--ml-primary);
+  font-size: sz(14);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+a.ml-partner-row__link:hover,
+a.ml-partner-card__link:hover {
+  text-decoration: underline;
+}
+
+// ---------- Bộ lọc (281:2663) + lưới thẻ (281:2672) ----------
+.ml-partners-directory {
+  padding-top: sz(64);
+  padding-bottom: sz(96);
+  background: #fff;
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(48);
+    padding-bottom: sz(64);
+  }
+}
+
+.ml-partner-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: sz(12);
+  margin-bottom: sz(40);
+
+  @media (max-width: 575.98px) {
+    gap: sz(8);
+    margin-bottom: sz(28);
+  }
+}
+
+.ml-partner-tabs__tab {
+  padding: sz(12) sz(26);
+  color: var(--ml-primary);
+  font: inherit;
+  font-size: sz(15);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid $partners-line;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--ml-primary);
+  }
+
+  &.is-active {
+    color: #fff;
+    background: var(--ml-primary);
+    border-color: var(--ml-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ml-primary);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 575.98px) {
+    padding: sz(10) sz(18);
+    font-size: sz(14);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.ml-partners-directory__empty {
+  margin: 0;
+  padding: sz(48) 0;
+  color: var(--ml-muted);
+  font-size: sz(15);
+  text-align: center;
+}
+
+.ml-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: sz(24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+    gap: sz(16);
+  }
+}
+
+.ml-partner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: sz(16);
+  min-height: sz(420);
+  padding: sz(28);
+  background: #fff;
+  border: 1px solid $partners-line;
+  border-radius: sz(20);
+  filter: drop-shadow(0 sz(8) sz(12) rgba(23, 79, 112, 0.08));
+
+  &--soon {
+    border-style: dashed;
+    filter: none;
+  }
+
+  @media (max-width: 575.98px) {
+    min-height: 0;
+    padding: sz(22);
+  }
+}
+
+.ml-partner-card__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  height: sz(160);
+  background: #fff;
+  border-radius: sz(14);
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  span {
+    color: $partners-placeholder;
+    font-size: sz(14);
+  }
+
+  .ml-partner-card--soon & {
+    padding: sz(20);
+    background: var(--ml-surface-blue);
+  }
+}
+
+.ml-partner-card__label {
+  margin: 0;
+  color: var(--ml-event-meta);
+  font-size: sz(11);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ml-partner-card__name {
+  margin: 0;
+  color: var(--ml-primary);
+  font-size: sz(20);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ml-partner-card__desc {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(15);
+  line-height: 1.4;
+}
+
+.ml-partner-card__link {
+  color: var(--ml-primary);
+  font-size: sz(14);
+  font-weight: 600;
+  line-height: 1.4;
+}

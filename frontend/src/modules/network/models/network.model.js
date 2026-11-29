@@ -33,6 +33,6 @@ export const hubSpoke = {
       text: 'Mọi kết nối dựa trên nhu cầu và mức độ phù hợp về chuyên môn, không dựa trên số lượng người bệnh của từng bệnh viện. Quyết định điều trị luôn thuộc về người bệnh và bác sĩ điều trị.',
     },
   ],
-  // Trang bản đồ mạng lưới chưa có — tạm trỏ về form liên hệ.
-  cta: { label: 'Xem bản đồ mạng lưới', href: '/#lien-he' },
+  // Bản đồ mạng lưới nằm ở trang Đối tác.
+  cta: { label: 'Xem bản đồ mạng lưới', href: '/doi-tac' },
 };

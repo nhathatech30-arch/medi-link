@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import CenterPage from './pages/CenterPage.jsx';
 import AcademyPage from './pages/AcademyPage.jsx';
+import PartnersPage from './pages/PartnersPage.jsx';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/ve-medi-link" element={<AboutPage />} />
         <Route path="/center" element={<CenterPage />} />
         <Route path="/academy" element={<AcademyPage />} />
+        <Route path="/doi-tac" element={<PartnersPage />} />
       </Route>
     </Routes>
   );
