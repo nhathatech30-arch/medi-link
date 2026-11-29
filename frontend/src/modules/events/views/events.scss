@@ -158,10 +158,9 @@
     font-size: sz(15);
   }
 
-  // Figma mobile (423:461): 13, khối chữ rộng 186 (tràn 10px vào phần đệm thẻ) → mô tả gọn 2 dòng.
+  // Figma mobile (423:461) dùng 13px, nhưng giữ 15px cho dễ đọc (quyết định của chủ dự án).
+  // Khối chữ rộng 186 như Figma (tràn 10px vào phần đệm thẻ).
   @media (max-width: 575.98px) {
-    font-size: sz(13);
-
     .ml-event__body & {
       margin-right: sz(-10); // phải thắng `.ml-event__body p { margin: 0 }`
     }
@@ -182,12 +181,6 @@
     min-height: sz(44);
     margin: sz(-10) 0;
     font-size: sz(15);
-  }
-
-  // Figma mobile (423:462): 13, vẫn giữ vùng bấm 44px.
-  @media (max-width: 575.98px) {
-    margin: sz(-12) 0;
-    font-size: sz(13);
   }
 
   &:hover,
