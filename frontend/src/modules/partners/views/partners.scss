@@ -119,15 +119,93 @@ $partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
   aspect-ratio: 400 / 560;
 }
 
-.ml-partner-map__img {
+// SVG bản đồ chèn inline (export Figma 400 × 560), co theo khung.
+.ml-partner-map__svg svg {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
+}
+
+// Tỉnh có đối tác: rê chuột / chọn → sáng lên (giữ nguyên màu Figma, chỉ tăng độ sáng).
+.ml-partner-map__svg [data-province] {
+  cursor: pointer;
+  outline: none;
+  transition: filter 0.2s ease;
+
+  &.is-active {
+    filter: brightness(1.4) saturate(1.2) drop-shadow(0 0 sz(3) rgba(11, 27, 40, 0.45));
+  }
+
+  &:focus-visible {
+    stroke: var(--ml-ink);
+    stroke-width: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Ghim, nhãn, chú thích nằm trên bản đồ nhưng không chặn chuột / chạm vào tỉnh bên dưới.
+.ml-partner-map__marker,
+.ml-partner-map__caption {
+  pointer-events: none;
 }
 
 .ml-partner-map__pin {
   position: absolute;
   height: auto;
+}
+
+// Tooltip: đặt ở giữa mép trên của tỉnh, mũi tên chỉ xuống.
+.ml-partner-map__tooltip {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: sz(240);
+  padding: sz(10) sz(14);
+  color: var(--ml-text);
+  font-size: sz(13);
+  line-height: 1.4;
+  background: #fff;
+  border-radius: sz(12);
+  box-shadow: $partners-card-shadow, 0 0 0 1px $partners-line;
+  transform: translate(-50%, calc(-100% - #{sz(10)}));
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: sz(-6);
+    width: sz(12);
+    height: sz(12);
+    background: #fff;
+    box-shadow: 1px 1px 0 $partners-line;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  strong {
+    display: block;
+    margin-bottom: sz(4);
+    color: var(--ml-ink);
+    font-size: sz(14);
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0 0 0 sz(16);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  li + li {
+    margin-top: sz(2);
+  }
 }
 
 .ml-partner-map__tag {
@@ -225,9 +303,19 @@ $partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
   background: #fff;
   border-radius: sz(24);
   box-shadow: $partners-card-shadow;
+  transition: box-shadow 0.25s ease;
 
   &--soon {
     box-shadow: none;
+  }
+
+  // Đối tác thuộc tỉnh vừa bấm trên bản đồ.
+  &.is-highlighted {
+    box-shadow: $partners-card-shadow, 0 0 0 2px var(--ml-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 
   @media (max-width: 575.98px) {

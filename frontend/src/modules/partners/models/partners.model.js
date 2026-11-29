@@ -1,5 +1,6 @@
 // M – dữ liệu trang Đối tác (Figma "TR01.4 · Đối tác", 281:2645).
-// Thêm / sửa đối tác chỉ cần sửa file này: danh sách cạnh bản đồ và lưới thẻ cùng đọc từ `partners`.
+// Thêm / sửa đối tác chỉ cần sửa file này: danh sách cạnh bản đồ, tooltip bản đồ và lưới thẻ cùng đọc từ `partners`.
+import vietnamMapSvg from '../assets/vietnam-map.svg?raw';
 
 // Phần đầu trang (281:2725)
 export const partnersIntro = {
@@ -15,11 +16,12 @@ export const regions = {
   nam: 'MIỀN NAM',
 };
 
-// Tag bên phải thẻ danh sách. `comingSoon`: chưa có trang chi tiết, hiện "Coming soon" thay cho link.
+// Tag bên phải thẻ danh sách. `comingSoon`: chưa có trang chi tiết, hiện "Coming soon" thay cho link;
+// `mapNote`: dòng hiện trong tooltip bản đồ thay cho tên đối tác.
 export const partnerTypes = {
   partner: { label: 'ĐỐI TÁC' },
   spoke: { label: 'SPOKE' },
-  comingSoon: { label: 'SẮP RA MẮT', note: 'Coming soon' },
+  comingSoon: { label: 'SẮP RA MẮT', note: 'Coming soon', mapNote: 'Sắp ra mắt' },
 };
 
 // Tab lọc lưới thẻ (281:2663). `hidden: true` → tạm ẩn tab, xoá cờ để bật lại.
@@ -75,11 +77,14 @@ export const mapLegend = [
 ];
 
 // Bản đồ (281:2733). Toạ độ px theo khung 400 × 560 của Figma; view đổi sang % để co giãn.
+// SVG export nguyên bản từ Figma, chèn inline để rê chuột / bấm vào từng tỉnh. Mỗi tỉnh là một
+// <path id="Tỉnh · <tên>">; tỉnh có đối tác nhận ra bằng cách so <tên> với trường `province` của `partners`.
 export const partnerMap = {
   eyebrow: 'BẢN ĐỒ KHU VỰC',
   title: 'Khu vực mạng lưới kết nối',
   image: {
-    src: '/images/partners/vietnam-map.svg',
+    svg: vietnamMapSvg,
+    provinceIdPrefix: 'Tỉnh · ',
     alt: 'Bản đồ Việt Nam 34 tỉnh, thành, tô màu các khu vực có đối tác của MEDI-LINK',
     width: 400,
     height: 560,
