@@ -28,7 +28,7 @@ export default function WhoWeAreSection() {
               </li>
             ))}
           </ul>
-          <a className="btn btn-ml" href={data.cta.href}>
+          <a className="btn btn-ml ml-about__cta" href={data.cta.href}>
             {data.cta.label}
           </a>
         </div>

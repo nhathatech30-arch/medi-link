@@ -14,6 +14,8 @@ export const hero = {
     'MEDI-LINK đồng hành cùng Sponsor/CRO, site nghiên cứu và cộng đồng người bệnh: minh bạch, đúng quy định, không thay thế vai trò CRO.',
   image: { src: '/images/photo-lab.webp', alt: 'Nhà nghiên cứu quan sát mẫu dưới kính hiển vi trong phòng thí nghiệm' },
   background: '/images/hero-bg.svg',
+  // Điện thoại (< 576px): line-art dựng dọc riêng (Figma mobile 423:255).
+  backgroundMobile: '/images/hero-bg-mobile.svg',
 };
 
 export const whoWeAre = {

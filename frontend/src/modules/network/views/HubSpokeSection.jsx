@@ -24,7 +24,7 @@ export default function HubSpokeSection() {
           <p className="ml-network__desc">{data.description}</p>
 
           {data.roles.map((role) => (
-            <article className="ml-role" key={role.tag}>
+            <article className={`ml-role ml-role--${role.tone}`} key={role.tag}>
               <header className="ml-role__head">
                 <span className={`ml-role__tag ml-role__tag--${role.tone}`}>{role.tag}</span>
                 <h3 className="ml-role__name">{role.name}</h3>
@@ -33,7 +33,7 @@ export default function HubSpokeSection() {
             </article>
           ))}
 
-          <SmartLink className="btn btn-ml" href={data.cta.href}>
+          <SmartLink className="btn btn-ml ml-network__cta" href={data.cta.href}>
             {data.cta.label}&nbsp;&nbsp;<span aria-hidden="true">→</span>
           </SmartLink>
         </div>

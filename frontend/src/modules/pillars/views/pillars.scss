@@ -248,23 +248,88 @@
   }
 }
 
+// ---- Điện thoại (< 576px): Figma mobile "Ba trụ cột" (423:573) ----
+// Thẻ trắng mờ, đệm 14: nút tròn 56 | hàng "TRỤ CỘT n" + nhãn pill | mô tả 14/20 bên dưới.
 @media (max-width: 575.98px) {
+  .ml-pillars {
+    padding-top: sz(36);
+    padding-bottom: sz(36);
+  }
+
+  .ml-pillars__head {
+    margin-bottom: sz(20);
+    padding-left: sz(40); // lề section 20 + lề khối tiêu đề 20
+    padding-right: sz(40);
+    text-align: left;
+  }
+
+  .ml-pillars__title {
+    font-size: sz(24);
+    line-height: sz(29);
+  }
+
+  // Figma mobile không có đoạn mô tả dưới tiêu đề.
+  .ml-pillars__desc {
+    display: none;
+  }
+
   .ml-pillars__stage {
-    padding: sz(16) sz(16) 0;
+    gap: sz(12);
+    padding: 0 sz(20);
   }
 
   .ml-pillar {
-    grid-template-columns: sz(72) 1fr;
-    column-gap: sz(16);
-    padding: sz(16);
+    grid-template-columns: sz(56) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'node kicker label'
+      'node text text';
+    column-gap: sz(14);
+    row-gap: sz(6);
+    padding: sz(14);
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: none;
+  }
+
+  // Kicker và mô tả thành ô lưới riêng để kicker nằm cùng hàng với nhãn.
+  .ml-pillar__desc {
+    display: contents;
+  }
+
+  .ml-pillar__kicker {
+    grid-area: kicker;
+  }
+
+  .ml-pillar__text {
+    grid-area: text;
+    font-size: sz(14);
+    line-height: sz(20);
   }
 
   .ml-pillar__node {
-    width: sz(72);
-    height: sz(72);
+    align-self: center;
+    grid-row: 1 / span 2;
+    width: sz(56);
+    height: sz(56);
+    box-shadow: 0 sz(4.67) sz(14) rgba(23, 79, 112, 0.18);
 
+    // Icon Figma mobile = 0.583 × icon desktop (60 × 70 → 35 × 40.8).
     img {
-      transform: scale(0.75);
+      transform: scale(0.5833);
+    }
+  }
+
+  // Nhãn dạng pill trắng như Figma (423:594).
+  .ml-pillar__label {
+    display: inline-block;
+    padding: sz(8.68) sz(23.56);
+    background: #fff;
+    border-radius: sz(62);
+    box-shadow: 0 sz(3.72) sz(11.16) rgba(23, 79, 112, 0.12);
+    font-size: sz(14.88);
+
+    &:hover,
+    &:focus-visible {
+      box-shadow: 0 sz(3.72) sz(11.16) rgba(23, 79, 112, 0.12);
     }
   }
 }

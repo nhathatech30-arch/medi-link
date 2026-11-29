@@ -1,5 +1,5 @@
 // Figma: "Nav · 3 trụ cột (dropdown)" (327:163)
-// Desktop: mở khi rê chuột hoặc bấm; mobile (menu thu gọn): bấm để xổ danh sách lồng bên dưới.
+// Desktop: mở khi rê chuột hoặc bấm; mobile/tablet (< 992px): bấm để mở panel nổi ngay dưới header.
 // Đóng khi bấm ra ngoài, nhấn Esc hoặc chọn một mục.
 import { useEffect, useId, useRef, useState } from 'react';
 import SmartLink from '@core/ui/SmartLink.jsx';
