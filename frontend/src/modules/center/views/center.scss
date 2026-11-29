@@ -1,6 +1,28 @@
 @use '../../../core/styles/functions' as *;
 
 // Hero trang Center dùng component chung core/ui/PageHero.jsx (pageHero.scss).
+// Điện thoại (Figma mobile 423:1350): đệm 48, tiêu đề 32/38, mô tả 18/29; ribbon nằm dưới đáy hero
+// trong Figma nên không thấy → ẩn. Chỉ áp cho Center (Academy chưa có thiết kế mobile).
+.ml-page-hero.ml-page-hero--center {
+  @media (max-width: 575.98px) {
+    padding-top: sz(48);
+    padding-bottom: sz(48);
+
+    .ml-page-hero__bg {
+      display: none;
+    }
+
+    .ml-page-hero__title {
+      font-size: sz(32);
+      line-height: sz(38);
+    }
+
+    .ml-page-hero__desc {
+      font-size: sz(18);
+      line-height: sz(29);
+    }
+  }
+}
 
 // ---------- Mười hai nhóm dịch vụ SMO (Figma 281:1856) ----------
 .ml-services {
@@ -12,6 +34,12 @@
   @media (max-width: 991.98px) {
     padding-top: sz(56);
     padding-bottom: sz(56);
+  }
+
+  // Figma mobile (423:1379): đệm 48 trên/dưới.
+  @media (max-width: 575.98px) {
+    padding-top: sz(48);
+    padding-bottom: sz(48);
   }
 }
 
@@ -36,8 +64,9 @@
   flex-direction: column;
   gap: sz(48);
 
+  // Figma mobile: tiêu đề cách lưới 28.
   @media (max-width: 575.98px) {
-    gap: sz(32);
+    gap: sz(28);
   }
 }
 
@@ -55,8 +84,9 @@
   font-weight: 700;
   line-height: 1.25;
 
+  // Figma mobile (423:1381): 28.
   @media (max-width: 575.98px) {
-    font-size: sz(32);
+    font-size: sz(28);
   }
 }
 
@@ -83,10 +113,11 @@
   }
 
   // 1 cột: mỗi thẻ cao theo nội dung (không kéo bằng thẻ cao nhất).
+  // Figma mobile (423:1383): các thẻ cách 24.
   @media (max-width: 575.98px) {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
-    gap: sz(16);
+    gap: sz(24);
   }
 }
 
@@ -132,6 +163,11 @@
     * {
       transition: none;
     }
+  }
+
+  // Figma mobile (423:1385): đệm 22 × 20.
+  @media (max-width: 575.98px) {
+    padding: sz(22) sz(20);
   }
 }
 

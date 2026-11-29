@@ -12,7 +12,8 @@ export const centerHero = {
   description:
     'Mười hai nhóm dịch vụ và ba gói cho Sponsor/CRO và các site, để nghiên cứu vận hành đúng quy trình.',
   // Mở trang Liên hệ, chọn sẵn chủ đề "Dịch vụ SMO".
-  cta: { label: 'Yêu cầu báo giá', href: contactLink('smo') },
+  // `hidden: true`: tạm ẩn nút trên mọi kích thước màn hình; bỏ dòng hidden để hiện lại.
+  cta: { label: 'Yêu cầu báo giá', href: contactLink('smo'), hidden: true },
   background: '/images/center-hero-ribbon.svg',
 };
 
