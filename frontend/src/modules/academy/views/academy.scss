@@ -1,5 +1,13 @@
 @use '../../../core/styles/functions' as *;
 
+// ---------- Hero (dùng chung core/ui/PageHero) ----------
+// Tiêu đề Academy dài hơn Center: trên điện thoại giảm còn 26px để còn khoảng 3 dòng.
+.ml-page-hero--academy .ml-page-hero__title {
+  @media (max-width: 575.98px) {
+    font-size: sz(26);
+  }
+}
+
 // ---------- "Academy đào tạo những gì?" (Figma 281:2140) ----------
 // Cùng kiểu nền với "Mười hai nhóm dịch vụ SMO" trang Center: ảnh lab + lớp phủ xanh nhạt 88%,
 // padding 88/100, heading căn giữa, các khối cách nhau 48.

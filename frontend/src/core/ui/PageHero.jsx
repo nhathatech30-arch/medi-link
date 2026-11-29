@@ -3,9 +3,10 @@
 import SmartLink from './SmartLink.jsx';
 import './pageHero.scss';
 
-export default function PageHero({ title, description, cta, background }) {
+// `className` (không bắt buộc): class riêng của từng trang để chỉnh nhỏ, ví dụ cỡ tiêu đề trên điện thoại.
+export default function PageHero({ title, description, cta, background, className }) {
   return (
-    <section id="top" className="ml-page-hero section-x">
+    <section id="top" className={`ml-page-hero section-x${className ? ` ${className}` : ''}`}>
       <img className="ml-page-hero__bg" src={background} alt="" aria-hidden="true" />
       <div className="ml-page-hero__inner section-inner">
         <h1 className="ml-page-hero__title">

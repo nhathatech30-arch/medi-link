@@ -77,10 +77,11 @@
     object-fit: cover;
   }
 
+  // Mobile: ảnh ngang 16:9 thay vì gần vuông cho thẻ gọn hơn.
   @media (max-width: 575.98px) {
     width: 100%;
     height: auto;
-    aspect-ratio: 200 / 180;
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -110,6 +111,10 @@
   color: var(--ml-event-meta);
   font-size: sz(12);
   font-weight: 600;
+
+  @media (max-width: 991.98px) {
+    font-size: sz(13);
+  }
 }
 
 .ml-event__title {
@@ -122,6 +127,10 @@
 .ml-event__excerpt {
   color: var(--ml-text);
   font-size: sz(14);
+
+  @media (max-width: 991.98px) {
+    font-size: sz(15);
+  }
 }
 
 .ml-event__more {
@@ -131,6 +140,14 @@
   font-size: sz(14);
   font-weight: 600;
   text-decoration: none;
+
+  // Mobile/tablet: vùng bấm cao 44px.
+  @media (max-width: 991.98px) {
+    align-items: center;
+    min-height: sz(44);
+    margin: sz(-10) 0;
+    font-size: sz(15);
+  }
 
   &:hover,
   &:focus-visible {

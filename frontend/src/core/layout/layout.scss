@@ -139,15 +139,43 @@
   font-size: sz(12);
 }
 
+// Nút "Liên hệ" gọn trên thanh header (chỉ hiện khi menu thu gọn, < 992px).
+.ml-header__cta-mobile {
+  --bs-btn-padding-x: #{sz(18)};
+  --bs-btn-padding-y: #{sz(11)};
+  margin-left: auto;
+  margin-right: sz(12);
+  white-space: nowrap;
+  box-shadow: none;
+}
+
 @media (max-width: 991.98px) {
+  // Nút ☰ đủ 44 × 44 để bấm bằng ngón tay.
+  .ml-header__bar .navbar-toggler {
+    min-width: sz(48);
+    min-height: sz(44);
+    padding: sz(8) sz(10);
+  }
+
   .ml-header__nav {
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0;
     padding-top: sz(8);
 
+    // Cả hàng (không chỉ phần chữ) là vùng bấm.
     .nav-link {
+      display: flex;
+      width: 100%;
       padding: sz(12) 0;
     }
+  }
+
+  .ml-dropdown__item {
+    padding: sz(12) sz(14);
+  }
+
+  .ml-dropdown__desc {
+    font-size: sz(14);
   }
 
   .ml-header__cta {
@@ -188,9 +216,19 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: sz(64);
 
-  @media (max-width: 767.98px) {
+  // Tablet: logo + mô tả một hàng riêng, hai cột link bên dưới.
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: sz(36) sz(32);
+
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 575.98px) {
     grid-template-columns: 1fr;
-    gap: sz(36);
+    gap: sz(28);
   }
 }
 
@@ -239,6 +277,23 @@
   padding: 0;
   list-style: none;
   font-style: normal;
+
+  // Mobile/tablet: mỗi link cao ~44px để bấm bằng ngón tay (bù lại bỏ khoảng cách giữa các dòng).
+  @media (max-width: 991.98px) {
+    gap: 0;
+
+    > * {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 0.3em;
+      min-height: sz(40);
+    }
+
+    a {
+      padding: sz(11) 0;
+    }
+  }
 }
 
 .ml-footer__title {
@@ -265,4 +320,9 @@
   margin: 0;
   color: var(--ml-surface-blue);
   font-size: sz(13);
+
+  @media (max-width: 991.98px) {
+    font-size: sz(14);
+    line-height: 1.5;
+  }
 }

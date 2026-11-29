@@ -45,7 +45,8 @@
   }
 
   @media (max-width: 575.98px) {
-    font-size: sz(32);
+    font-size: sz(28);
+    line-height: 1.25;
   }
 }
 
@@ -66,4 +67,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
+
+  @media (max-width: 991.98px) {
+    --bs-btn-font-size: #{sz(15)};
+  }
 }

@@ -51,8 +51,8 @@
   line-height: sz(52);
 
   @media (max-width: 575.98px) {
-    font-size: sz(34);
-    line-height: sz(40);
+    font-size: sz(30);
+    line-height: sz(38);
   }
 }
 
@@ -85,6 +85,7 @@
 }
 
 // Trường dạng gạch chân: nhãn 14/22, ô nhập cao 28px (56px với ô nhiều dòng), viền dưới 1px.
+// Mobile/tablet: nhãn 15px, ô nhập cao 44px (88px ô nhiều dòng) cho dễ chạm.
 .ml-field {
   position: relative;
   display: flex;
@@ -125,6 +126,20 @@
     height: sz(57);
     resize: vertical;
   }
+
+  @media (max-width: 991.98px) {
+    label {
+      font-size: sz(15);
+    }
+
+    input {
+      height: sz(44);
+    }
+
+    &--multiline textarea {
+      height: sz(88);
+    }
+  }
 }
 
 .ml-field__error {
@@ -135,6 +150,10 @@
   color: #c0392b;
   font-size: sz(12);
   line-height: sz(16);
+
+  @media (max-width: 991.98px) {
+    font-size: sz(13);
+  }
 }
 
 .ml-contact__hint {
@@ -142,6 +161,10 @@
   color: var(--ml-muted);
   font-size: sz(13);
   line-height: sz(22);
+
+  @media (max-width: 991.98px) {
+    font-size: sz(14);
+  }
 }
 
 .ml-contact__status {

@@ -59,8 +59,8 @@
   }
 
   @media (max-width: 575.98px) {
-    font-size: sz(34);
-    line-height: sz(42);
+    font-size: sz(30);
+    line-height: sz(38);
   }
 }
 
@@ -101,14 +101,23 @@
     height: sz(440);
   }
 
+  // Mobile/tablet: khung ảnh ngang, thấp để cả hero vừa khoảng một màn hình.
   @media (max-width: 991.98px) {
     flex-basis: auto;
     width: 100%;
-    max-width: sz(468);
+    max-width: sz(560);
     height: auto;
-    aspect-ratio: 468 / 497;
+    aspect-ratio: 16 / 10;
     align-self: center;
     border-top-left-radius: sz(96);
+
+    img {
+      object-position: center 35%;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    border-top-left-radius: sz(64);
   }
 }
 
@@ -218,8 +227,12 @@
   font-weight: 700;
   line-height: 1.15;
 
-  @media (max-width: 575.98px) {
+  @media (max-width: 991.98px) {
     font-size: sz(44);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(34);
   }
 }
 

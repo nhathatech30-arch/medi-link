@@ -32,7 +32,8 @@ export const mainNav = [
   { label: 'Về MEDI-LINK', href: '/ve-medi-link' },
 ];
 
-export const headerCta = { label: 'Liên hệ hợp tác', href: '/#lien-he' };
+// `shortLabel`: nút gọn trên thanh header ở mobile/tablet (menu thu gọn).
+export const headerCta = { label: 'Liên hệ hợp tác', shortLabel: 'Liên hệ', href: '/#lien-he' };
 
 // Footer (Figma 281:1267)
 export const footerNav = {

@@ -16,6 +16,11 @@ export default function Header() {
           <BrandLogo />
         </SmartLink>
 
+        {/* Mobile/tablet: nút liên hệ luôn hiện trên thanh header, không cần mở menu. */}
+        <SmartLink className="btn btn-ml ml-header__cta-mobile d-lg-none" href={headerCta.href} onClick={close}>
+          {headerCta.shortLabel}
+        </SmartLink>
+
         <button
           className="navbar-toggler"
           type="button"

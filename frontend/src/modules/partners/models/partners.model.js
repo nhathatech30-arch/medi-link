@@ -98,8 +98,9 @@ export const partnerMap = {
     { label: 'Đồng Nai', legendId: 'mien-nam', pin: [184, 421], tag: [212, 412] },
     { label: 'TP. Hồ Chí Minh', legendId: 'sap-ra-mat', pin: [182, 462], tag: [212, 458] },
   ],
+  // `edge: 'right'`: chú thích chạm mép phải khung — trên điện thoại canh theo mép phải để không tràn.
   captions: [
-    { text: 'Quần đảo Hoàng Sa', at: [330, 284] },
+    { text: 'Quần đảo Hoàng Sa', at: [330, 284], edge: 'right' },
     { text: 'Quần đảo Trường Sa', at: [300, 528] },
   ],
 };

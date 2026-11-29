@@ -180,6 +180,7 @@
   }
 
   .ml-pillar {
+    position: relative;
     display: grid;
     grid-template-columns: sz(96) 1fr;
     grid-template-areas:
@@ -209,6 +210,24 @@
     padding: 0;
     box-shadow: none;
     font-size: sz(22);
+
+    // Cả thẻ là vùng bấm (liên kết "kéo giãn" phủ toàn thẻ).
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    &:hover,
+    &:focus-visible {
+      box-shadow: none;
+    }
+  }
+
+  .ml-pillar:has(.ml-pillar__label:focus-visible) {
+    outline: 2px solid var(--ml-primary);
+    outline-offset: 2px;
   }
 
   .ml-pillar__node {

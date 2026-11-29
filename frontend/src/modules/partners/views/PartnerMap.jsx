@@ -2,7 +2,8 @@
 // Tương tác (không đổi bố cục / màu Figma):
 // - rê chuột / focus bàn phím vào tỉnh có đối tác: tỉnh sáng lên + tooltip (tên tỉnh, đối tác ở đó);
 // - bấm (hoặc Enter): báo `onSelect` để danh sách bên phải cuộn tới và tô sáng đối tác của tỉnh;
-// - chạm (điện thoại): hiện tooltip, chạm ra ngoài để đóng.
+// - chạm (điện thoại / tablet): thông tin hiện trong khung ngay dưới bản đồ (không che nhãn tỉnh),
+//   chạm ra ngoài hoặc nút × để đóng. Nhãn tên tỉnh cũng là vùng chạm cho tỉnh đó (tỉnh nhỏ khó chạm trúng).
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usePartnerMap } from '../controllers/usePartners.js';
 
@@ -39,8 +40,10 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
   const [tipBox, setTipBox] = useState(null);
 
   const selected = selection?.name ?? null;
-  const tipName = hovered ?? focused ?? (selection?.via === 'touch' ? selected : null);
+  // Tooltip nổi: chuột / bàn phím. Khung dưới bản đồ: chọn bằng chạm.
+  const tipName = hovered ?? focused;
   const tip = tipName ? provinces.get(tipName) : null;
+  const docked = selection?.via === 'touch' ? provinces.get(selected) : null;
 
   // Gắn data-province / tabindex / nhãn cho các <path> tỉnh có đối tác (một lần sau khi chèn SVG).
   useLayoutEffect(() => {
@@ -83,7 +86,7 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
   useEffect(() => {
     if (!selection) return undefined;
     const onDown = (e) => {
-      if (!e.target.closest?.('[data-province]')) onClear();
+      if (!e.target.closest?.('[data-province], .ml-partner-map__panel')) onClear();
     };
     const onKey = (e) => e.key === 'Escape' && onClear();
     document.addEventListener('pointerdown', onDown);
@@ -119,38 +122,61 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
         <h2 className="ml-partner-map__title">{map.title}</h2>
       </header>
 
-      <div className="ml-partner-map__canvas">
+      <div
+        className="ml-partner-map__canvas"
+        onPointerDown={(e) => (pointerType.current = e.pointerType)}
+        onPointerOver={(e) => e.pointerType === 'mouse' && setHovered(provinceOf(e))}
+        onPointerLeave={() => setHovered(null)}
+        onFocus={(e) => e.target.matches(':focus-visible') && setFocused(provinceOf(e))}
+        onBlur={() => setFocused(null)}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
+      >
         <div
           ref={svgRef}
           className="ml-partner-map__svg"
           role="group"
           aria-label={map.image.alt}
-          onPointerDown={(e) => (pointerType.current = e.pointerType)}
-          onPointerOver={(e) => e.pointerType === 'mouse' && setHovered(provinceOf(e))}
-          onPointerLeave={() => setHovered(null)}
-          onFocus={(e) => setFocused(provinceOf(e))}
-          onBlur={() => setFocused(null)}
-          onClick={handleClick}
-          onKeyDown={handleKeyDown}
           dangerouslySetInnerHTML={{ __html: svgMarkup }}
         />
-        {pins.map((p) => (
-          <div key={p.label} className="ml-partner-map__marker" aria-hidden="true">
-            <img
-              className="ml-partner-map__pin"
-              src={p.legend.pin}
-              alt=""
-              width="18"
-              height="18"
-              style={{ ...at(p.pin), width: pct(18, W) }}
-            />
-            <span className="ml-partner-map__tag" style={at(p.tag)}>
-              {p.label}
-            </span>
-          </div>
-        ))}
+        {pins.map((p) => {
+          // Nhãn của tỉnh có đối tác bấm / chạm được (trùng chức năng với <path> nên bỏ khỏi tab và trình đọc màn hình).
+          const tappable = provinces.has(p.label);
+          return (
+            <div key={p.label} className="ml-partner-map__marker" aria-hidden="true">
+              <img
+                className="ml-partner-map__pin"
+                src={p.legend.pin}
+                alt=""
+                width="18"
+                height="18"
+                style={{ ...at(p.pin), width: pct(18, W) }}
+              />
+              {tappable ? (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  className="ml-partner-map__tag is-tappable"
+                  data-province={p.label}
+                  style={at(p.tag)}
+                >
+                  {p.label}
+                </button>
+              ) : (
+                <span className="ml-partner-map__tag" style={at(p.tag)}>
+                  {p.label}
+                </span>
+              )}
+            </div>
+          );
+        })}
         {map.captions.map((c) => (
-          <span key={c.text} className="ml-partner-map__caption" style={at(c.at)} aria-hidden="true">
+          <span
+            key={c.text}
+            className={`ml-partner-map__caption${c.edge === 'right' ? ' ml-partner-map__caption--edge' : ''}`}
+            style={at(c.at)}
+            aria-hidden="true"
+          >
             {c.text}
           </span>
         ))}
@@ -166,6 +192,34 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
                 ))}
               </ul>
             )}
+          </div>
+        )}
+      </div>
+
+      {/* Chạm vào tỉnh (điện thoại / tablet): thông tin hiện ngay dưới bản đồ. */}
+      <div className="ml-partner-map__panel-slot" aria-live="polite">
+        {docked && (
+          <div className="ml-partner-map__panel">
+            <span
+              className="ml-partner-map__swatch"
+              style={{ background: docked.partners[0].legend.color }}
+              aria-hidden="true"
+            />
+            <div className="ml-partner-map__panel-body">
+              <strong>{docked.name}</strong>
+              {docked.note ? (
+                <p>{docked.note}</p>
+              ) : (
+                <ul>
+                  {docked.partners.map((p) => (
+                    <li key={p.slug}>{p.name}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <button type="button" className="ml-partner-map__panel-close" aria-label="Đóng" onClick={onClear}>
+              ×
+            </button>
           </div>
         )}
       </div>
