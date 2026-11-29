@@ -52,7 +52,7 @@ export default function PartnersNetworkSection() {
                   data-province={p.province}
                   className={[
                     'ml-partner-row',
-                    p.type === 'comingSoon' && 'ml-partner-row--soon',
+                    p.comingSoon && 'ml-partner-row--soon',
                     highlighted === p.province && 'is-highlighted',
                   ]
                     .filter(Boolean)
@@ -81,7 +81,7 @@ export default function PartnersNetworkSection() {
                         Xem chi tiết&nbsp;&nbsp;<span aria-hidden="true">→</span>
                       </SmartLink>
                     ) : (
-                      <span className="ml-partner-row__link">{p.typeInfo.note}</span>
+                      <span className="ml-partner-row__link">{p.linkText}</span>
                     )}
                   </div>
                 </li>

@@ -188,7 +188,7 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
             ) : (
               <ul>
                 {tip.partners.map((p) => (
-                  <li key={p.slug}>{p.name}</li>
+                  <li key={p.slug}>{p.mapName}</li>
                 ))}
               </ul>
             )}
@@ -212,7 +212,7 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
               ) : (
                 <ul>
                   {docked.partners.map((p) => (
-                    <li key={p.slug}>{p.name}</li>
+                    <li key={p.slug}>{p.mapName}</li>
                   ))}
                 </ul>
               )}

@@ -631,6 +631,48 @@ a.ml-partner-card__link:hover {
   }
 }
 
+// Lưới chính thức → ghi chú → lưới tiềm năng, cách nhau 24 (Figma 281:2672) / 12 trên điện thoại (423:2002).
+.ml-partners-directory__panel {
+  display: flex;
+  flex-direction: column;
+  gap: sz(24);
+
+  @media (max-width: 575.98px) {
+    gap: sz(12);
+  }
+}
+
+// Ghi chú "Đối tác tiềm năng" (Figma 452:242; mobile 452:245 — mô tả giữ 15px cho dễ đọc).
+.ml-partner-note {
+  display: flex;
+  flex-direction: column;
+  gap: sz(4);
+  padding-top: sz(16);
+  line-height: 1.4;
+
+  @media (max-width: 575.98px) {
+    padding-top: sz(8);
+  }
+}
+
+.ml-partner-note__title {
+  margin: 0;
+  color: var(--ml-primary);
+  font-size: sz(20);
+  font-weight: 700;
+  line-height: 1.4;
+
+  @media (max-width: 575.98px) {
+    font-size: sz(17);
+  }
+}
+
+.ml-partner-note__text {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: sz(15);
+}
+
 .ml-partners-directory__empty {
   margin: 0;
   padding: sz(48) 0;
@@ -706,7 +748,8 @@ a.ml-partner-card__link:hover {
     font-size: sz(14);
   }
 
-  .ml-partner-card--soon & {
+  // Chưa có logo (BV Hòa Xuân, TP. HCM): ô nền xanh nhạt với chữ "[Logo …]".
+  &.is-empty {
     padding: sz(20);
     background: var(--ml-surface-blue);
   }
