@@ -23,6 +23,18 @@
     @media (max-width: 991.98px) {
       padding-bottom: sz(72);
     }
+
+    // Figma mobile (423:1152 + "Khoảng trắng" 423:1164): 48 + 19.5.
+    @media (max-width: 575.98px) {
+      padding-bottom: sz(67.5);
+    }
+  }
+}
+
+// Figma mobile trang Về MEDI-LINK (423:1155): khung ảnh 350 × 171.
+.ml-video--spaced .ml-video__frame {
+  @media (max-width: 575.98px) {
+    aspect-ratio: 350 / 171;
   }
 }
 

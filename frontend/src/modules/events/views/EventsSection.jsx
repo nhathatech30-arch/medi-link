@@ -3,11 +3,16 @@ import { linkProps } from '@core/ui/linkProps.js';
 import { useEvents } from '../controllers/useEvents.js';
 import './events.scss';
 
-export default function EventsSection() {
+// `compact` (trang Về MEDI-LINK): trên điện thoại ảnh thẻ hẹp hơn — 104 thay vì 132 (Figma mobile 423:1222).
+export default function EventsSection({ compact = false }) {
   const data = useEvents();
 
   return (
-    <section id="su-kien" className="ml-events section-x" aria-labelledby="ml-events-title">
+    <section
+      id="su-kien"
+      className={`ml-events section-x${compact ? ' ml-events--compact' : ''}`}
+      aria-labelledby="ml-events-title"
+    >
       <div className="section-inner">
         <h2 id="ml-events-title" className="ml-events__title">
           {data.title}

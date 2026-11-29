@@ -15,6 +15,12 @@
     padding-top: sz(64);
     padding-bottom: sz(64);
   }
+
+  // Figma mobile (423:1165): đệm 48 trên/dưới.
+  @media (max-width: 575.98px) {
+    padding-top: sz(48);
+    padding-bottom: sz(48);
+  }
 }
 
 .ml-experts__head {
@@ -23,6 +29,10 @@
   gap: sz(14);
   margin-bottom: sz(48);
   text-align: center;
+
+  @media (max-width: 575.98px) {
+    margin-bottom: sz(28);
+  }
 }
 
 .ml-experts__title {
@@ -41,9 +51,10 @@
     line-height: sz(44);
   }
 
+  // Figma mobile (423:1167): 28/35.
   @media (max-width: 575.98px) {
     font-size: sz(28);
-    line-height: sz(36);
+    line-height: sz(35);
   }
 }
 
@@ -65,8 +76,10 @@
   padding: 0;
   list-style: none;
 
+  // Figma mobile (423:1169): 2 cột cách 12, các hàng cách 28; thẻ lẻ cuối căn giữa.
   @media (max-width: 575.98px) {
-    gap: sz(36) sz(24);
+    gap: sz(28) sz(12);
+    max-width: none;
   }
 }
 
@@ -80,6 +93,15 @@
 
   p {
     margin: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    width: calc((100% - #{sz(12)}) / 2);
+
+    // Figma mobile: Timmy Lam nằm riêng ở cuối, căn giữa (cờ `mobileLast` trong experts.model.js).
+    &--mobile-last {
+      order: 1;
+    }
   }
 }
 
@@ -98,6 +120,13 @@
 
   &.is-empty {
     border: 1.5px dashed rgba(255, 255, 255, 0.45);
+  }
+
+  // Figma mobile (423:1172): ảnh vuông rộng hết thẻ (169 ở khổ 390).
+  @media (max-width: 575.98px) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
 }
 

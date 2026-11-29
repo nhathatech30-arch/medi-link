@@ -97,6 +97,12 @@
   }
 }
 
+.ml-events--compact .ml-event__media {
+  @media (max-width: 575.98px) {
+    width: sz(104);
+  }
+}
+
 .ml-event__placeholder {
   color: var(--ml-video-label);
   font-size: sz(12);
