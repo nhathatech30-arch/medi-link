@@ -443,9 +443,9 @@ textarea.ml-cform__input {
 .ml-cpage-info {
   padding-bottom: sz(88);
 
-  // Figma mobile (423:2082) không có khối này; số điện thoại/email vẫn bấm được ở chân trang.
+  // Figma mobile không vẽ khối này nhưng được giữ lại: 1 cột gọn, điện thoại/email bấm được.
   @media (max-width: 575.98px) {
-    display: none;
+    padding-bottom: sz(56);
   }
 }
 
@@ -526,6 +526,16 @@ textarea.ml-cform__input {
   font-weight: 700;
   line-height: 1.4;
   overflow-wrap: anywhere;
+
+  // Điện thoại: vùng bấm ≥ 44px (đệm dọc bù bằng margin âm nên bố cục không đổi).
+  @media (max-width: 575.98px) {
+    &:is(a) {
+      display: block;
+      min-height: sz(44);
+      margin-block: sz(-11);
+      padding-block: sz(11);
+    }
+  }
 
   &:is(a):hover {
     color: var(--ml-primary-dark);
