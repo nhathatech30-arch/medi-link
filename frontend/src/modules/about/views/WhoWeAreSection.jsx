@@ -1,4 +1,5 @@
 // Figma: "Who we are · new" (199:2)
+import SmartLink from '@core/ui/SmartLink.jsx';
 import { useWhoWeAre } from '../controllers/useAbout.js';
 import './about.scss';
 
@@ -28,9 +29,9 @@ export default function WhoWeAreSection() {
               </li>
             ))}
           </ul>
-          <a className="btn btn-ml" href={data.cta.href}>
+          <SmartLink className="btn btn-ml ml-about__cta" href={data.cta.href}>
             {data.cta.label}
-          </a>
+          </SmartLink>
         </div>
       </div>
     </section>

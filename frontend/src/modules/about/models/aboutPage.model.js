@@ -3,8 +3,10 @@
 // Hero (281:1311)
 export const aboutHero = {
   title: [
+    // Tách 3 đoạn để điện thoại ngắt dòng như Figma mobile (423:1135); desktop vẫn liền một câu.
     { text: 'MEDI-LINK', accent: true },
-    { text: ' – đồng hành cùng thử nghiệm lâm sàng ung thư' },
+    { text: ' – đồng hành cùng ' },
+    { text: 'thử nghiệm lâm sàng ung thư' },
   ],
   description:
     'Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư, kết nối bệnh viện, nhà nghiên cứu, đơn vị tài trợ và cộng đồng người bệnh.',

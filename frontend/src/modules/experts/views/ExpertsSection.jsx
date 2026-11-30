@@ -26,7 +26,7 @@ export default function ExpertsSection() {
 
         <ul className="ml-experts__list">
           {data.items.map((expert) => (
-            <li className="ml-expert" key={expert.id}>
+            <li className={`ml-expert${expert.mobileLast ? ' ml-expert--mobile-last' : ''}`} key={expert.id}>
               <div className={`ml-expert__photo${expert.photo ? '' : ' is-empty'}`}>
                 {expert.photo && (
                   <img src={expert.photo.src} alt={expert.photo.alt ?? expert.name} width="260" height="260" loading="lazy" />

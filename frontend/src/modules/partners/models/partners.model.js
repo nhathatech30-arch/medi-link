@@ -16,13 +16,17 @@ export const regions = {
   nam: 'MIỀN NAM',
 };
 
-// Tag bên phải thẻ danh sách. `comingSoon`: chưa có trang chi tiết, hiện "Coming soon" thay cho link;
-// `mapNote`: dòng hiện trong tooltip bản đồ thay cho tên đối tác.
+// Tag bên phải thẻ danh sách (Figma 297:372, 281:2829).
+// `potential`: đối tác tiềm năng — chưa chính thức; tên trong tooltip bản đồ có thêm `mapSuffix`.
 export const partnerTypes = {
-  partner: { label: 'ĐỐI TÁC' },
+  sponsor: { label: 'NHÀ TÀI TRỢ' },
   spoke: { label: 'SPOKE' },
-  comingSoon: { label: 'SẮP RA MẮT', note: 'Coming soon', mapNote: 'Sắp ra mắt' },
+  potential: { label: 'TIỀM NĂNG', mapSuffix: ' (tiềm năng)' },
 };
+
+// Điểm kết nối chưa có tên / trang chi tiết (`comingSoon: true` ở đối tác):
+// hiện `linkText` thay cho "Xem chi tiết", tooltip bản đồ hiện `mapNote` thay cho tên.
+export const comingSoon = { linkText: 'Coming soon', mapNote: 'Tiềm năng' };
 
 // Tab lọc lưới thẻ (281:2663). `hidden: true` → tạm ẩn tab, xoá cờ để bật lại.
 export const categories = [
@@ -30,9 +34,16 @@ export const categories = [
   { id: 'hospital', label: 'Bệnh viện' },
   { id: 'sponsor-cro', label: 'Nhà tài trợ & CRO' },
   { id: 'organization', label: 'Tổ chức & Hiệp hội', hidden: true },
+  { id: 'potential', label: 'Đối tác tiềm năng' },
 ];
 
 export const emptyCategoryText = 'Chưa có đối tác trong nhóm này.';
+
+// Ghi chú đứng trước nhóm đối tác tiềm năng trong lưới thẻ (Figma 452:242 / mobile 452:245).
+export const potentialNote = {
+  title: 'Đối tác tiềm năng',
+  text: 'Các đơn vị đang được kết nối, chưa phải đối tác chính thức của MEDI-LINK.',
+};
 
 // Chú giải màu dưới bản đồ (281:2788). `pin`: chấm ghim trên bản đồ cùng màu.
 // `textColor` (không bắt buộc): màu chữ "MIỀN · Tỉnh" ở thẻ danh sách, mặc định xanh thương hiệu.
@@ -42,7 +53,7 @@ export const mapLegend = [
     id: 'mien-trung',
     color: '#164e70',
     label: 'Miền Trung',
-    text: 'BV Ung bướu ĐN, BV TW Huế, BV ĐK Quốc tế Huế',
+    text: 'BV Ung bướu ĐN, BV ĐK Hòa Xuân ĐN, BV ĐK Quốc tế Huế',
     pin: '/images/partners/pin-mien-trung.svg',
   },
   {
@@ -64,13 +75,13 @@ export const mapLegend = [
     id: 'mien-nam',
     color: '#5b9a6b',
     label: 'Miền Nam',
-    text: 'BV Đa khoa Đồng Nai',
+    text: 'BV Đa khoa Đồng Nai (tiềm năng)',
     pin: '/images/partners/pin-mien-nam.svg',
   },
   {
-    id: 'sap-ra-mat',
+    id: 'tiem-nang',
     color: '#9fc3d6',
-    label: 'Sắp ra mắt',
+    label: 'Tiềm năng',
     text: 'TP. Hồ Chí Minh',
     pin: '/images/partners/pin-sap-ra-mat.svg',
   },
@@ -96,7 +107,7 @@ export const partnerMap = {
     { label: 'Đà Nẵng', legendId: 'mien-trung', pin: [225.7, 259], tag: [249, 252] },
     { label: 'Đắk Lắk', legendId: 'tay-nguyen', pin: [220.3, 381], tag: [246, 374] },
     { label: 'Đồng Nai', legendId: 'mien-nam', pin: [184, 421], tag: [212, 412] },
-    { label: 'TP. Hồ Chí Minh', legendId: 'sap-ra-mat', pin: [182, 462], tag: [212, 458] },
+    { label: 'TP. Hồ Chí Minh', legendId: 'tiem-nang', pin: [182, 462], tag: [212, 458] },
   ],
   // `edge: 'right'`: chú thích chạm mép phải khung — trên điện thoại canh theo mép phải để không tràn.
   captions: [
@@ -107,10 +118,12 @@ export const partnerMap = {
 
 // Mỗi đối tác:
 // - logo: ảnh cho thẻ lưới; logoRound: ảnh tròn 72px cho danh sách cạnh bản đồ (Figma cắt riêng từng logo).
-//   null → ô placeholder.
+//   null → ô placeholder (chữ `logoText`, mặc định "[Logo]").
 // - type: khoá trong `partnerTypes`; category: id trong `categories`; legendId: id trong `mapLegend`.
+//   Đối tác tiềm năng: type 'potential' + category 'potential' → nằm sau ghi chú `potentialNote`.
 // - cardLabel: dòng nhãn nhỏ trên thẻ lưới; summary: mô tả ngắn (danh sách); description: mô tả (thẻ lưới).
-// - detailUrl: trang chi tiết — chưa có, tạm để '#'.
+// - detailUrl: trang chi tiết — chưa có, tạm để '#'. `comingSoon: true`: chưa có trang, hiện "Coming soon".
+// Thứ tự theo Figma: đối tác chính thức trước, đối tác tiềm năng sau.
 export const partners = [
   {
     slug: 'dda-viet-nam',
@@ -119,10 +132,10 @@ export const partners = [
     logoRound: '/images/partners/dda-viet-nam-round.webp',
     region: 'bac',
     province: 'Hà Nội',
-    type: 'partner',
+    type: 'sponsor',
     category: 'sponsor-cro',
     legendId: 'mien-bac',
-    cardLabel: 'ĐỐI TÁC · DOANH NGHIỆP',
+    cardLabel: 'NHÀ TÀI TRỢ · DOANH NGHIỆP',
     summary: 'Doanh nghiệp thực phẩm chức năng.',
     description: 'Nghiên cứu và phát triển thực phẩm chức năng từ nguyên liệu hữu cơ, tự nhiên.',
     detailUrl: '#',
@@ -143,12 +156,13 @@ export const partners = [
     detailUrl: '#',
   },
   {
-    slug: 'bv-trung-uong-hue',
-    name: 'Bệnh viện Trung ương Huế',
-    logo: '/images/partners/bv-trung-uong-hue.webp',
-    logoRound: '/images/partners/bv-trung-uong-hue-round.webp',
+    slug: 'bv-da-khoa-hoa-xuan-da-nang',
+    name: 'Bệnh viện Đa khoa Hòa Xuân Đà Nẵng',
+    logo: null, // chưa có logo (Figma 438:256: ô "[Logo bệnh viện]")
+    logoRound: null,
+    logoText: '[Logo bệnh viện]',
     region: 'trung',
-    province: 'Huế',
+    province: 'Đà Nẵng',
     type: 'spoke',
     category: 'hospital',
     legendId: 'mien-trung',
@@ -187,6 +201,22 @@ export const partners = [
     description: 'Site nghiên cứu trong mạng lưới Hub – Spoke tại khu vực Tây Nguyên.',
     detailUrl: '#',
   },
+  // ---- Đối tác tiềm năng (sau ghi chú `potentialNote`) ----
+  {
+    slug: 'bv-trung-uong-hue',
+    name: 'Bệnh viện Trung ương Huế',
+    logo: '/images/partners/bv-trung-uong-hue.webp',
+    logoRound: '/images/partners/bv-trung-uong-hue-round.webp',
+    region: 'trung',
+    province: 'Huế',
+    type: 'potential',
+    category: 'potential',
+    legendId: 'mien-trung',
+    cardLabel: 'ĐỐI TÁC TIỀM NĂNG · MIỀN TRUNG',
+    summary: 'Site nghiên cứu trong mạng lưới.',
+    description: 'Bệnh viện tiềm năng của mạng lưới Hub – Spoke tại khu vực miền Trung.',
+    detailUrl: '#',
+  },
   {
     slug: 'bv-da-khoa-dong-nai',
     name: 'Bệnh viện Đa khoa Đồng Nai',
@@ -194,28 +224,29 @@ export const partners = [
     logoRound: '/images/partners/bv-da-khoa-dong-nai-round.webp',
     region: 'nam',
     province: 'Đồng Nai',
-    type: 'spoke',
-    category: 'hospital',
+    type: 'potential',
+    category: 'potential',
     legendId: 'mien-nam',
-    cardLabel: 'BỆNH VIỆN · MIỀN NAM',
+    cardLabel: 'ĐỐI TÁC TIỀM NĂNG · MIỀN NAM',
     summary: 'Site nghiên cứu trong mạng lưới.',
-    description: 'Site nghiên cứu trong mạng lưới Hub – Spoke tại khu vực miền Nam.',
+    description: 'Bệnh viện tiềm năng của mạng lưới Hub – Spoke tại khu vực miền Nam.',
     detailUrl: '#',
   },
   {
-    // Điểm kết nối sắp ra mắt: chưa có tên / logo.
+    // Điểm kết nối tiềm năng: chưa có tên / logo / trang chi tiết.
     slug: 'tp-ho-chi-minh',
     name: 'TP. Hồ Chí Minh',
     logo: null,
     logoRound: null,
     region: 'nam',
     province: 'TP. Hồ Chí Minh',
-    type: 'comingSoon',
-    category: 'hospital',
-    legendId: 'sap-ra-mat',
-    cardLabel: 'MIỀN NAM · TP. Hồ Chí Minh',
+    type: 'potential',
+    category: 'potential',
+    comingSoon: true,
+    legendId: 'tiem-nang',
+    cardLabel: 'ĐỐI TÁC TIỀM NĂNG · TP. HỒ CHÍ MINH',
     summary: 'Điểm kết nối mới trong mạng lưới.',
-    description: 'Điểm kết nối mới trong mạng lưới.',
+    description: 'Điểm kết nối tiềm năng của mạng lưới.',
     detailUrl: null,
   },
 ];

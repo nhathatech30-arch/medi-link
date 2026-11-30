@@ -9,8 +9,23 @@
     padding: sz(64) sz(48);
   }
 
+  // Figma mobile (423:847): đệm 48 × 20.
   @media (max-width: 575.98px) {
-    padding: sz(48) sz(16);
+    padding: sz(48) sz(20);
+  }
+}
+
+// Khi Hub–Spoke đứng ngay sau "Về chúng tôi" (section "Ba trụ cột" ở giữa đang ẩn): hai section cùng nền
+// trắng nên không cộng đủ hai lớp đệm. Bật lại "Ba trụ cột" thì selector này hết khớp, khoảng cách gốc tự trở lại.
+.ml-about + .ml-network {
+  padding-top: sz(40);
+
+  @media (max-width: 991.98px) {
+    padding-top: sz(32);
+  }
+
+  @media (max-width: 575.98px) {
+    padding-top: sz(24);
   }
 }
 
@@ -23,6 +38,10 @@
     flex-direction: column;
     align-items: stretch;
     gap: sz(40);
+  }
+
+  @media (max-width: 575.98px) {
+    gap: sz(28);
   }
 }
 
@@ -62,9 +81,10 @@
   font-weight: 700;
   line-height: sz(52);
 
+  // Figma mobile (423:850): 28/36.
   @media (max-width: 575.98px) {
-    font-size: sz(30);
-    line-height: sz(38);
+    font-size: sz(28);
+    line-height: sz(36);
   }
 }
 
@@ -83,6 +103,29 @@
   padding: sz(22) sz(24);
   background: var(--ml-surface-soft);
   border-radius: sz(12);
+
+  @media (max-width: 575.98px) {
+    padding: sz(22) sz(20);
+  }
+}
+
+// Figma mobile (423:865): thẻ NGUYÊN TẮC — nhãn vàng rộng hết thẻ, tên ở dòng dưới.
+.ml-role--principle .ml-role__head {
+  @media (max-width: 575.98px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    .ml-role__tag {
+      width: 100%;
+    }
+  }
+}
+
+// Figma mobile (423:870): nút rộng hết khung.
+.ml-network__cta {
+  @media (max-width: 575.98px) {
+    width: 100%;
+  }
 }
 
 .ml-role__head {

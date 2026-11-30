@@ -21,6 +21,7 @@ export const experts = [
     name: 'Timmy Lam',
     role: 'NCS Tiến sĩ công nghệ y tế – Cố vấn về quy trình và hệ thống nghiên cứu lâm sàng',
     photo: { src: '/images/expert-timmy-lam.webp', alt: 'Chân dung Timmy Lam' },
+    mobileLast: true, // điện thoại: đứng riêng ở cuối, căn giữa (Figma mobile 423:1179)
   },
   { id: 'chuyen-gia-4', name: '[Họ tên chuyên gia]', role: '[Chức danh · Lĩnh vực chuyên môn]', photo: null },
   { id: 'chuyen-gia-5', name: '[Họ tên chuyên gia]', role: '[Chức danh · Lĩnh vực chuyên môn]', photo: null },

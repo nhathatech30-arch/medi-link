@@ -3,10 +3,11 @@ import SmartLink from '@core/ui/SmartLink.jsx';
 import BrandLogo from '@core/ui/BrandLogo.jsx';
 import { brand, footerNav, footerLegal, contactInfo, copyright } from '@core/config/site.js';
 
+// Link có `hidden: true` trong site.js không hiện (dữ liệu vẫn giữ để mở lại sau).
 function LinkList({ links }) {
   return (
     <ul className="ml-footer__list">
-      {links.map((link) => (
+      {links.filter((link) => !link.hidden).map((link) => (
         <li key={link.label}>
           <SmartLink href={link.href}>{link.label}</SmartLink>
         </li>
@@ -27,14 +28,17 @@ export default function Footer() {
             <p className="ml-footer__tagline">{brand.tagline}</p>
           </div>
 
-          <nav className="ml-footer__col" aria-label={footerNav.title}>
+          <nav className="ml-footer__col ml-footer__nav" aria-label={footerNav.title}>
             <p className="ml-footer__title">{footerNav.title}</p>
             <LinkList links={footerNav.links} />
           </nav>
 
           <div className="ml-footer__col">
-            <p className="ml-footer__title">{footerLegal.title}</p>
-            <LinkList links={footerLegal.links} />
+            {/* Figma mobile (423:1078) ẩn mục PHÁP LÝ trên điện thoại. */}
+            <div className="ml-footer__legal">
+              <p className="ml-footer__title">{footerLegal.title}</p>
+              <LinkList links={footerLegal.links} />
+            </div>
 
             <p className="ml-footer__title ml-footer__title--spaced">{contactInfo.title}</p>
             <address className="ml-footer__list ml-footer__contact">

@@ -34,5 +34,6 @@ export const hubSpoke = {
     },
   ],
   // Bản đồ mạng lưới nằm ở trang Đối tác.
-  cta: { label: 'Xem bản đồ mạng lưới', href: '/doi-tac' },
+  // Mở trang Đối tác và cuộn tới khung bản đồ (id "ban-do" trong PartnerMap.jsx).
+  cta: { label: 'Xem bản đồ mạng lưới', href: '/doi-tac#ban-do' },
 };

@@ -11,6 +11,11 @@
   @media (max-width: 991.98px) {
     flex-direction: column;
   }
+
+  // Figma mobile (423:872): ảnh và form nằm trong lề 20px, nền xanh nhạt phủ hết chiều ngang.
+  @media (max-width: 575.98px) {
+    padding: 0 sz(20);
+  }
 }
 
 .ml-contact__visual {
@@ -22,6 +27,13 @@
   @media (max-width: 991.98px) {
     flex-basis: auto;
     aspect-ratio: 16 / 9;
+  }
+
+  // Figma mobile (423:873): cao 300.
+  @media (max-width: 575.98px) {
+    aspect-ratio: auto;
+    height: sz(300);
+    min-height: 0;
   }
 }
 
@@ -38,8 +50,9 @@
     padding: sz(64) sz(48);
   }
 
+  // Figma mobile (423:874): đệm 24 × 20.
   @media (max-width: 575.98px) {
-    padding: sz(48) sz(16);
+    padding: sz(24) sz(20);
   }
 }
 
@@ -50,9 +63,10 @@
   font-weight: 700;
   line-height: sz(52);
 
+  // Figma mobile (423:875): 32/35.
   @media (max-width: 575.98px) {
-    font-size: sz(30);
-    line-height: sz(38);
+    font-size: sz(32);
+    line-height: sz(35);
   }
 }
 
@@ -78,9 +92,10 @@
     min-width: 0;
   }
 
+  // Figma mobile (423:878): Họ và Tên xếp dọc, cách 24.
   @media (max-width: 575.98px) {
     flex-direction: column;
-    gap: sz(28);
+    gap: sz(24);
   }
 }
 
@@ -138,6 +153,22 @@
 
     &--multiline textarea {
       height: sz(88);
+    }
+  }
+
+  // Figma mobile (423:879): nhãn 14/22 cách đường gạch 28 → ô nhập cao 29 như desktop
+  // (chạm vào nhãn cũng focus ô nhập nên vùng bấm vẫn đủ lớn).
+  @media (max-width: 575.98px) {
+    label {
+      font-size: sz(14);
+    }
+
+    input {
+      height: sz(29);
+    }
+
+    &--multiline textarea {
+      height: sz(57); // đủ 2 dòng gõ nội dung
     }
   }
 }

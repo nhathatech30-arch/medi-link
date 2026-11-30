@@ -22,14 +22,15 @@ export const brand = {
   logo: '/images/logo-lotus.webp',
 };
 
-// Mục có `children` hiển thị thành dropdown (Figma "Nav · 3 trụ cột (dropdown)", 327:163).
+// Mục có `children` hiển thị thành dropdown "Các trụ cột" (Figma "Nav · 3 trụ cột (dropdown)", 327:163).
 export const mainNav = [
   { label: 'Trang chủ', href: '/' },
   {
-    label: '3 trụ cột',
+    label: 'Các trụ cột',
     children: [
       { label: 'Center (SMO)', description: 'Trung tâm vận hành nghiên cứu', href: '/center' },
-      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '/academy' },
+      // Tạm ẩn khỏi dropdown; trang /academy vẫn giữ. Bỏ `hidden` để hiện lại.
+      { label: 'Academy', description: 'Đào tạo CRC và nghiên cứu viên', href: '/academy', hidden: true },
       { label: 'Community', description: 'Cộng đồng bệnh nhân và chuyên gia', href: ONCOHUB_URL },
     ],
   },
@@ -37,8 +38,7 @@ export const mainNav = [
   { label: 'Về MEDI-LINK', href: '/ve-medi-link' },
 ];
 
-// `shortLabel`: nút gọn trên thanh header ở mobile/tablet (menu thu gọn).
-export const headerCta = { label: 'Liên hệ hợp tác', shortLabel: 'Liên hệ', href: CONTACT_PATH };
+export const headerCta = { label: 'Liên hệ hợp tác', href: CONTACT_PATH };
 
 // Footer (Figma 281:1267)
 export const footerNav = {
@@ -46,7 +46,7 @@ export const footerNav = {
   links: [
     { label: 'Giới thiệu', href: '/#gioi-thieu' },
     { label: 'Center', href: '/center' },
-    { label: 'Academy', href: '/academy' },
+    { label: 'Academy', href: '/academy', hidden: true }, // tạm ẩn, trang /academy vẫn giữ
     { label: 'Community', href: ONCOHUB_URL },
     { label: 'Đối tác', href: '/doi-tac' },
     { label: 'Tin tức và Tài liệu', href: '#' },

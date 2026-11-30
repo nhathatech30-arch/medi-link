@@ -54,7 +54,7 @@
   margin-left: sz(36);
 }
 
-// ---------- Dropdown "3 trụ cột" (Figma 327:163) ----------
+// ---------- Dropdown "Các trụ cột" (Figma "Nav · 3 trụ cột", 327:163) ----------
 .ml-dropdown {
   position: relative;
 }
@@ -85,7 +85,7 @@
 .ml-dropdown__menu {
   position: absolute;
   top: calc(100% + #{sz(18)});
-  left: sz(-8); // mép trái panel thẳng hàng với chữ "3 trụ cột"
+  left: sz(-8); // mép trái panel thẳng hàng với chữ "Các trụ cột"
   z-index: 1050;
   width: sz(290);
   margin: 0;
@@ -99,6 +99,35 @@
   border-radius: sz(14);
   box-shadow: 0 sz(10) sz(28) rgba(20, 51, 77, 0.18);
 
+  // Đóng: mờ đi + nhích lên 8px rồi mới ẩn hẳn (visibility đổi sau khi hiệu ứng chạy xong,
+  // để menu đang đóng không bấm / tab tới được). Mở: hiện ngay, mờ dần vào + trượt nhẹ xuống.
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(sz(-8));
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s;
+
+  .is-open > & {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s linear 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+
+    .is-open > & {
+      transition: none;
+    }
+  }
+
   // Cầu nối vô hình để rê chuột từ nút xuống menu không bị đóng.
   &::before {
     content: '';
@@ -107,10 +136,6 @@
     right: 0;
     bottom: 100%;
     height: sz(16);
-  }
-
-  &[hidden] {
-    display: none;
   }
 }
 
@@ -139,34 +164,84 @@
   font-size: sz(12);
 }
 
-// Nút "Liên hệ" gọn trên thanh header (chỉ hiện khi menu thu gọn, < 992px).
+// ---------- Header mobile/tablet < 992px (Figma 423:242) ----------
+// Hàng 1: logo + nút "Liên hệ hợp tác"; hàng 2: menu ngang chia đều. Không có nút ☰.
+// Figma: đệm 12 × 20, hai hàng cách nhau 8, menu chữ 14/500, nút chữ 13/600 đệm 9 × 16.
+
+// Nút "Liên hệ hợp tác" cùng hàng với logo (chỉ hiện < 992px).
 .ml-header__cta-mobile {
-  --bs-btn-padding-x: #{sz(18)};
-  --bs-btn-padding-y: #{sz(11)};
+  --bs-btn-padding-x: #{sz(16)};
+  --bs-btn-padding-y: #{sz(9)};
+  --bs-btn-font-size: #{sz(13)};
+  position: relative;
   margin-left: auto;
-  margin-right: sz(12);
   white-space: nowrap;
-  box-shadow: none;
+
+  // Nút cao 34 như Figma nhưng vùng chạm đủ 44px.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: sz(-5) 0;
+  }
 }
 
 @media (max-width: 991.98px) {
-  // Nút ☰ đủ 44 × 44 để bấm bằng ngón tay.
-  .ml-header__bar .navbar-toggler {
-    min-width: sz(48);
-    min-height: sz(44);
-    padding: sz(8) sz(10);
+  :root {
+    --ml-header-height: #{sz(118)}; // tablet (logo 52px); dùng cho scroll-padding-top khi cuộn tới #section
+  }
+
+  .ml-header__bar {
+    min-height: 0;
+    padding-top: sz(12);
+    padding-bottom: sz(12);
+    row-gap: sz(8);
+  }
+
+  // Desktop: nút ở cuối hàng menu — mobile đã có nút trên hàng logo.
+  .ml-header__cta {
+    display: none;
+  }
+
+  // Hàng menu (luôn hiện, chiếm trọn chiều ngang dưới logo).
+  .ml-header__menu {
+    display: block;
   }
 
   .ml-header__nav {
-    align-items: stretch;
-    gap: 0;
-    padding-top: sz(8);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: sz(8);
+    margin: sz(-5) 0; // vùng chạm 44px nhưng hàng menu chỉ chiếm 34px như Figma
 
-    // Cả hàng (không chỉ phần chữ) là vùng bấm.
     .nav-link {
-      display: flex;
-      width: 100%;
-      padding: sz(12) 0;
+      display: inline-flex;
+      align-items: center;
+      min-height: sz(44);
+      padding: 0;
+      font-size: sz(14);
+      white-space: nowrap;
+    }
+  }
+
+  .ml-dropdown__toggle {
+    gap: sz(6);
+  }
+
+  // Panel "Các trụ cột": nổi ngay dưới header, rộng gần hết màn (neo vào .navbar, không theo nút).
+  .ml-dropdown {
+    position: static;
+  }
+
+  .ml-dropdown__menu {
+    top: calc(100% + #{sz(4)});
+    left: sz(16);
+    right: sz(16);
+    width: auto;
+    max-width: sz(420);
+
+    &::before {
+      display: none;
     }
   }
 
@@ -177,24 +252,48 @@
   .ml-dropdown__desc {
     font-size: sz(14);
   }
+}
 
-  .ml-header__cta {
-    margin: sz(8) 0 sz(16);
+@media (max-width: 575.98px) {
+  :root {
+    --ml-header-height: #{sz(105)}; // Figma mobile: 12 + 39 + 8 + 34 + 12
   }
 
-  // Trong menu thu gọn: danh sách lồng, không nổi.
-  .ml-dropdown__menu {
-    position: static;
-    width: 100%;
-    padding: 0 0 sz(8) sz(12);
-    border: 0;
-    border-left: 2px solid var(--ml-border);
-    border-radius: 0;
-    box-shadow: none;
+  .ml-header__bar {
+    padding-left: sz(20);
+    padding-right: sz(20);
+  }
+}
 
-    &::before {
-      display: none;
+// Nhãn "Các trụ cột" dài hơn "3 trụ cột" của Figma → dưới 390px thu nhẹ chữ menu và bỏ khoảng cách tối
+// thiểu (vẫn chia đều bằng space-between) để 4 mục nằm gọn trên một hàng trong lề 20px.
+@media (max-width: 389.98px) {
+  .ml-header__nav {
+    gap: 0;
+
+    .nav-link {
+      font-size: sz(13.5);
     }
+  }
+
+  .ml-dropdown__toggle {
+    gap: sz(4);
+  }
+}
+
+// Màn rất hẹp: thu thêm chữ menu và lề để 4 mục vẫn nằm trên một hàng.
+@media (max-width: 359.98px) {
+  .ml-header__bar {
+    padding-left: sz(12);
+    padding-right: sz(12);
+  }
+
+  .ml-header__nav .nav-link {
+    font-size: sz(12.5);
+  }
+
+  .ml-header__cta-mobile {
+    --bs-btn-padding-x: #{sz(12)};
   }
 }
 
@@ -314,6 +413,33 @@
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   opacity: 1;
+}
+
+// ---------- Footer điện thoại < 576px (Figma mobile 423:1062) ----------
+// Đệm 48; các khối cách 28; link ĐIỀU HƯỚNG xếp ngang (cách 20); ẩn PHÁP LÝ; vẫn giữ dòng bản quyền.
+@media (max-width: 575.98px) {
+  .ml-footer {
+    padding-top: sz(48);
+    padding-bottom: sz(48);
+  }
+
+  .ml-footer__nav .ml-footer__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: sz(20);
+  }
+
+  .ml-footer__legal {
+    display: none;
+  }
+
+  .ml-footer__title--spaced {
+    margin-top: 0;
+  }
+
+  .ml-footer__rule {
+    margin: sz(28) 0;
+  }
 }
 
 .ml-footer__copy {

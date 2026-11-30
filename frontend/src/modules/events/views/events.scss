@@ -10,6 +10,12 @@
     padding-top: sz(64);
     padding-bottom: sz(64);
   }
+
+  // Figma mobile (423:451): đệm 32 trên/dưới.
+  @media (max-width: 575.98px) {
+    padding-top: sz(32);
+    padding-bottom: sz(32);
+  }
 }
 
 .ml-events__title {
@@ -25,8 +31,11 @@
     font-size: sz(32);
   }
 
+  // Figma mobile (423:453): 24/1.4, căn trái, cách hàng thẻ 16.
   @media (max-width: 575.98px) {
-    font-size: sz(26);
+    margin-bottom: sz(16);
+    font-size: sz(24);
+    text-align: left;
   }
 }
 
@@ -39,9 +48,14 @@
   @media (max-width: 991.98px) {
     grid-template-columns: 1fr;
   }
+
+  @media (max-width: 575.98px) {
+    gap: sz(12);
+  }
 }
 
 // Thẻ: nền trắng, padding 20, bo 28, ảnh 200 × 180 + nội dung cách 24.
+// Figma mobile (423:455): vẫn ảnh trái – chữ phải; đệm 14, cách 14, ảnh 132 × 131.
 .ml-event {
   display: flex;
   align-items: center;
@@ -51,11 +65,9 @@
   border-radius: sz(28);
 
   @media (max-width: 575.98px) {
-    flex-direction: column;
     align-items: stretch;
-    gap: sz(16);
-    padding: sz(16);
-    border-radius: sz(20);
+    gap: sz(14);
+    padding: sz(14);
   }
 }
 
@@ -77,11 +89,17 @@
     object-fit: cover;
   }
 
-  // Mobile: ảnh ngang 16:9 thay vì gần vuông cho thẻ gọn hơn.
+  // Figma mobile (423:456): ảnh 132 rộng, cao theo thẻ (tối thiểu 131).
   @media (max-width: 575.98px) {
-    width: 100%;
+    width: sz(132);
     height: auto;
-    aspect-ratio: 16 / 9;
+    min-height: sz(131);
+  }
+}
+
+.ml-events--compact .ml-event__media {
+  @media (max-width: 575.98px) {
+    width: sz(104);
   }
 }
 
@@ -105,6 +123,11 @@
   h3 {
     margin: 0;
   }
+
+  @media (max-width: 575.98px) {
+    justify-content: center;
+    gap: sz(6);
+  }
 }
 
 .ml-event__meta {
@@ -115,6 +138,10 @@
   @media (max-width: 991.98px) {
     font-size: sz(13);
   }
+
+  @media (max-width: 575.98px) {
+    font-size: sz(12);
+  }
 }
 
 .ml-event__title {
@@ -122,6 +149,11 @@
   font-size: sz(20);
   font-weight: 700;
   line-height: 1.4;
+
+  // Figma mobile (423:460): 17.
+  @media (max-width: 575.98px) {
+    font-size: sz(17);
+  }
 }
 
 .ml-event__excerpt {
@@ -130,6 +162,14 @@
 
   @media (max-width: 991.98px) {
     font-size: sz(15);
+  }
+
+  // Figma mobile (423:461) dùng 13px, nhưng giữ 15px cho dễ đọc (quyết định của chủ dự án).
+  // Khối chữ rộng 186 như Figma (tràn 10px vào phần đệm thẻ).
+  @media (max-width: 575.98px) {
+    .ml-event__body & {
+      margin-right: sz(-10); // phải thắng `.ml-event__body p { margin: 0 }`
+    }
   }
 }
 

@@ -3,6 +3,7 @@
 // ---------- Hero (Figma 281:475) ----------
 .ml-hero {
   background-color: #fff;
+  background-image: var(--ml-hero-bg);
   background-size: cover;
   background-position: right center; // giữ line-art + lưới chấm ở bên phải khi màn hẹp
   background-repeat: no-repeat;
@@ -12,6 +13,14 @@
   @media (max-width: 991.98px) {
     padding-top: sz(48);
     padding-bottom: sz(56);
+    background-position: center;
+  }
+
+  // Figma mobile (423:254): đệm 48 trên/dưới, nền line-art dựng dọc riêng, phủ kín section.
+  @media (max-width: 575.98px) {
+    padding-bottom: sz(48);
+    background-image: var(--ml-hero-bg-mobile);
+    background-size: 100% 100%;
     background-position: center;
   }
 }
@@ -30,6 +39,10 @@
     flex-direction: column;
     align-items: stretch;
     gap: sz(40);
+  }
+
+  @media (max-width: 575.98px) {
+    gap: sz(28); // Figma: chữ kết thúc y=416, ảnh bắt đầu y=444
   }
 }
 
@@ -58,9 +71,14 @@
     line-height: sz(54);
   }
 
+  // Figma mobile (423:441): 32/38, "Tổ chức hỗ trợ" đứng riêng một dòng.
   @media (max-width: 575.98px) {
-    font-size: sz(30);
+    font-size: sz(32);
     line-height: sz(38);
+
+    > span:first-child {
+      display: block;
+    }
   }
 }
 
@@ -69,11 +87,7 @@
   font-size: sz(21);
   font-weight: 600;
   line-height: sz(30);
-
-  @media (max-width: 575.98px) {
-    font-size: sz(18);
-    line-height: sz(26);
-  }
+  // Figma mobile (423:442) cũng 21/30 nên không có media query riêng.
 }
 
 .ml-hero__desc {
@@ -116,8 +130,19 @@
     }
   }
 
+  // Figma mobile (423:444): ảnh cao 372, tràn tới mép phải màn hình, chỉ bo góc trên trái 97.
   @media (max-width: 575.98px) {
-    border-top-left-radius: sz(64);
+    width: auto;
+    max-width: none;
+    height: sz(372);
+    aspect-ratio: auto;
+    align-self: stretch;
+    margin-right: sz(-20); // bù lề phải của .section-x
+    border-top-left-radius: sz(97.2);
+
+    img {
+      object-position: 12% center;
+    }
   }
 }
 
@@ -130,6 +155,12 @@
   @media (max-width: 991.98px) {
     padding-top: sz(56);
     padding-bottom: sz(64);
+  }
+
+  // Figma mobile (423:471): đệm 48 trên/dưới.
+  @media (max-width: 575.98px) {
+    padding-top: sz(48);
+    padding-bottom: sz(48);
   }
 }
 
@@ -145,6 +176,10 @@
   @media (max-width: 991.98px) {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  @media (max-width: 575.98px) {
+    gap: sz(28);
   }
 }
 
@@ -231,8 +266,10 @@
     font-size: sz(44);
   }
 
+  // Figma mobile (423:478): 36, line-height 29.
   @media (max-width: 575.98px) {
-    font-size: sz(34);
+    font-size: sz(36);
+    line-height: sz(29);
   }
 }
 
@@ -259,17 +296,19 @@
     color: var(--ml-text-strong);
     font-size: sz(22);
     font-weight: 600;
-    line-height: sz(28);
-
-    @media (max-width: 575.98px) {
-      font-size: sz(18);
-      line-height: sz(24);
-    }
+    line-height: sz(28); // Figma mobile (423:481) cũng 22/28
   }
 
   img {
     flex: 0 0 sz(30);
     width: sz(30);
     height: sz(30);
+  }
+}
+
+// Figma mobile (423:501): nút rộng hết khung.
+.ml-about__cta {
+  @media (max-width: 575.98px) {
+    width: 100%;
   }
 }

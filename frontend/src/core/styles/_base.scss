@@ -58,9 +58,10 @@ img {
     padding-right: sz(48);
   }
 
+  // Figma mobile (423:241): lề 20px.
   @media (max-width: 575.98px) {
-    padding-left: sz(16);
-    padding-right: sz(16);
+    padding-left: sz(20);
+    padding-right: sz(20);
   }
 }
 

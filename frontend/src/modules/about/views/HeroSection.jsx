@@ -6,7 +6,12 @@ export default function HeroSection() {
   const hero = useHero();
 
   return (
-    <section id="top" className="ml-hero section-x" style={{ backgroundImage: `url(${hero.background})` }}>
+    <section
+      id="top"
+      className="ml-hero section-x"
+      // Ảnh nền qua biến CSS để about.scss đổi sang bản dọc trên điện thoại.
+      style={{ '--ml-hero-bg': `url(${hero.background})`, '--ml-hero-bg-mobile': `url(${hero.backgroundMobile})` }}
+    >
       <div className="ml-hero__inner section-inner">
         <div className="ml-hero__copy">
           <h1 className="ml-hero__title">

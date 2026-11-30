@@ -17,7 +17,8 @@ export default function PageHero({ title, description, cta, background, classNam
           ))}
         </h1>
         <p className="ml-page-hero__desc">{description}</p>
-        {cta && (
+        {/* `cta.hidden`: tạm ẩn nút nhưng giữ dữ liệu trong model. */}
+        {cta && !cta.hidden && (
           <SmartLink className="btn btn-ml ml-page-hero__cta" href={cta.href}>
             {cta.label}
             <span aria-hidden="true">→</span>

@@ -5,6 +5,10 @@
   display: inline-flex;
   align-items: center;
   gap: sz(10);
+
+  @media (max-width: 575.98px) {
+    gap: sz(7.5);
+  }
 }
 
 // Vùng cắt ảnh hoa sen theo Figma (281:466).
@@ -24,9 +28,10 @@
     max-width: none;
   }
 
+  // Figma mobile (423:244): hoa sen 39 × 39.
   @media (max-width: 575.98px) {
-    width: sz(44);
-    height: sz(44);
+    width: sz(39);
+    height: sz(39);
   }
 }
 
@@ -45,8 +50,9 @@
     color: var(--ml-gold-logo);
   }
 
+  // Figma mobile (423:245): chữ 22.5.
   @media (max-width: 575.98px) {
-    font-size: sz(24);
+    font-size: sz(22.5);
   }
 }
 
