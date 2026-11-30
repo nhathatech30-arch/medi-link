@@ -22,8 +22,8 @@ export default function WhoWeAreSection() {
           <h2 className="ml-about__title">{data.title}</h2>
           <p className="ml-about__desc">{data.description}</p>
           <ul className="ml-about__checklist">
-            {data.checklist.map((item) => (
-              <li key={item}>
+            {data.checklist.map((item, i) => (
+              <li key={i}>
                 <img src={data.icons.check} alt="" width="30" height="30" />
                 <span>{item}</span>
               </li>

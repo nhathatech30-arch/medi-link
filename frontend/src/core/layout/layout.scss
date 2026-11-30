@@ -51,7 +51,20 @@
 }
 
 .ml-header__cta {
+  flex: none;
   margin-left: sz(36);
+  white-space: nowrap;
+}
+
+// Menu do người quản trị đặt: nhiều mục quá thì xuống dòng thay vì tràn ngang.
+.ml-header__menu {
+  min-width: 0;
+}
+
+.ml-header__nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: sz(8);
 }
 
 // ---------- Dropdown "Các trụ cột" (Figma "Nav · 3 trụ cột", 327:163) ----------
@@ -209,6 +222,7 @@
 
   .ml-header__nav {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: sz(8);

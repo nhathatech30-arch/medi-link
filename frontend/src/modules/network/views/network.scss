@@ -1,6 +1,6 @@
 @use '../../../core/styles/functions' as *;
 
-// Figma "Mạng lưới Site" (281:1052): sơ đồ 630 × 460 bên trái, nội dung bên phải. Lề ngang 50px.
+// Figma "Mạng lưới Site" (281:1052): sơ đồ bên trái, nội dung bên phải. Lề ngang 50px.
 .ml-network {
   background: #fff;
   padding: sz(88) sz(50);
@@ -45,21 +45,19 @@
   }
 }
 
+// Sơ đồ và nội dung chia đôi 50/50. Ảnh giữ đúng tỉ lệ gốc nên không bị cắt, dù tải lên ảnh tỉ lệ nào.
 .ml-network__media {
-  flex: 0 1 sz(630);
-  aspect-ratio: 630 / 460;
-  overflow: hidden;
+  flex: 1 1 0;
+  min-width: 0;
 
   img {
     width: 100%;
-    height: 100%;
+    height: auto;
     display: block;
-    object-fit: cover;
-    object-position: center;
   }
 
   @media (max-width: 991.98px) {
-    flex-basis: auto;
+    flex: none;
     width: min(100%, sz(630));
     align-self: center;
   }

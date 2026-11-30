@@ -8,6 +8,7 @@ import './media.scss';
 export default function FeaturedVideoSection({ source = 'home', spaced = false }) {
   const media = useFeaturedVideo(source);
   const titleId = useId();
+  const isPlayer = media.kind === 'youtube' || media.kind === 'file';
 
   return (
     <section className={`ml-video section-x${spaced ? ' ml-video--spaced' : ''}`} aria-labelledby={titleId}>
@@ -16,7 +17,7 @@ export default function FeaturedVideoSection({ source = 'home', spaced = false }
           {media.title}
         </h2>
 
-        <div className="ml-video__frame">
+        <div className={`ml-video__frame${isPlayer ? ' ml-video__frame--player' : ''}`}>
           {media.kind === 'youtube' && (
             <iframe
               src={media.embedUrl}

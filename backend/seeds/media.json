@@ -1,0 +1,200 @@
+[
+  {
+    "ref": "m1",
+    "page": "layout",
+    "url": "/images/logo-lotus.webp",
+    "alt": "MEDI-LINK"
+  },
+  {
+    "ref": "m2",
+    "page": "home",
+    "url": "/images/photo-lab.webp",
+    "alt": "Nhà nghiên cứu quan sát mẫu dưới kính hiển vi trong phòng thí nghiệm"
+  },
+  {
+    "ref": "m3",
+    "page": "home",
+    "url": "/images/photo-lab.webp",
+    "alt": "Nhà nghiên cứu MEDI-LINK làm việc trong phòng thí nghiệm"
+  },
+  {
+    "ref": "m4",
+    "page": "home",
+    "url": "/images/contact-visual.webp",
+    "alt": ""
+  },
+  {
+    "ref": "m5",
+    "page": "about",
+    "url": "/images/experts-bg.webp",
+    "alt": ""
+  },
+  {
+    "ref": "m6",
+    "page": "about",
+    "url": "/images/expert-timmy-lam.webp",
+    "alt": "Chân dung Timmy Lam"
+  },
+  {
+    "ref": "m7",
+    "page": "about",
+    "url": "/images/hub-spoke.webp",
+    "alt": "Sơ đồ Hub – Spoke: MEDI-LINK ở trung tâm kết nối với Bệnh viện 1, 2 và 3"
+  },
+  {
+    "ref": "m8",
+    "page": "center",
+    "url": "/images/services-bg.webp",
+    "alt": ""
+  },
+  {
+    "ref": "m9",
+    "page": "center",
+    "url": "/images/service-01.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m10",
+    "page": "center",
+    "url": "/images/service-02.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m11",
+    "page": "center",
+    "url": "/images/service-03.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m12",
+    "page": "center",
+    "url": "/images/service-04.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m13",
+    "page": "center",
+    "url": "/images/service-05.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m14",
+    "page": "center",
+    "url": "/images/service-06.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m15",
+    "page": "center",
+    "url": "/images/service-07.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m16",
+    "page": "center",
+    "url": "/images/service-08.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m17",
+    "page": "center",
+    "url": "/images/service-09.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m18",
+    "page": "center",
+    "url": "/images/service-10.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m19",
+    "page": "center",
+    "url": "/images/service-11.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m20",
+    "page": "center",
+    "url": "/images/service-12.svg",
+    "alt": ""
+  },
+  {
+    "ref": "m21",
+    "page": "contact",
+    "url": "/images/contact-visual.webp",
+    "alt": ""
+  },
+  {
+    "ref": "m22",
+    "page": "partners",
+    "url": "/images/partners/dda-viet-nam.webp",
+    "alt": "Logo Công ty Cổ phần Đầu tư DDA Việt Nam"
+  },
+  {
+    "ref": "m23",
+    "page": "partners",
+    "url": "/images/partners/dda-viet-nam-round.webp",
+    "alt": "Logo Công ty Cổ phần Đầu tư DDA Việt Nam"
+  },
+  {
+    "ref": "m24",
+    "page": "partners",
+    "url": "/images/partners/bv-ung-buou-da-nang.webp",
+    "alt": "Logo Bệnh viện Ung bướu Đà Nẵng"
+  },
+  {
+    "ref": "m25",
+    "page": "partners",
+    "url": "/images/partners/bv-ung-buou-da-nang-round.webp",
+    "alt": "Logo Bệnh viện Ung bướu Đà Nẵng"
+  },
+  {
+    "ref": "m26",
+    "page": "partners",
+    "url": "/images/partners/bv-quoc-te-hue.webp",
+    "alt": "Logo Bệnh viện Đa khoa Quốc tế Huế"
+  },
+  {
+    "ref": "m27",
+    "page": "partners",
+    "url": "/images/partners/bv-quoc-te-hue-round.webp",
+    "alt": "Logo Bệnh viện Đa khoa Quốc tế Huế"
+  },
+  {
+    "ref": "m28",
+    "page": "partners",
+    "url": "/images/partners/bv-dhyd-buon-ma-thuot.webp",
+    "alt": "Logo Bệnh viện Đại học Y Dược Buôn Ma Thuột"
+  },
+  {
+    "ref": "m29",
+    "page": "partners",
+    "url": "/images/partners/bv-dhyd-buon-ma-thuot-round.webp",
+    "alt": "Logo Bệnh viện Đại học Y Dược Buôn Ma Thuột"
+  },
+  {
+    "ref": "m30",
+    "page": "partners",
+    "url": "/images/partners/bv-trung-uong-hue.webp",
+    "alt": "Logo Bệnh viện Trung ương Huế"
+  },
+  {
+    "ref": "m31",
+    "page": "partners",
+    "url": "/images/partners/bv-trung-uong-hue-round.webp",
+    "alt": "Logo Bệnh viện Trung ương Huế"
+  },
+  {
+    "ref": "m32",
+    "page": "partners",
+    "url": "/images/partners/bv-da-khoa-dong-nai.webp",
+    "alt": "Logo Bệnh viện Đa khoa Đồng Nai"
+  },
+  {
+    "ref": "m33",
+    "page": "partners",
+    "url": "/images/partners/bv-da-khoa-dong-nai-round.webp",
+    "alt": "Logo Bệnh viện Đa khoa Đồng Nai"
+  }
+]

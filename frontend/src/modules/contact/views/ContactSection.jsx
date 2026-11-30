@@ -1,6 +1,6 @@
 // Figma: "Liên hệ" (205:2) – form liên hệ ở cuối trang chủ.
-import { contactSection, contactFields } from '../models/contact.model.js';
-import { useContactForm } from '../controllers/useContactForm.js';
+import Honeypot from '@core/ui/Honeypot.jsx';
+import { useHomeContact } from '../controllers/useHomeContact.js';
 import './contact.scss';
 
 function Field({ field, value, error, onChange, onBlur }) {
@@ -35,13 +35,9 @@ function Field({ field, value, error, onChange, onBlur }) {
 }
 
 export default function ContactSection() {
-  const { values, errors, status, onChange, onBlur, onSubmit } = useContactForm({
-    fields: contactFields,
-    idPrefix: 'contact',
-    source: 'home',
-  });
-  const nameRow = contactFields.filter((f) => f.row === 'name');
-  const others = contactFields.filter((f) => !f.row);
+  const { section: contactSection, fields, values, errors, status, onChange, onBlur, onSubmit } = useHomeContact();
+  const nameRow = fields.filter((f) => f.row === 'name');
+  const others = fields.filter((f) => !f.row);
   const sending = status === 'sending';
   const fieldProps = (f) => ({ field: f, value: values[f.name], error: errors[f.name], onChange, onBlur });
 
@@ -54,6 +50,7 @@ export default function ContactSection() {
         <p className="ml-contact__subtitle">{contactSection.subtitle}</p>
 
         <form className="ml-contact__form" noValidate onSubmit={onSubmit}>
+          <Honeypot />
           <div className="ml-contact__row">
             {nameRow.map((f) => (
               <Field key={f.name} {...fieldProps(f)} />

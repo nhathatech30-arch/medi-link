@@ -1,4 +1,5 @@
-// Figma: "Khung bản đồ khu vực" (281:2729) – bản đồ 34 tỉnh export từ Figma, ghim + nhãn + chú giải lấy từ model.
+// Figma: "Khung bản đồ khu vực" (281:2729) – bản đồ 34 tỉnh export từ Figma. Màu tỉnh, ghim, nhãn và chú giải
+// theo danh sách đối tác (usePartnerMap).
 // Tương tác (không đổi bố cục / màu Figma):
 // - rê chuột / focus bàn phím vào tỉnh có đối tác: tỉnh sáng lên + tooltip (tên tỉnh, đối tác ở đó);
 // - bấm (hoặc Enter): báo `onSelect` để danh sách bên phải cuộn tới và tô sáng đối tác của tỉnh;
@@ -6,26 +7,10 @@
 //   chạm ra ngoài hoặc nút × để đóng. Nhãn tên tỉnh cũng là vùng chạm cho tỉnh đó (tỉnh nhỏ khó chạm trúng).
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usePartnerMap } from '../controllers/usePartners.js';
+import { decodeSvgIds, defaultPin, paintProvinces, pathCenter } from '../models/mapGeometry.js';
 
 const pct = (value, total) => `${(value / total) * 100}%`;
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-
-// id trong SVG Figma ghi từng byte UTF-8 thành mã số ("T&#225;&#187;&#137;nh" = "Tỉnh"). Giải mã ngay trên chuỗi
-// SVG trước khi chèn — nếu để trình duyệt đọc, các mã 128–159 bị đổi theo bảng Windows-1252 và không giải mã lại được.
-const utf8 = new TextDecoder();
-function decodeSvgIds(svg) {
-  return svg.replace(/ id="([^"]*)"/g, (whole, raw) => {
-    if (!raw.includes('&#')) return whole;
-    const bytes = [];
-    raw.replace(/&#(\d+);|([\s\S])/g, (_, num, ch) => {
-      if (num) bytes.push(Number(num));
-      else bytes.push(...new TextEncoder().encode(ch));
-      return '';
-    });
-    const text = utf8.decode(Uint8Array.from(bytes)).replace(/[&"<]/g, (c) => `&#${c.charCodeAt(0)};`);
-    return ` id="${text}"`;
-  });
-}
 
 export default function PartnerMap({ selection, onSelect, onClear }) {
   const { map, legend, pins, provinces } = usePartnerMap();
@@ -45,19 +30,29 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
   const tip = tipName ? provinces.get(tipName) : null;
   const docked = selection?.via === 'touch' ? provinces.get(selected) : null;
 
-  // Gắn data-province / tabindex / nhãn cho các <path> tỉnh có đối tác (một lần sau khi chèn SVG).
+  // Vị trí giữa tỉnh cho các ghim chưa chỉnh tay.
+  const [centers, setCenters] = useState({});
+
+  // Tô màu tỉnh; gắn data-province / tabindex / nhãn cho các <path> tỉnh có đối tác.
   useLayoutEffect(() => {
     const root = svgRef.current;
+    const prefix = map.image.provinceIdPrefix;
+    paintProvinces(root, prefix, (name) => provinces.get(name)?.color);
+    const found = {};
     for (const path of root.querySelectorAll('path[id]')) {
       const { id } = path;
-      if (!id.startsWith(map.image.provinceIdPrefix)) continue;
-      const prov = provinces.get(id.slice(map.image.provinceIdPrefix.length));
+      if (!id.startsWith(prefix)) continue;
+      for (const attr of ['data-province', 'tabindex', 'role', 'aria-label']) path.removeAttribute(attr);
+      const prov = provinces.get(id.slice(prefix.length));
       if (!prov) continue;
+      const center = pathCenter(path.getAttribute('d'));
+      if (center) found[prov.name] = center;
       path.dataset.province = prov.name;
       path.setAttribute('tabindex', '0');
       path.setAttribute('role', 'button');
       path.setAttribute('aria-label', `${prov.name}: ${prov.lines.join(', ')}`);
     }
+    setCenters(found);
   }, [map.image.provinceIdPrefix, provinces]);
 
   const findPath = (name) =>
@@ -139,19 +134,22 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
           aria-label={map.image.alt}
           dangerouslySetInnerHTML={{ __html: svgMarkup }}
         />
-        {pins.map((p) => {
+        {pins.map((saved) => {
+          const p = saved.pin ? saved : centers[saved.label] && { ...saved, ...defaultPin(centers[saved.label]) };
+          if (!p) return null;
           // Nhãn của tỉnh có đối tác bấm / chạm được (trùng chức năng với <path> nên bỏ khỏi tab và trình đọc màn hình).
           const tappable = provinces.has(p.label);
           return (
             <div key={p.label} className="ml-partner-map__marker" aria-hidden="true">
-              <img
+              <svg
                 className="ml-partner-map__pin"
-                src={p.legend.pin}
-                alt=""
+                viewBox="0 0 18 18"
                 width="18"
                 height="18"
                 style={{ ...at(p.pin), width: pct(18, W) }}
-              />
+              >
+                <circle cx="9" cy="9" r="6.5" fill="white" strokeWidth="5" stroke={p.color} />
+              </svg>
               {tappable ? (
                 <button
                   type="button"

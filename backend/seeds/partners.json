@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "dda-viet-nam",
+    "name": "Công ty Cổ phần Đầu tư DDA Việt Nam",
+    "region": "bac",
+    "province": "Hà Nội",
+    "type": "sponsor",
+    "category": "sponsor-cro",
+    "legendId": "mien-bac",
+    "cardLabel": "NHÀ TÀI TRỢ · DOANH NGHIỆP",
+    "summary": "Doanh nghiệp thực phẩm chức năng.",
+    "description": "Nghiên cứu và phát triển thực phẩm chức năng từ nguyên liệu hữu cơ, tự nhiên.",
+    "detailUrl": "#",
+    "logoId": {
+      "$media": "m22"
+    },
+    "logoRoundId": {
+      "$media": "m23"
+    },
+    "logoText": "",
+    "comingSoon": false
+  },
+  {
+    "slug": "bv-ung-buou-da-nang",
+    "name": "Bệnh viện Ung bướu Đà Nẵng",
+    "region": "trung",
+    "province": "Đà Nẵng",
+    "type": "spoke",
+    "category": "hospital",
+    "legendId": "mien-trung",
+    "cardLabel": "BỆNH VIỆN · MIỀN TRUNG",
+    "summary": "Site nghiên cứu trong mạng lưới.",
+    "description": "Site nghiên cứu trong mạng lưới Hub – Spoke tại khu vực miền Trung.",
+    "detailUrl": "#",
+    "logoId": {
+      "$media": "m24"
+    },
+    "logoRoundId": {
+      "$media": "m25"
+    },
+    "logoText": "",
+    "comingSoon": false
+  },
+  {
+    "slug": "bv-da-khoa-hoa-xuan-da-nang",
+    "name": "Bệnh viện Đa khoa Hòa Xuân Đà Nẵng",
+    "region": "trung",
+    "province": "Đà Nẵng",
+    "type": "spoke",
+    "category": "hospital",
+    "legendId": "mien-trung",
+    "cardLabel": "BỆNH VIỆN · MIỀN TRUNG",
+    "summary": "Site nghiên cứu trong mạng lưới.",
+    "description": "Site nghiên cứu trong mạng lưới Hub – Spoke tại khu vực miền Trung.",
+    "detailUrl": "#",
+    "logoId": null,
+    "logoRoundId": null,
+    "logoText": "[Logo bệnh viện]",
+    "comingSoon": false
+  },
+  {
+    "slug": "bv-quoc-te-hue",
+    "name": "Bệnh viện Đa khoa Quốc tế Huế",
+    "region": "trung",
+    "province": "Huế",
+    "type": "spoke",
+    "category": "hospital",
+    "legendId": "mien-trung",
+    "cardLabel": "BỆNH VIỆN · MIỀN TRUNG",
+    "summary": "Site nghiên cứu trong mạng lưới.",
+    "description": "Site nghiên cứu trong mạng lưới Hub – Spoke tại khu vực miền Trung.",
+    "detailUrl": "#",
+    "logoId": {
+      "$media": "m26"
+    },
+    "logoRoundId": {
+      "$media": "m27"
+    },
+    "logoText": "",
+    "comingSoon": false
+  },
+  {
+    "slug": "bv-dhyd-buon-ma-thuot",
+    "name": "Bệnh viện Đại học Y Dược Buôn Ma Thuột",
+    "region": "tayNguyen",
+    "province": "Đắk Lắk",
+    "type": "spoke",
+    "category": "hospital",
+    "legendId": "tay-nguyen",
+    "cardLabel": "BỆNH VIỆN · TÂY NGUYÊN",
+    "summary": "Site nghiên cứu trong mạng lưới.",
+    "description": "Site nghiên cứu trong mạng lưới Hub – Spoke tại khu vực Tây Nguyên.",
+    "detailUrl": "#",
+    "logoId": {
+      "$media": "m28"
+    },
+    "logoRoundId": {
+      "$media": "m29"
+    },
+    "logoText": "",
+    "comingSoon": false
+  },
+  {
+    "slug": "bv-trung-uong-hue",
+    "name": "Bệnh viện Trung ương Huế",
+    "region": "trung",
+    "province": "Huế",
+    "type": "potential",
+    "category": "potential",
+    "legendId": "mien-trung",
+    "cardLabel": "ĐỐI TÁC TIỀM NĂNG · MIỀN TRUNG",
+    "summary": "Site nghiên cứu trong mạng lưới.",
+    "description": "Bệnh viện tiềm năng của mạng lưới Hub – Spoke tại khu vực miền Trung.",
+    "detailUrl": "#",
+    "logoId": {
+      "$media": "m30"
+    },
+    "logoRoundId": {
+      "$media": "m31"
+    },
+    "logoText": "",
+    "comingSoon": false
+  },
+  {
+    "slug": "bv-da-khoa-dong-nai",
+    "name": "Bệnh viện Đa khoa Đồng Nai",
+    "region": "nam",
+    "province": "Đồng Nai",
+    "type": "potential",
+    "category": "potential",
+    "legendId": "mien-nam",
+    "cardLabel": "ĐỐI TÁC TIỀM NĂNG · MIỀN NAM",
+    "summary": "Site nghiên cứu trong mạng lưới.",
+    "description": "Bệnh viện tiềm năng của mạng lưới Hub – Spoke tại khu vực miền Nam.",
+    "detailUrl": "#",
+    "logoId": {
+      "$media": "m32"
+    },
+    "logoRoundId": {
+      "$media": "m33"
+    },
+    "logoText": "",
+    "comingSoon": false
+  },
+  {
+    "slug": "tp-ho-chi-minh",
+    "name": "TP. Hồ Chí Minh",
+    "region": "nam",
+    "province": "TP. Hồ Chí Minh",
+    "type": "potential",
+    "category": "potential",
+    "legendId": "tiem-nang",
+    "cardLabel": "ĐỐI TÁC TIỀM NĂNG · TP. HỒ CHÍ MINH",
+    "summary": "Điểm kết nối mới trong mạng lưới.",
+    "description": "Điểm kết nối tiềm năng của mạng lưới.",
+    "detailUrl": "",
+    "logoId": null,
+    "logoRoundId": null,
+    "logoText": "",
+    "comingSoon": true
+  }
+]

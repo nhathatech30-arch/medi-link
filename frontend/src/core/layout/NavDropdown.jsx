@@ -5,7 +5,7 @@
 // - Luôn đóng khi nhấn Esc hoặc chọn một mục.
 // Menu luôn nằm trong DOM để CSS chạy hiệu ứng mờ dần + trượt xuống (layout.scss); khi đóng thì
 // `visibility: hidden` nên không bấm / tab tới được.
-// Mục con có `hidden: true` trong site.js không hiện trên menu (trang và route vẫn giữ).
+// Mục con đang ẩn không hiện trên menu (trang và route vẫn giữ).
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import SmartLink from '@core/ui/SmartLink.jsx';
 
@@ -91,10 +91,10 @@ export default function NavDropdown({ item, onNavigate }) {
 
       <ul id={menuId} className="ml-dropdown__menu">
         {children.map((child) => (
-          <li key={child.label}>
+          <li key={child.id}>
             <SmartLink className="ml-dropdown__item" href={child.href} onClick={choose}>
               <span className="ml-dropdown__title">{child.label}</span>
-              <span className="ml-dropdown__desc">{child.description}</span>
+              {child.description && <span className="ml-dropdown__desc">{child.description}</span>}
             </SmartLink>
           </li>
         ))}

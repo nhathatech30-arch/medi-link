@@ -15,16 +15,16 @@ export default function HubSpokeSection() {
 
         <div className="ml-network__copy">
           <h2 className="ml-network__title">
-            {data.title.map((part) => (
-              <span key={part.text} className={part.accent ? 'text-accent' : undefined}>
+            {data.title.map((part, i) => (
+              <span key={i} className={part.accent ? 'text-accent' : undefined}>
                 {part.text}
               </span>
             ))}
           </h2>
           <p className="ml-network__desc">{data.description}</p>
 
-          {data.roles.map((role) => (
-            <article className={`ml-role ml-role--${role.tone}`} key={role.tag}>
+          {data.roles.map((role, i) => (
+            <article className={`ml-role ml-role--${role.tone}`} key={role.id ?? i}>
               <header className="ml-role__head">
                 <span className={`ml-role__tag ml-role__tag--${role.tone}`}>{role.tag}</span>
                 <h3 className="ml-role__name">{role.name}</h3>

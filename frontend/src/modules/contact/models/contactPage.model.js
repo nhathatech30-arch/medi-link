@@ -1,9 +1,7 @@
 // M – nội dung trang Liên hệ (Figma "Trang liên hệ", 281:2372) — route /lien-he.
-// Thông tin công ty (điện thoại, email, địa chỉ, MST) KHÔNG viết ở đây mà lấy từ `contactInfo`
-// trong core/config/site.js, để footer và trang này luôn khớp nhau.
+// Thông tin công ty (điện thoại, email, địa chỉ, MST) KHÔNG viết ở đây mà lấy từ useContactInfo
+// (core/content), để footer và trang này luôn khớp nhau.
 // Các frame bị ẩn trong Figma ("Ba gói dịch vụ" 281:2434, "CTA (cũ – ẩn)" 281:2462) không làm.
-import { contactInfo } from '@core/config/site.js';
-
 // Giới thiệu (283:254)
 export const contactIntro = {
   eyebrow: 'LIÊN HỆ',
@@ -56,17 +54,20 @@ export const contactPageFields = [
   },
 ];
 
-// Thông tin liên hệ (283:300) – 4 thẻ, dữ liệu lấy từ site.js.
-export const contactInfoCards = [
-  { id: 'phone', label: 'Điện thoại', icon: '/images/contact/icon-phone.svg', lines: [contactInfo.phone.label], href: contactInfo.phone.href },
-  { id: 'email', label: 'Email', icon: '/images/contact/icon-email.svg', lines: [contactInfo.email.label], href: contactInfo.email.href },
-  {
-    id: 'address',
-    label: 'Địa chỉ',
-    icon: '/images/contact/icon-address.svg',
-    lines: [contactInfo.address],
-    // Mở Google Maps (tab mới) tại địa chỉ công ty.
-    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactInfo.address)}`,
-  },
-  { id: 'tax', label: 'Mã số thuế', icon: '/images/contact/icon-tax.svg', lines: [contactInfo.taxCode, contactInfo.company] },
-];
+// Thông tin liên hệ (283:300) – 4 thẻ. `info`: thông tin công ty (mặc định trong core/config/site.js,
+// sửa được ở trang quản trị).
+export function buildContactInfoCards(info) {
+  return [
+    { id: 'phone', label: 'Điện thoại', icon: '/images/contact/icon-phone.svg', lines: [info.phone.label], href: info.phone.href },
+    { id: 'email', label: 'Email', icon: '/images/contact/icon-email.svg', lines: [info.email.label], href: info.email.href },
+    {
+      id: 'address',
+      label: 'Địa chỉ',
+      icon: '/images/contact/icon-address.svg',
+      lines: [info.address],
+      // Mở Google Maps (tab mới) tại địa chỉ công ty.
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(info.address)}`,
+    },
+    { id: 'tax', label: 'Mã số thuế', icon: '/images/contact/icon-tax.svg', lines: [info.taxCode, info.company] },
+  ];
+}

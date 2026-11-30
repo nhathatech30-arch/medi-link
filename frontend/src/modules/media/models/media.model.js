@@ -3,7 +3,7 @@
 //   about – ảnh banner trang Về MEDI-LINK (Figma "Banner ảnh", 281:1359)
 // Để trống nguồn thì hiện khung chờ (`placeholder`). Điền MỘT nguồn khi có nội dung:
 //   youtubeId: 'dQw4w9WgXcQ'                         → phần sau "watch?v=" trong link YouTube
-//   src: '/videos/le-ky-ket.mp4', poster: '/images/…' → file video đặt trong public/videos
+//   src: '/videos/le-ky-ket.mp4', poster: '/images/…' → file video (ưu tiên hơn YouTube)
 //   image: { src: '/images/…', alt: '…' }             → ảnh tĩnh
 export const featuredMedia = {
   home: {

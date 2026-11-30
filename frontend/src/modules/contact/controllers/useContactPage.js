@@ -2,26 +2,45 @@
 // Ví dụ nút "Yêu cầu báo giá" (Center) → /lien-he?chu-de=smo → chip "Dịch vụ SMO" được chọn.
 import { useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useBlock } from '@core/content/ContentProvider.jsx';
+import { useContactInfo } from '@core/content/useContactInfo.js';
 import { useContactForm } from './useContactForm.js';
 import {
   contactIntro,
   contactForm,
   contactTopics,
   contactPageFields,
-  contactInfoCards,
+  buildContactInfoCards,
 } from '../models/contactPage.model.js';
 
 export const CONTACT_PAGE_ID_PREFIX = 'lien-he';
 
-const topicFromParam = (value) => (contactTopics.some((t) => t.id === value) ? value : '');
+const topicsBlock = { items: contactTopics };
 
 export function useContactPage() {
+  const intro = useBlock('contact', 'intro', contactIntro);
+  const content = useBlock('contact', 'form', contactForm);
+  const topics = useBlock('contact', 'topics', topicsBlock).items;
+  const info = useContactInfo();
+  const infoCards = useMemo(() => buildContactInfoCards(info), [info]);
+
+  const fields = useMemo(
+    () =>
+      contactPageFields.map((f) => ({
+        ...f,
+        ...content.fieldText?.[f.name],
+        ...(f.type === 'choice' ? { options: topics } : {}),
+      })),
+    [content, topics],
+  );
+
   const [searchParams] = useSearchParams();
-  const presetTopic = topicFromParam(searchParams.get('chu-de'));
+  const wanted = searchParams.get('chu-de');
+  const presetTopic = topics.some((t) => t.id === wanted) ? wanted : '';
   const initialValues = useMemo(() => ({ topic: presetTopic }), [presetTopic]);
 
   const form = useContactForm({
-    fields: contactPageFields,
+    fields,
     idPrefix: CONTACT_PAGE_ID_PREFIX,
     source: 'contact-page',
     initialValues,
@@ -42,10 +61,10 @@ export function useContactPage() {
   const hasErrors = Object.values(form.errors).some(Boolean);
 
   return {
-    intro: contactIntro,
-    content: contactForm,
-    fields: contactPageFields,
-    infoCards: contactInfoCards,
+    intro,
+    content,
+    fields,
+    infoCards,
     hasErrors,
     sendAnother: () => form.reset({ topic: presetTopic }),
     ...form,

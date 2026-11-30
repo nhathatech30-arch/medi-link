@@ -1,0 +1,11 @@
+// Menu quản trị chia theo trang của website.
+export const SITE_PAGES = {
+  home: { label: 'Trang chủ', url: '/', tabs: ['content', 'media'] },
+  about: { label: 'Về MEDI-LINK', url: '/ve-medi-link', tabs: ['content', 'media'] },
+  center: { label: 'SMO', url: '/center', tabs: ['content', 'media'] },
+  partners: { label: 'Đối tác', url: '/doi-tac', tabs: ['partners', 'content', 'media'] },
+  contact: { label: 'Liên hệ', url: '/lien-he', tabs: ['requests', 'content', 'media'] },
+  // group 'catalog': hiện ở nhóm "Danh mục" trên menu.
+  // Logo và ảnh tải ngay trong ô chọn ảnh nên không cần tab Hình ảnh.
+  layout: { label: 'Header & Footer', url: '/', tabs: ['header', 'footer'], group: 'catalog' },
+};

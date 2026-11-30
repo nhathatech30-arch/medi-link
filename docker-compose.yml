@@ -1,0 +1,29 @@
+# Dịch vụ cho môi trường phát triển trên máy: PostgreSQL + Mailpit (hộp thư thử).
+# Cổng chỉ mở trên 127.0.0.1. Nếu bị trùng, đổi bằng biến môi trường (và sửa backend/.env cho khớp).
+name: medilink
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: medilink
+      POSTGRES_PASSWORD: medilink
+      POSTGRES_DB: medilink
+    ports:
+      - '127.0.0.1:${MEDILINK_DB_PORT:-5433}:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U medilink -d medilink']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '127.0.0.1:${MEDILINK_SMTP_PORT:-1025}:1025' # SMTP
+      - '127.0.0.1:${MEDILINK_MAIL_UI_PORT:-8025}:8025' # xem thư: http://localhost:8025
+
+volumes:
+  db-data:

@@ -84,11 +84,25 @@
     object-fit: cover;
   }
 
+  // Video tải lên: hiện trọn khung hình (nền đen hai bên), không cắt mất hình.
+  video {
+    object-fit: contain;
+  }
+
   // Figma mobile (423:449): khung 350 × 179, bo 28.
   @media (max-width: 575.98px) {
     aspect-ratio: 350 / 179;
     min-height: 0;
   }
+}
+
+// Có video (YouTube hoặc file tải lên): khung 16:9 khớp trình phát, không còn viền đen hai bên.
+// Bề rộng được giới hạn để cả khung nằm gọn trong màn hình, dưới header.
+.ml-video .ml-video__frame--player {
+  width: min(100%, calc((100vh - var(--ml-header-height) - #{sz(32)}) * 16 / 9));
+  min-height: 0;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
 }
 
 .ml-video__placeholder {

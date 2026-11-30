@@ -1,0 +1,3173 @@
+{
+ "source": "Quy-dinh-noi-dung-website-MEDILINK.xlsx",
+ "sheets": [
+  {
+   "name": "Hướng dẫn",
+   "title": "QUY ĐỊNH TẢI NỘI DUNG, HÌNH ẢNH, VIDEO – WEBSITE MEDI-LINK",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Lập ngày 30/11/2026 theo mã nguồn hiện tại (nhánh feat/backend-cms). Hệ thống thay đổi thì cần cập nhật file này."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Mức",
+      "Ý nghĩa"
+     ],
+     "rows": [
+      [
+       "Bắt buộc",
+       "Hệ thống tự kiểm tra: làm sai thì bị chặn, không lưu được."
+      ],
+      [
+       "Khuyến nghị",
+       "Hệ thống KHÔNG chặn. Làm đúng để website hiển thị đẹp và an toàn."
+      ]
+     ],
+     "widths": [
+      26,
+      90
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Trang tính",
+      "Nội dung"
+     ],
+     "rows": [
+      [
+       "Tệp tải lên",
+       "Định dạng, dung lượng, cách máy chủ xử lý ảnh và video."
+      ],
+      [
+       "Kích thước ảnh",
+       "Kích thước và tỉ lệ cho từng vị trí ảnh trên website."
+      ],
+      [
+       "Ô nội dung",
+       "Mọi ô chữ trong các trang: bắt buộc hay không, số ký tự và số mục tối đa."
+      ],
+      [
+       "Sự kiện & Đối tác",
+       "Ràng buộc khi thêm hoặc sửa sự kiện, đối tác, danh mục menu."
+      ],
+      [
+       "Link, video, chữ",
+       "Cách nhập link, link YouTube, chữ tô màu."
+      ],
+      [
+       "Form liên hệ",
+       "Quy định với khách gửi yêu cầu và người xử lý."
+      ],
+      [
+       "Tài khoản & bảo mật",
+       "Mật khẩu, link đặt mật khẩu, giới hạn số lần thử."
+      ],
+      [
+       "Trước khi đăng",
+       "Danh sách tự kiểm tra (hệ thống không kiểm được)."
+      ]
+     ],
+     "widths": [
+      26,
+      90
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tệp tải lên",
+   "title": "QUY ĐỊNH VỀ TỆP ẢNH VÀ VIDEO",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Máy chủ xét nội dung bên trong tệp, đổi đuôi tệp không qua được."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Loại",
+      "Hạng mục",
+      "Quy định",
+      "Mức",
+      "Nếu vi phạm / ghi chú"
+     ],
+     "rows": [
+      [
+       "Ảnh",
+       "Định dạng nhận",
+       "JPG, PNG, WebP",
+       "Bắt buộc",
+       "Báo \"Chỉ nhận ảnh JPG, PNG hoặc WebP hợp lệ.\""
+      ],
+      [
+       "Ảnh",
+       "Định dạng không nhận",
+       "SVG, GIF, HEIC, AVIF, BMP, TIFF, PDF…",
+       "Bắt buộc",
+       "SVG bị chặn vì có thể chứa mã độc. Ảnh iPhone dạng HEIC cần đổi sang JPG."
+      ],
+      [
+       "Ảnh",
+       "Dung lượng tối đa",
+       "8 MB mỗi ảnh",
+       "Bắt buộc",
+       "Báo \"Ảnh vượt quá 8 MB.\""
+      ],
+      [
+       "Ảnh",
+       "Số điểm ảnh tối đa",
+       "50 triệu điểm ảnh (ví dụ khoảng 8.600 × 5.800)",
+       "Bắt buộc",
+       "Ảnh lớn hơn bị từ chối."
+      ],
+      [
+       "Ảnh",
+       "Máy chủ tự xử lý",
+       "Xoay theo hướng chụp, thu nhỏ để cạnh dài không quá 2400 px (không phóng to), đổi sang WebP chất lượng 82, bỏ thông tin kèm theo (vị trí chụp, máy ảnh).",
+       "Bắt buộc",
+       "Nền trong suốt được giữ. Ảnh động chỉ còn khung hình đầu."
+      ],
+      [
+       "Ảnh",
+       "Mỗi lần tải",
+       "1 tệp",
+       "Bắt buộc",
+       ""
+      ],
+      [
+       "Ảnh",
+       "Mô tả ảnh (alt)",
+       "Tối đa 300 ký tự",
+       "Bắt buộc",
+       "Nên viết ngắn gọn ảnh đang thể hiện điều gì."
+      ],
+      [
+       "Ảnh",
+       "Dung lượng nên dùng",
+       "Dưới 1–2 MB trước khi tải",
+       "Khuyến nghị",
+       "Tải nhanh hơn."
+      ],
+      [
+       "Ảnh",
+       "Thay ảnh",
+       "Thay tệp thì mọi nơi đang dùng ảnh đó đổi theo.",
+       "Bắt buộc",
+       "Hệ thống hỏi xác nhận trước khi thay."
+      ],
+      [
+       "Ảnh",
+       "Xoá ảnh",
+       "Chỉ xoá được ảnh không còn được dùng ở khối nội dung, sự kiện, đối tác.",
+       "Bắt buộc",
+       "Gỡ ảnh khỏi nơi dùng trước. Đối tác đang ẩn vẫn tính là đang dùng."
+      ],
+      [
+       "Video",
+       "Định dạng nhận",
+       "MP4 hoặc WebM",
+       "Bắt buộc",
+       "Báo \"Chỉ nhận video MP4 hoặc WebM hợp lệ.\""
+      ],
+      [
+       "Video",
+       "Định dạng không nhận",
+       "MOV (thường gặp ở iPhone), AVI, MKV, WMV, FLV…",
+       "Bắt buộc",
+       "Đổi sang MP4 trước khi tải."
+      ],
+      [
+       "Video",
+       "Dung lượng tối đa",
+       "100 MB (cấu hình MAX_VIDEO_MB trên máy chủ)",
+       "Bắt buộc",
+       "Báo \"Video vượt quá 100 MB.\""
+      ],
+      [
+       "Video",
+       "Chuẩn nén",
+       "MP4 nén H.264, âm thanh AAC",
+       "Khuyến nghị",
+       "MP4 nén H.265/HEVC tải lên được nhưng có thể không phát trên một số trình duyệt."
+      ],
+      [
+       "Video",
+       "Xử lý",
+       "Giữ nguyên tệp, không nén lại",
+       "Khuyến nghị",
+       "Tự nén trước nếu tệp nặng. Gợi ý: 1280 × 720 hoặc 1920 × 1080."
+      ],
+      [
+       "Video",
+       "Hiển thị",
+       "Hiện trọn khung hình, không tự phát. Video 16:9 có dải đen hai bên vì khung website rất ngang.",
+       "Khuyến nghị",
+       "Video tỉ lệ gần 1240 × 380 sẽ lấp đầy khung trên máy tính."
+      ],
+      [
+       "Video",
+       "Thứ tự ưu tiên",
+       "Video tải lên > link YouTube > ảnh > chữ chờ",
+       "Bắt buộc",
+       "Có video tải lên và có ảnh: ảnh làm ảnh chờ trước khi phát."
+      ],
+      [
+       "Video",
+       "Thay / xoá",
+       "Không thay tệp được: tải video mới rồi chọn. Video đang dùng không xoá được.",
+       "Bắt buộc",
+       "Tên video tối đa 300 ký tự."
+      ]
+     ],
+     "widths": [
+      12,
+      24,
+      62,
+      14,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kích thước ảnh",
+   "title": "KÍCH THƯỚC ẢNH THEO VỊ TRÍ (đơn vị: px)",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Hệ thống KHÔNG chặn theo kích thước (khuyến nghị). \"Khung thiết kế\" lấy từ giao diện; chiều cao ảnh bên form và ảnh nền là số xấp xỉ vì đổi theo nội dung. Màn hình từ 1200 px hiển thị bằng 85% khung thiết kế."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Trang",
+      "Vị trí ảnh",
+      "Khung thiết kế: rộng",
+      "Khung thiết kế: cao",
+      "Tỉ lệ rộng/cao",
+      "Nên tải: rộng",
+      "Nên tải: cao",
+      "Cách hiển thị",
+      "Trên màn nhỏ",
+      "Ô bắt buộc chọn ảnh?",
+      "Gợi ý ghi ở trang quản trị",
+      "Lưu ý"
+     ],
+     "rows": [
+      [
+       "Header & Footer",
+       "Logo",
+       "52",
+       "52",
+       "1",
+       "104",
+       "104",
+       "Giữ trọn ảnh (có khoảng trống nếu khác tỉ lệ)",
+       "Điện thoại: 39 × 39.",
+       "Có",
+       "104 × 104",
+       "PNG vuông nền trong suốt. Dùng cho cả đầu trang và chân trang."
+      ],
+      [
+       "Trang chủ",
+       "Banner",
+       "468",
+       "497",
+       "0,94",
+       "936",
+       "994",
+       "Cắt cho đầy khung",
+       "Máy tính bảng: khung 16:10. Điện thoại: cao 372, rộng theo màn hình.",
+       "Có",
+       "468 × 497",
+       "Máy tính cắt lệch về phía trái ảnh; để chủ thể không sát mép."
+      ],
+      [
+       "Trang chủ",
+       "Về chúng tôi (khung vòm)",
+       "433",
+       "476",
+       "0,91",
+       "866",
+       "952",
+       "Cắt cho đầy khung",
+       "Co theo bề rộng màn hình.",
+       "Có",
+       "600 × 700",
+       "Hai góc trên bo tròn thành vòm; để chừa khoảng trống phía trên đầu."
+      ],
+      [
+       "Trang chủ",
+       "Ảnh bên trái form cuối trang",
+       "640",
+       "800",
+       "0,80",
+       "1280",
+       "1600",
+       "Cắt cho đầy khung",
+       "Máy tính bảng: 16:9. Điện thoại: cao 300.",
+       "Có",
+       "720 × 900",
+       "Chiều cao thật đổi theo chiều cao form; để chủ thể ở giữa."
+      ],
+      [
+       "Trang chủ / Về MEDI-LINK",
+       "Ảnh khối Video / banner",
+       "1240",
+       "380",
+       "3,26",
+       "2400",
+       "735",
+       "Cắt cho đầy khung",
+       "Điện thoại: khung khoảng 350 × 179 (trang Về: 350 × 171), cắt bớt hai bên.",
+       "Không",
+       "1240 × 380",
+       "Chữ quan trọng đặt ở giữa ảnh."
+      ],
+      [
+       "Trang chủ / Về MEDI-LINK",
+       "Ảnh sự kiện",
+       "200",
+       "180",
+       "1,11",
+       "400",
+       "360",
+       "Cắt cho đầy khung",
+       "Điện thoại: ô hẹp khoảng 132 × 131 (trang Về còn hẹp hơn).",
+       "Không",
+       "200 × 180 (nên 400 × 360)",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chân dung người sáng lập",
+       "300",
+       "300",
+       "1",
+       "600",
+       "600",
+       "Cắt cho đầy khung",
+       "Hiển thị hình tròn, 220–240 trên màn nhỏ.",
+       "Không",
+       "600 × 600",
+       "Khuôn mặt ở chính giữa, bốn góc bị che."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Ảnh chuyên gia",
+       "260",
+       "260",
+       "1",
+       "520",
+       "520",
+       "Giữ trọn ảnh (có khoảng trống nếu khác tỉ lệ)",
+       "Điện thoại: vuông theo bề rộng thẻ.",
+       "Không",
+       "520 × 520",
+       "Nên dùng ảnh vuông, nền trong suốt (PNG) như ảnh mẫu."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Ảnh nền khu chuyên gia",
+       "1440",
+       "900",
+       "1,60",
+       "2400",
+       "1500",
+       "Cắt cho đầy khung",
+       "Cắt theo chiều cao khu.",
+       "Có",
+       "1440 × 900",
+       "Bị phủ lớp xanh đậm 90%, chỉ thấy mờ."
+      ],
+      [
+       "Về MEDI-LINK (dùng chung)",
+       "Sơ đồ Hub – Spoke",
+       "630",
+       "460",
+       "1,37",
+       "1260",
+       "920",
+       "Cắt cho đầy khung",
+       "Co theo màn hình, giữ tỉ lệ.",
+       "Có",
+       "1260 × 920",
+       "Sai tỉ lệ sẽ mất chữ ở mép sơ đồ."
+      ],
+      [
+       "SMO",
+       "Ảnh nền khu dịch vụ",
+       "1440",
+       "1100",
+       "1,31",
+       "2400",
+       "1833",
+       "Cắt cho đầy khung",
+       "Cắt theo chiều cao khu (dài hơn nhiều trên điện thoại).",
+       "Có",
+       "1440 × 1100",
+       "Bị phủ lớp xanh nhạt 88%, chỉ thấy mờ."
+      ],
+      [
+       "SMO",
+       "Biểu tượng dịch vụ",
+       "28",
+       "28",
+       "1",
+       "112",
+       "112",
+       "Kéo cho vừa khung: ảnh không vuông sẽ BỊ MÉO",
+       "Giữ cỡ nhỏ.",
+       "Có",
+       "Hình vuông, 28 × 28",
+       "Tải PNG vuông nền trong suốt (không tải được SVG); nên từ 112 × 112."
+      ],
+      [
+       "Đối tác",
+       "Logo trên thẻ",
+       "480",
+       "270",
+       "1,78",
+       "960",
+       "540",
+       "Giữ trọn ảnh (có khoảng trống nếu khác tỉ lệ)",
+       "Khung cao 160 (điện thoại 80), rộng theo thẻ.",
+       "Không",
+       "480 × 270",
+       "Logo ngang, nền trắng hoặc trong suốt."
+      ],
+      [
+       "Đối tác",
+       "Logo tròn cạnh bản đồ",
+       "72",
+       "72",
+       "1",
+       "144",
+       "144",
+       "Kéo cho vừa khung: ảnh không vuông sẽ BỊ MÉO",
+       "56 × 56 trên điện thoại.",
+       "Không",
+       "144 × 144",
+       "Ảnh vuông, logo nằm giữa; bốn góc bị cắt tròn."
+      ],
+      [
+       "Liên hệ",
+       "Ảnh bên trái form",
+       "520",
+       "900",
+       "0,58",
+       "1040",
+       "1800",
+       "Cắt cho đầy khung",
+       "Máy tính bảng: dải ngang cao 220. Điện thoại: cao 300.",
+       "Có",
+       "720 × 900",
+       "Chiều cao thật đổi theo form; để chủ thể ở giữa."
+      ]
+     ],
+     "widths": [
+      22,
+      30,
+      12,
+      12,
+      11,
+      11,
+      11,
+      26,
+      34,
+      13,
+      20,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ô nội dung",
+   "title": "RÀNG BUỘC CỦA TỪNG Ô NỘI DUNG",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Mọi giới hạn trong trang tính này là BẮT BUỘC. \"Nội dung ban đầu\" là ví dụ (dài nhất nếu có nhiều mục) lấy từ dữ liệu gốc, không phải nội dung bạn đã sửa. Khoảng trắng đầu và cuối được tự bỏ."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Menu",
+      "Khối",
+      "Ô",
+      "Loại",
+      "Bắt buộc nhập?",
+      "Số ký tự tối đa",
+      "Số mục",
+      "Nội dung ban đầu (ví dụ)",
+      "Độ dài ví dụ",
+      "Hướng dẫn / ghi chú"
+     ],
+     "rows": [
+      [
+       "Header & Footer",
+       "Logo & tên thương hiệu",
+       "Logo",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Ảnh vuông, nên từ 104 × 104, PNG nền trong suốt."
+      ],
+      [
+       "Header & Footer",
+       "Logo & tên thương hiệu",
+       "Tên – phần màu xanh",
+       "Chữ một dòng",
+       "Có",
+       "30",
+       "",
+       "Medi-",
+       "5",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Logo & tên thương hiệu",
+       "Tên – phần màu vàng",
+       "Chữ một dòng",
+       "Không",
+       "30",
+       "",
+       "Link",
+       "4",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Logo & tên thương hiệu",
+       "Tên đầy đủ (cho trình đọc màn hình)",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "MEDI-LINK",
+       "9",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 0 đến 8 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu (mỗi mục) › Tên hiện trên menu",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "Về MEDI-LINK",
+       "12",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu (mỗi mục) › Liên kết",
+       "Liên kết",
+       "Không",
+       "500",
+       "",
+       "/ve-medi-link",
+       "13",
+       "Chọn trang có sẵn (bấm vào ô để xem gợi ý) hoặc dán link https://… Mục có mục con thì không cần liên kết."
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu (mỗi mục) › Ẩn mục này",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu (mỗi mục) › Mục con (menu thả xuống)",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 0 đến 10 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu (mỗi mục) › Mục con (menu thả xuống) (mỗi mục) › Tên mục con",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Center (SMO)",
+       "12",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu (mỗi mục) › Mục con (menu thả xuống) (mỗi mục) › Dòng mô tả nhỏ",
+       "Chữ một dòng",
+       "Không",
+       "120",
+       "",
+       "Cộng đồng bệnh nhân và chuyên gia",
+       "33",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu (mỗi mục) › Mục con (menu thả xuống) (mỗi mục) › Liên kết",
+       "Liên kết",
+       "Có",
+       "500",
+       "",
+       "https://oncohub.medilinkvn.com/",
+       "31",
+       "Chọn trang có sẵn (bấm vào ô để xem gợi ý) hoặc dán link https://…"
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Danh mục trên menu (mỗi mục) › Mục con (menu thả xuống) (mỗi mục) › Ẩn mục con này",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Nút bên phải header › Chữ trên nút",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "Liên hệ hợp tác",
+       "15",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Nút bên phải header › Liên kết",
+       "Liên kết",
+       "Có",
+       "500",
+       "",
+       "/lien-he",
+       "8",
+       "Chọn trang có sẵn (bấm vào ô để xem gợi ý) hoặc dán link https://…"
+      ],
+      [
+       "Header & Footer",
+       "Menu đầu trang (header)",
+       "Nút bên phải header › Ẩn nút",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Câu giới thiệu dưới logo",
+       "Đoạn văn",
+       "Có",
+       "200",
+       "",
+       "Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư",
+       "53",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Tiêu đề cột điều hướng",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "ĐIỀU HƯỚNG",
+       "10",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Liên kết điều hướng",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 0 đến 15 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Liên kết điều hướng (mỗi mục) › Tên hiện trên website",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Tin tức và Tài liệu",
+       "19",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Liên kết điều hướng (mỗi mục) › Liên kết",
+       "Liên kết",
+       "Có",
+       "500",
+       "",
+       "https://oncohub.medilinkvn.com/",
+       "31",
+       "Chọn trang có sẵn (bấm vào ô để xem gợi ý) hoặc dán link https://…"
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Liên kết điều hướng (mỗi mục) › Ẩn mục này",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Tiêu đề cột pháp lý (ẩn trên điện thoại)",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "PHÁP LÝ",
+       "7",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Liên kết pháp lý",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 0 đến 10 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Liên kết pháp lý (mỗi mục) › Tên hiện trên website",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Chính sách bảo mật và điều khoản",
+       "32",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Liên kết pháp lý (mỗi mục) › Liên kết",
+       "Liên kết",
+       "Có",
+       "500",
+       "",
+       "#",
+       "1",
+       "Chọn trang có sẵn (bấm vào ô để xem gợi ý) hoặc dán link https://…"
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Liên kết pháp lý (mỗi mục) › Ẩn mục này",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Header & Footer",
+       "Chân trang (footer)",
+       "Tiêu đề phần liên hệ",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "LIÊN HỆ",
+       "7",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Banner",
+       "Tiêu đề",
+       "Tiêu đề có tô màu",
+       "Có",
+       "300",
+       "",
+       "Tổ chức hỗ trợ **thử nghiệm** **lâm sàng** độc lập về ung thư",
+       "61",
+       "Gõ **chữ cần tô** để tô màu nhấn."
+      ],
+      [
+       "Trang chủ",
+       "Banner",
+       "Câu dẫn",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Chúng tôi xây dựng đội ngũ hỗ trợ không phiền toái cho nghiên cứu của bạn.",
+       "74",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Banner",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "MEDI-LINK đồng hành cùng Sponsor/CRO, site nghiên cứu và cộng đồng người bệnh: minh bạch, đúng quy định, không thay thế vai trò CRO.",
+       "132",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Banner",
+       "Ảnh",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 468 × 497 (ảnh dọc)."
+      ],
+      [
+       "Video",
+       "Video ở Trang chủ",
+       "Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Lễ ký kết về Vitamin.....",
+       "25",
+       ""
+      ],
+      [
+       "Video",
+       "Video ở Trang chủ",
+       "Video từ máy",
+       "Video tải lên",
+       "Không",
+       "",
+       "",
+       "",
+       "",
+       "MP4 (H.264) hoặc WebM, tối đa 100 MB."
+      ],
+      [
+       "Video",
+       "Video ở Trang chủ",
+       "Hoặc link YouTube",
+       "Link YouTube",
+       "Không",
+       "300",
+       "",
+       "",
+       "",
+       "Dán link YouTube. Chỉ dùng khi không chọn video từ máy."
+      ],
+      [
+       "Video",
+       "Video ở Trang chủ",
+       "Ảnh",
+       "Ảnh",
+       "Không",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 1240 × 380. Hiện khi chưa có video; có video từ máy thì làm ảnh chờ trước khi phát."
+      ],
+      [
+       "Video",
+       "Video ở Trang chủ",
+       "Chữ hiện khi chưa có video / ảnh",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "Video",
+       "5",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Ẩn cả phần này trên trang chủ",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Tiêu đề",
+       "Tiêu đề có tô màu",
+       "Có",
+       "300",
+       "",
+       "Ba trụ cột MEDI-LINK hướng đến và **đang thực hiện**",
+       "52",
+       "Gõ **chữ cần tô** để tô màu nhấn."
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "Từ dịch vụ hỗ trợ nghiên cứu, đào tạo nhân lực đến nâng cao nhận thức cộng đồng, MEDI-LINK triển khai đồng thời cả ba trụ cột.",
+       "126",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Dòng hướng dẫn",
+       "Chữ một dòng",
+       "Không",
+       "200",
+       "",
+       "(click vào từng mục để xem chi tiết)",
+       "36",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Trụ cột",
+       "Danh sách mục",
+       "—",
+       "",
+       "Cố định 3 mục: không thêm, xoá, đổi thứ tự",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Trụ cột (mỗi mục) › Tên",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "Academy",
+       "7",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Trụ cột (mỗi mục) › Nhãn nhỏ",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "TRỤ CỘT 1",
+       "9",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Trụ cột (mỗi mục) › Mô tả",
+       "Đoạn văn",
+       "Có",
+       "300",
+       "",
+       "Cung cấp các dịch vụ SMO cho site và Sponsor/CRO theo ba gói: cơ bản, đầy đủ, cao cấp.",
+       "86",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "3 trụ cột",
+       "Trụ cột (mỗi mục) › Ẩn trụ cột này",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Về chúng tôi",
+       "Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Về chúng tôi",
+       "12",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Về chúng tôi",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "Ung thư không chỉ là hành trình điều trị bệnh, mà còn là hành trình tìm kiếm hy vọng, thông tin và sự đồng hành. MEDI-LINK Onco mong muốn thu hẹp khoảng cách giữa bệnh nhân Việt Nam với những tiến bộ y học.",
+       "206",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Về chúng tôi",
+       "Các ý đánh dấu ✓",
+       "Danh sách dòng chữ",
+       "—",
+       "120",
+       "Tối đa 8 dòng",
+       "Cùng mô hình với MEDI-LINK Global (Úc)",
+       "38",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Về chúng tôi",
+       "Nút bấm › Chữ trên nút",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Tìm hiểu MEDI-LINK",
+       "18",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Về chúng tôi",
+       "Nút bấm › Liên kết",
+       "Liên kết",
+       "Có",
+       "500",
+       "",
+       "/ve-medi-link",
+       "13",
+       "Đường dẫn trong website (ví dụ /ve-medi-link) hoặc https://…"
+      ],
+      [
+       "Trang chủ",
+       "Về chúng tôi",
+       "Ảnh",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 600 × 700 (ảnh dọc, hiện trong khung vòm)."
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Liên hệ với chúng tôi",
+       "21",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Dòng phụ",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Đội ngũ MEDI-LINK luôn sẵn sàng lắng nghe và hỗ trợ bạn!",
+       "56",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Gợi ý trên nút gửi",
+       "Chữ một dòng",
+       "Không",
+       "200",
+       "",
+       "Cho chúng tôi biết lĩnh vực nghiên cứu lâm sàng bạn quan tâm (nếu có).",
+       "70",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Chữ nút gửi",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "Gửi",
+       "3",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Chữ khi đang gửi",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "Đang gửi…",
+       "9",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Thông báo gửi thành công",
+       "Đoạn văn",
+       "Có",
+       "300",
+       "",
+       "Cảm ơn bạn! MEDI-LINK đã nhận được thông tin và sẽ liên hệ lại sớm.",
+       "67",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Thông báo gửi lỗi",
+       "Đoạn văn",
+       "Có",
+       "300",
+       "",
+       "Gửi chưa thành công, vui lòng thử lại.",
+       "38",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Ảnh bên trái",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 720 × 900."
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Tên các ô nhập › Họ › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Họ",
+       "2",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Tên các ô nhập › Tên › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Tên",
+       "3",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Tên các ô nhập › Email › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Email",
+       "5",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Tên các ô nhập › Số điện thoại › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Số điện thoại (không bắt buộc)",
+       "30",
+       ""
+      ],
+      [
+       "Trang chủ",
+       "Form cuối trang",
+       "Tên các ô nhập › Nội dung › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Bạn cần hỗ trợ gì?",
+       "18",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hero",
+       "Tiêu đề",
+       "Tiêu đề có tô màu",
+       "Có",
+       "300",
+       "",
+       "**MEDI-LINK** – đồng hành cùng |thử nghiệm lâm sàng ung thư",
+       "59",
+       "Gõ **chữ cần tô** để tô màu nhấn. Dấu | là điểm ngắt dòng trên điện thoại."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hero",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư, kết nối bệnh viện, nhà nghiên cứu, đơn vị tài trợ và cộng đồng người bệnh.",
+       "129",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Trích dẫn người sáng lập",
+       "Câu trích dẫn",
+       "Đoạn văn",
+       "Có",
+       "600",
+       "",
+       "Tại sao có MEDI-LINK? Vì cơ hội sống của một người bệnh ung thư không nên bị quyết định bởi nơi họ sinh ra hay nơi họ đang sống.",
+       "128",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Trích dẫn người sáng lập",
+       "Người nói",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Nguyễn Nguyên Ngọc Thuần (Judy Sturrock), Người sáng lập – MEDI-LINK",
+       "68",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Trích dẫn người sáng lập",
+       "Ảnh chân dung",
+       "Ảnh",
+       "Không",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 600 × 600 (vuông, hiển thị hình tròn)."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Trích dẫn người sáng lập",
+       "Chữ hiện khi chưa có ảnh",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "HÌNH ẢNH",
+       "8",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Sứ mệnh – Tầm nhìn",
+       "Thẻ",
+       "Danh sách mục",
+       "—",
+       "",
+       "Cố định 2 mục: không thêm, xoá, đổi thứ tự",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Sứ mệnh – Tầm nhìn",
+       "Thẻ (mỗi mục) › Nhãn",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "TẦM NHÌN",
+       "8",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Sứ mệnh – Tầm nhìn",
+       "Thẻ (mỗi mục) › Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Hỗ trợ triển khai nghiên cứu lâm sàng đúng quy trình",
+       "52",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Sứ mệnh – Tầm nhìn",
+       "Thẻ (mỗi mục) › Nội dung",
+       "Đoạn văn",
+       "Có",
+       "600",
+       "",
+       "Trở thành hệ sinh thái ung thư tư nhân hàng đầu khu vực miền Trung và Việt Nam, nơi mọi bệnh nhân đều có cơ hội tiếp cận thử nghiệm lâm sàng, thuốc mới và sự hỗ trợ toàn diện.",
+       "175",
+       ""
+      ],
+      [
+       "Video",
+       "Video / banner trang Về MEDI-LINK",
+       "Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Lễ ký kết về Vitamin.....",
+       "25",
+       ""
+      ],
+      [
+       "Video",
+       "Video / banner trang Về MEDI-LINK",
+       "Video từ máy",
+       "Video tải lên",
+       "Không",
+       "",
+       "",
+       "",
+       "",
+       "MP4 (H.264) hoặc WebM, tối đa 100 MB."
+      ],
+      [
+       "Video",
+       "Video / banner trang Về MEDI-LINK",
+       "Hoặc link YouTube",
+       "Link YouTube",
+       "Không",
+       "300",
+       "",
+       "",
+       "",
+       "Dán link YouTube. Chỉ dùng khi không chọn video từ máy."
+      ],
+      [
+       "Video",
+       "Video / banner trang Về MEDI-LINK",
+       "Ảnh",
+       "Ảnh",
+       "Không",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 1240 × 380. Hiện khi chưa có video; có video từ máy thì làm ảnh chờ trước khi phát."
+      ],
+      [
+       "Video",
+       "Video / banner trang Về MEDI-LINK",
+       "Chữ hiện khi chưa có video / ảnh",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "HÌNH ẢNH",
+       "8",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chuyên gia",
+       "Tiêu đề",
+       "Tiêu đề có tô màu",
+       "Có",
+       "300",
+       "",
+       "Đội ngũ **chuyên gia** đồng hành của MEDI-LINK",
+       "46",
+       "Gõ **chữ cần tô** để tô màu nhấn."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chuyên gia",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "Các chuyên gia về nghiên cứu lâm sàng, y khoa và vận hành giúp MEDI-LINK bảo đảm chất lượng và tính minh bạch trong từng hoạt động.",
+       "131",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chuyên gia",
+       "Ảnh nền",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 1440 × 900."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chuyên gia",
+       "Chuyên gia",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 0 đến 24 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chuyên gia",
+       "Chuyên gia (mỗi mục) › Họ tên",
+       "Chữ một dòng",
+       "Có",
+       "100",
+       "",
+       "[Họ tên chuyên gia]",
+       "19",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chuyên gia",
+       "Chuyên gia (mỗi mục) › Chức danh · chuyên môn",
+       "Chữ một dòng",
+       "Có",
+       "250",
+       "",
+       "NCS Tiến sĩ công nghệ y tế – Cố vấn về quy trình và hệ thống nghiên cứu lâm sàng",
+       "80",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chuyên gia",
+       "Chuyên gia (mỗi mục) › Ảnh chân dung",
+       "Ảnh",
+       "Không",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 520 × 520 (vuông)."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Chuyên gia",
+       "Chuyên gia (mỗi mục) › Trên điện thoại: đứng riêng ở cuối",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Tiêu đề",
+       "Tiêu đề có tô màu",
+       "Có",
+       "300",
+       "",
+       "Mô hình **Hub – Spoke**: kết nối để cùng phục vụ người bệnh",
+       "59",
+       "Gõ **chữ cần tô** để tô màu nhấn. Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "MEDI-LINK đóng vai trò đầu mối trung lập, kết nối các bệnh viện trong mạng lưới để người bệnh ung thư dễ tiếp cận thông tin và cơ hội điều trị phù hợp. MEDI-LINK không thay thế và không cạnh tranh với bất kỳ bệnh viện nào.",
+       "222",
+       "Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Sơ đồ",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 1260 × 920. Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Vai trò",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 0 đến 6 mục",
+       "",
+       "",
+       "Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Vai trò (mỗi mục) › Nhãn",
+       "Chữ một dòng",
+       "Có",
+       "30",
+       "",
+       "NGUYÊN TẮC",
+       "10",
+       "Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Vai trò (mỗi mục) › Màu nhãn",
+       "Chọn trong danh sách",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       "Chọn: Xanh đậm, Xanh nhạt, Vàng Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Vai trò (mỗi mục) › Tên",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Trung lập – Minh bạch",
+       "21",
+       "Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Vai trò (mỗi mục) › Nội dung",
+       "Đoạn văn",
+       "Có",
+       "600",
+       "",
+       "Các bệnh viện liên kết giữ vai trò chuyên môn và tự chủ trong chẩn đoán, điều trị. Qua MEDI-LINK, mỗi bệnh viện chia sẻ nguồn lực và thông tin chuyên môn, mở rộng cơ hội tiếp cận điều trị cho người bệnh.",
+       "203",
+       "Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Nút bấm › Chữ trên nút",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Xem bản đồ mạng lưới",
+       "20",
+       "Dùng chung với mục Trang chủ."
+      ],
+      [
+       "Về MEDI-LINK",
+       "Hub – Spoke",
+       "Nút bấm › Liên kết",
+       "Liên kết",
+       "Có",
+       "500",
+       "",
+       "/doi-tac#ban-do",
+       "15",
+       "Đường dẫn trong website (ví dụ /ve-medi-link) hoặc https://… Dùng chung với mục Trang chủ."
+      ],
+      [
+       "SMO",
+       "Hero",
+       "Tiêu đề",
+       "Tiêu đề có tô màu",
+       "Có",
+       "300",
+       "",
+       "Dịch vụ SMO **trọn gói** tại site nghiên cứu",
+       "44",
+       "Gõ **chữ cần tô** để tô màu nhấn."
+      ],
+      [
+       "SMO",
+       "Hero",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "Mười hai nhóm dịch vụ và ba gói cho Sponsor/CRO và các site, để nghiên cứu vận hành đúng quy trình.",
+       "99",
+       ""
+      ],
+      [
+       "SMO",
+       "Hero",
+       "Nút bấm › Chữ trên nút",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Yêu cầu báo giá",
+       "15",
+       ""
+      ],
+      [
+       "SMO",
+       "Hero",
+       "Nút bấm › Liên kết",
+       "Liên kết",
+       "Có",
+       "500",
+       "",
+       "/lien-he?chu-de=smo",
+       "19",
+       "Đường dẫn trong website (ví dụ /ve-medi-link) hoặc https://…"
+      ],
+      [
+       "SMO",
+       "Hero",
+       "Nút bấm › Ẩn nút",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "SMO",
+       "Dịch vụ",
+       "Tiêu đề",
+       "Tiêu đề có tô màu",
+       "Có",
+       "300",
+       "",
+       "12 **dịch vụ SMO**",
+       "18",
+       "Gõ **chữ cần tô** để tô màu nhấn."
+      ],
+      [
+       "SMO",
+       "Dịch vụ",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "Mỗi nhóm gồm các hạng mục chính; phạm vi cụ thể được thống nhất theo từng nghiên cứu.",
+       "85",
+       ""
+      ],
+      [
+       "SMO",
+       "Dịch vụ",
+       "Ảnh nền",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 1440 × 1100."
+      ],
+      [
+       "SMO",
+       "Dịch vụ",
+       "Dịch vụ (số thứ tự tự đánh theo vị trí)",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 0 đến 30 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "SMO",
+       "Dịch vụ",
+       "Dịch vụ (số thứ tự tự đánh theo vị trí) (mỗi mục) › Tên dịch vụ",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Hỗ trợ thủ tục liên quan đến hội đồng đạo đức và cơ quan quản lý",
+       "64",
+       ""
+      ],
+      [
+       "SMO",
+       "Dịch vụ",
+       "Dịch vụ (số thứ tự tự đánh theo vị trí) (mỗi mục) › Mô tả",
+       "Đoạn văn",
+       "Không",
+       "300",
+       "",
+       "Đạt tiêu chuẩn GCP, có kinh nghiệm thực chiến theo tiêu chuẩn của Úc",
+       "68",
+       ""
+      ],
+      [
+       "SMO",
+       "Dịch vụ",
+       "Dịch vụ (số thứ tự tự đánh theo vị trí) (mỗi mục) › Biểu tượng",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Hình vuông, hiển thị 28 × 28."
+      ],
+      [
+       "Đối tác",
+       "Giới thiệu",
+       "Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Các đối tác của MEDI-LINK",
+       "25",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Giới thiệu",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "Bệnh viện, doanh nghiệp và tổ chức cùng chia sẻ nguồn lực, thông tin chuyên môn và cơ hội tiếp cận điều trị cho người bệnh.",
+       "123",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Chú giải bản đồ",
+       "Chú giải",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 1 đến 12 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Chú giải bản đồ",
+       "Chú giải (mỗi mục) › Tên nhóm",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Miền Trung",
+       "10",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Chú giải bản đồ",
+       "Chú giải (mỗi mục) › Diễn giải",
+       "Đoạn văn",
+       "Có",
+       "300",
+       "",
+       "BV Ung bướu ĐN, BV ĐK Hòa Xuân ĐN, BV ĐK Quốc tế Huế",
+       "52",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Chú giải bản đồ",
+       "Chú giải (mỗi mục) › Màu tỉnh và ghim",
+       "Mã màu #rrggbb",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Chú giải bản đồ",
+       "Chú giải (mỗi mục) › Màu chữ trong danh sách (để trống = màu mặc định)",
+       "Mã màu #rrggbb",
+       "Không",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Nhóm lọc",
+       "Nhóm",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 2 đến 12 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Nhóm lọc",
+       "Nhóm (mỗi mục) › Tên nhóm",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Tổ chức & Hiệp hội",
+       "18",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Nhóm lọc",
+       "Nhóm (mỗi mục) › Ẩn tab này",
+       "Ô đánh dấu",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Ghi chú",
+       "Ghi chú trước nhóm đối tác tiềm năng › Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Đối tác tiềm năng",
+       "17",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Ghi chú",
+       "Ghi chú trước nhóm đối tác tiềm năng › Nội dung",
+       "Đoạn văn",
+       "Có",
+       "400",
+       "",
+       "Các đơn vị đang được kết nối, chưa phải đối tác chính thức của MEDI-LINK.",
+       "73",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Ghi chú",
+       "Chữ khi nhóm chưa có đối tác",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Chưa có đối tác trong nhóm này.",
+       "31",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Ghi chú",
+       "Điểm kết nối chưa công bố › Chữ thay cho \"Xem chi tiết\"",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Coming soon",
+       "11",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Ghi chú",
+       "Điểm kết nối chưa công bố › Chữ hiện trên bản đồ",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Tiềm năng",
+       "9",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Bản đồ",
+       "Nhãn nhỏ",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "BẢN ĐỒ KHU VỰC",
+       "14",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Bản đồ",
+       "Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Khu vực mạng lưới kết nối",
+       "25",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Bản đồ",
+       "Vị trí ghim đã chỉnh",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 0 đến 34 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Bản đồ",
+       "Vị trí ghim đã chỉnh (mỗi mục) › Tỉnh",
+       "Chọn trong danh sách",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Bản đồ",
+       "Vị trí ghim đã chỉnh (mỗi mục) › Ghim X",
+       "Số",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Bản đồ",
+       "Vị trí ghim đã chỉnh (mỗi mục) › Ghim Y",
+       "Số",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Bản đồ",
+       "Vị trí ghim đã chỉnh (mỗi mục) › Nhãn X",
+       "Số",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Đối tác",
+       "Bản đồ",
+       "Vị trí ghim đã chỉnh (mỗi mục) › Nhãn Y",
+       "Số",
+       "—",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Giới thiệu",
+       "Nhãn nhỏ",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "LIÊN HỆ",
+       "7",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Giới thiệu",
+       "Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Liên hệ với MEDI-LINK",
+       "21",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Giới thiệu",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "2000",
+       "",
+       "Đội ngũ MEDI-LINK luôn sẵn sàng lắng nghe và hỗ trợ bạn về triển khai nghiên cứu lâm sàng, đào tạo và hợp tác.",
+       "110",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Gửi yêu cầu cho chúng tôi",
+       "25",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Mô tả",
+       "Đoạn văn",
+       "Có",
+       "400",
+       "",
+       "Điền thông tin bên dưới, MEDI-LINK sẽ phản hồi trong vòng 1–2 ngày làm việc.",
+       "76",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Chữ nút gửi",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "Gửi yêu cầu",
+       "11",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Chữ khi đang gửi",
+       "Chữ một dòng",
+       "Có",
+       "40",
+       "",
+       "Đang gửi…",
+       "9",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Câu đồng ý",
+       "Đoạn văn",
+       "Có",
+       "400",
+       "",
+       "Bằng việc gửi biểu mẫu, bạn đồng ý để MEDI-LINK liên hệ lại. Thông tin của bạn được bảo mật.",
+       "92",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Thông báo khi nhập thiếu",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Vui lòng kiểm tra lại các ô được đánh dấu đỏ ở trên.",
+       "52",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Thông báo gửi lỗi",
+       "Đoạn văn",
+       "Có",
+       "300",
+       "",
+       "Gửi chưa thành công, vui lòng thử lại sau ít phút hoặc gọi cho chúng tôi.",
+       "73",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Sau khi gửi thành công › Tiêu đề",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "Đã gửi yêu cầu thành công!",
+       "26",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Sau khi gửi thành công › Nội dung",
+       "Đoạn văn",
+       "Có",
+       "400",
+       "",
+       "Cảm ơn bạn đã liên hệ. MEDI-LINK đã nhận được thông tin và sẽ phản hồi trong vòng 1–2 ngày làm việc.",
+       "100",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Sau khi gửi thành công › Chữ nút gửi tiếp",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Gửi yêu cầu khác",
+       "16",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Ảnh bên trái",
+       "Ảnh",
+       "Có",
+       "",
+       "",
+       "",
+       "",
+       "Kích thước gợi ý: 720 × 900."
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Họ › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Họ",
+       "2",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Họ › Chữ gợi ý trong ô",
+       "Chữ một dòng",
+       "Không",
+       "120",
+       "",
+       "Nguyễn",
+       "6",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Tên › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Tên",
+       "3",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Tên › Chữ gợi ý trong ô",
+       "Chữ một dòng",
+       "Không",
+       "120",
+       "",
+       "Văn A",
+       "5",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Email › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Email",
+       "5",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Email › Chữ gợi ý trong ô",
+       "Chữ một dòng",
+       "Không",
+       "120",
+       "",
+       "email@congty.vn",
+       "15",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Số điện thoại › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Số điện thoại",
+       "13",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Số điện thoại › Chữ gợi ý trong ô",
+       "Chữ một dòng",
+       "Không",
+       "120",
+       "",
+       "Không bắt buộc",
+       "14",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Chủ đề › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Bạn quan tâm đến",
+       "16",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Nội dung › Tên ô",
+       "Chữ một dòng",
+       "Có",
+       "80",
+       "",
+       "Nội dung cần hỗ trợ",
+       "19",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chữ của form",
+       "Tên và chữ gợi ý của các ô › Nội dung › Chữ gợi ý trong ô",
+       "Chữ một dòng",
+       "Không",
+       "120",
+       "",
+       "Mô tả ngắn lĩnh vực nghiên cứu lâm sàng bạn quan tâm…",
+       "53",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chủ đề",
+       "Chủ đề",
+       "Danh sách mục",
+       "—",
+       "",
+       "Từ 1 đến 12 mục",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Chủ đề",
+       "Chủ đề (mỗi mục) › Tên chủ đề",
+       "Chữ một dòng",
+       "Có",
+       "60",
+       "",
+       "Hợp tác đối tác",
+       "15",
+       ""
+      ],
+      [
+       "Liên hệ",
+       "Thông tin công ty",
+       "Tên công ty",
+       "Chữ một dòng",
+       "Có",
+       "200",
+       "",
+       "CÔNG TY TNHH ĐẦU TƯ Y TẾ MEDI - LINK",
+       "36",
+       "Dùng chung với mục Header & Footer."
+      ],
+      [
+       "Liên hệ",
+       "Thông tin công ty",
+       "Mã số thuế",
+       "Chữ một dòng",
+       "Có",
+       "30",
+       "",
+       "0402365152",
+       "10",
+       "Dùng chung với mục Header & Footer."
+      ],
+      [
+       "Liên hệ",
+       "Thông tin công ty",
+       "Điện thoại",
+       "Chữ một dòng",
+       "Có",
+       "30",
+       "",
+       "0901 141 599",
+       "12",
+       "Dùng chung với mục Header & Footer."
+      ],
+      [
+       "Liên hệ",
+       "Thông tin công ty",
+       "Email",
+       "Chữ một dòng",
+       "Có",
+       "120",
+       "",
+       "Info@medilinkvn.com",
+       "19",
+       "Dùng chung với mục Header & Footer."
+      ],
+      [
+       "Liên hệ",
+       "Thông tin công ty",
+       "Địa chỉ",
+       "Chữ một dòng",
+       "Có",
+       "300",
+       "",
+       "Số 08 Trần Nam Trung, Phường Hòa Xuân, Thành phố Đà Nẵng, Việt Nam",
+       "66",
+       "Dùng chung với mục Header & Footer."
+      ],
+      [
+       "Liên hệ",
+       "Thông tin công ty",
+       "Dòng bản quyền ở chân trang",
+       "Đoạn văn",
+       "Có",
+       "400",
+       "",
+       "© 2026 MEDI-LINK – Công ty TNHH Đầu tư Y tế Medi - Link. Nội dung trên website mang tính thông tin, không thay thế tư vấn y khoa.",
+       "129",
+       "Dùng chung với mục Header & Footer."
+      ]
+     ],
+     "widths": [
+      16,
+      26,
+      40,
+      18,
+      11,
+      11,
+      24,
+      48,
+      9,
+      46
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sự kiện & Đối tác",
+   "title": "RÀNG BUỘC CỦA SỰ KIỆN, ĐỐI TÁC VÀ MENU",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Mức \"Bắt buộc\" do hệ thống kiểm tra."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Phần",
+      "Ô / thao tác",
+      "Bắt buộc nhập?",
+      "Số ký tự tối đa",
+      "Quy định",
+      "Mức"
+     ],
+     "rows": [
+      [
+       "Sự kiện",
+       "Năm · Lĩnh vực",
+       "Không",
+       "100",
+       "Ví dụ: 2026 · Ung thư phổi",
+       "Bắt buộc"
+      ],
+      [
+       "Sự kiện",
+       "Tiêu đề",
+       "Có",
+       "200",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Sự kiện",
+       "Mô tả ngắn",
+       "Không",
+       "500",
+       "Thiết kế hợp với khoảng 2 dòng.",
+       "Bắt buộc"
+      ],
+      [
+       "Sự kiện",
+       "Ảnh",
+       "Không",
+       "",
+       "Chưa có ảnh thì hiện khung chờ \"HÌNH ẢNH\".",
+       "Bắt buộc"
+      ],
+      [
+       "Sự kiện",
+       "Link \"Đọc tiếp\"",
+       "Không",
+       "500",
+       "Để trống hoặc # thì không hiện \"Đọc tiếp\". Xem trang \"Link, video, chữ\".",
+       "Bắt buộc"
+      ],
+      [
+       "Sự kiện",
+       "Hiện ở trang",
+       "Không",
+       "",
+       "Trang chủ và/hoặc Về MEDI-LINK; không chọn trang nào thì sự kiện không hiện. Thứ tự mỗi trang tính riêng.",
+       "Bắt buộc"
+      ],
+      [
+       "Sự kiện",
+       "Ẩn / xoá",
+       "—",
+       "",
+       "Ẩn có tác dụng ở mọi trang. Xoá là xoá hẳn. Trang không còn sự kiện nào đang hiện thì ẩn cả khu.",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Tên đối tác",
+       "Có",
+       "200",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Tỉnh, thành",
+       "Có",
+       "",
+       "Chọn trong 34 tỉnh, thành khớp bản đồ.",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Miền",
+       "Có",
+       "",
+       "Miền Bắc, Miền Trung, Tây Nguyên, Miền Nam.",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Loại",
+       "Có",
+       "",
+       "Nhà tài trợ, Spoke, Tiềm năng. \"Tiềm năng\" xếp sau ghi chú đối tác tiềm năng.",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Nhóm lọc",
+       "Có",
+       "",
+       "Một nhóm đang có (trừ \"Tất cả\").",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Chú giải (màu bản đồ)",
+       "Có",
+       "",
+       "Một mục chú giải đang có. Tỉnh nhiều đối tác lấy màu của đối tác đứng đầu danh sách.",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Dòng nhãn trên thẻ",
+       "Không",
+       "100",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Mô tả ngắn (cạnh bản đồ)",
+       "Không",
+       "200",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Mô tả (lưới thẻ)",
+       "Không",
+       "500",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Link \"Xem chi tiết\"",
+       "Không",
+       "500",
+       "Xem trang \"Link, video, chữ\".",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Logo thẻ, logo tròn",
+       "Không",
+       "",
+       "Xem trang \"Kích thước ảnh\".",
+       "Khuyến nghị"
+      ],
+      [
+       "Đối tác",
+       "Chữ khi chưa có logo",
+       "Không",
+       "60",
+       "Để trống thì hiện \"[Logo]\".",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Ẩn / xoá",
+       "—",
+       "",
+       "Không xoá được đối tác, chỉ ẩn.",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Xoá chú giải hoặc nhóm lọc",
+       "—",
+       "",
+       "Không xoá được mục đang có đối tác dùng. Nhóm \"Tất cả\" và \"Đối tác tiềm năng\" luôn phải còn.",
+       "Bắt buộc"
+      ],
+      [
+       "Đối tác",
+       "Vị trí ghim",
+       "—",
+       "",
+       "Mỗi tỉnh một vị trí; không chỉnh thì ghim đặt giữa tỉnh.",
+       "Bắt buộc"
+      ],
+      [
+       "Menu",
+       "Danh mục trên header",
+       "—",
+       "40",
+       "Tối đa 8 danh mục, mỗi danh mục 10 mục con. Mục không có mục con đang hiện thì phải có liên kết.",
+       "Bắt buộc"
+      ],
+      [
+       "Menu",
+       "Số danh mục nên dùng",
+       "—",
+       "",
+       "4–5 danh mục để vừa một hàng; nhiều hơn thì menu xuống dòng.",
+       "Khuyến nghị"
+      ]
+     ],
+     "widths": [
+      12,
+      30,
+      14,
+      14,
+      80,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Link, video, chữ",
+   "title": "CÁCH NHẬP LINK, VIDEO YOUTUBE VÀ CHỮ TÔ MÀU",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Nhóm",
+      "Nhập",
+      "Được chấp nhận?",
+      "Kết quả"
+     ],
+     "rows": [
+      [
+       "Link",
+       "https://vnexpress.net/bai-viet",
+       "Được",
+       "Mở ở tab mới."
+      ],
+      [
+       "Link",
+       "/center   /doi-tac   /ve-medi-link   /lien-he",
+       "Được",
+       "Chuyển trang trong website."
+      ],
+      [
+       "Link",
+       "/lien-he?chu-de=smo",
+       "Được",
+       "Mở trang Liên hệ, chọn sẵn chủ đề có mã đó."
+      ],
+      [
+       "Link",
+       "/#lien-he",
+       "Được",
+       "Về trang chủ và cuộn tới form liên hệ."
+      ],
+      [
+       "Link",
+       "mailto:ten@congty.vn   tel:+84901141599",
+       "Được",
+       "Mở ứng dụng email / gọi điện."
+      ],
+      [
+       "Link",
+       "#",
+       "Được",
+       "Chưa có link (sự kiện: không hiện \"Đọc tiếp\")."
+      ],
+      [
+       "Link",
+       "vnexpress.net/bai-viet (thiếu https://)",
+       "Không",
+       "Báo lỗi, không lưu."
+      ],
+      [
+       "Link",
+       "javascript:…   data:…",
+       "Không",
+       "Bị chặn vì lý do an toàn."
+      ],
+      [
+       "Link",
+       "//trang-khac.com   /\\trang-khac.com",
+       "Không",
+       "Bị chặn vì lý do an toàn."
+      ],
+      [
+       "Link",
+       "Dài hơn 500 ký tự",
+       "Không",
+       ""
+      ],
+      [
+       "YouTube",
+       "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+       "Được",
+       "XXXXXXXXXXX là mã video 11 ký tự."
+      ],
+      [
+       "YouTube",
+       "https://youtu.be/XXXXXXXXXXX",
+       "Được",
+       ""
+      ],
+      [
+       "YouTube",
+       "youtube.com/shorts/…   /live/…   /embed/…",
+       "Được",
+       ""
+      ],
+      [
+       "YouTube",
+       "Chỉ mã video 11 ký tự",
+       "Được",
+       ""
+      ],
+      [
+       "YouTube",
+       "Link kênh, link danh sách phát, Vimeo, Facebook",
+       "Không",
+       "Báo \"Không nhận ra link YouTube này.\""
+      ],
+      [
+       "Chữ tô màu",
+       "Tổ chức **thử nghiệm** lâm sàng",
+       "Được",
+       "Chữ giữa hai cặp ** được tô màu nhấn. Chỉ dùng ở ô \"Tiêu đề có tô màu\"."
+      ],
+      [
+       "Chữ tô màu",
+       "Dấu |  trong tiêu đề",
+       "Được",
+       "Tách đoạn; ở tiêu đề trang Về MEDI-LINK là điểm ngắt dòng trên điện thoại."
+      ],
+      [
+       "Chữ",
+       "Mã HTML, ví dụ <b>đậm</b>",
+       "Được lưu",
+       "Hiện nguyên văn như chữ thường, không có tác dụng định dạng."
+      ],
+      [
+       "Chữ",
+       "Xuống dòng trong đoạn văn",
+       "Được lưu",
+       "Website gộp thành một đoạn liền."
+      ]
+     ],
+     "widths": [
+      18,
+      52,
+      16,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Form liên hệ",
+   "title": "QUY ĐỊNH CỦA FORM LIÊN HỆ",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Máy chủ kiểm tra lại mọi ô, kể cả khi trình duyệt đã kiểm."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Ô / hạng mục",
+      "Bắt buộc nhập?",
+      "Tối thiểu",
+      "Tối đa",
+      "Quy định",
+      "Mức"
+     ],
+     "rows": [
+      [
+       "Họ",
+       "Có",
+       "",
+       "50",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Tên",
+       "Có",
+       "",
+       "50",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Email",
+       "Có",
+       "",
+       "254",
+       "Đúng dạng ten@congty.vn, chỉ một địa chỉ.",
+       "Bắt buộc"
+      ],
+      [
+       "Số điện thoại",
+       "Không",
+       "",
+       "30",
+       "Số Việt Nam: bắt đầu 0, 84 hoặc +84, theo sau 9–10 chữ số. Được gõ khoảng trắng, dấu chấm, gạch, ngoặc.",
+       "Bắt buộc"
+      ],
+      [
+       "Chủ đề",
+       "Có (trang Liên hệ)",
+       "",
+       "",
+       "Chọn một chủ đề đang có. Form trang chủ không có ô này.",
+       "Bắt buộc"
+      ],
+      [
+       "Nội dung",
+       "Có",
+       "10",
+       "2000",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Giới hạn gửi",
+       "—",
+       "",
+       "",
+       "5 lần trong 10 phút cho mỗi địa chỉ mạng (IP).",
+       "Bắt buộc"
+      ],
+      [
+       "Chống thư rác",
+       "—",
+       "",
+       "",
+       "Có ô bẫy ẩn: máy tự điền thì yêu cầu bị bỏ qua.",
+       "Bắt buộc"
+      ],
+      [
+       "Lưu và báo email",
+       "—",
+       "",
+       "",
+       "Lưu trước, gửi email sau. Email lỗi vẫn giữ yêu cầu, có nút \"Gửi lại email\".",
+       "Bắt buộc"
+      ],
+      [
+       "Email nhận thông báo",
+       "—",
+       "",
+       "",
+       "Tối đa 10 địa chỉ. Để trống thì gửi về email công ty.",
+       "Bắt buộc"
+      ],
+      [
+       "Ghi chú nội bộ",
+       "Không",
+       "",
+       "2000",
+       "",
+       "Bắt buộc"
+      ],
+      [
+       "Dữ liệu khách",
+       "—",
+       "",
+       "",
+       "Chỉ dùng để liên hệ lại; không chép hoặc chuyển cho bên không liên quan; xoá khi không còn cần.",
+       "Khuyến nghị"
+      ]
+     ],
+     "widths": [
+      28,
+      14,
+      10,
+      10,
+      80,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tài khoản & bảo mật",
+   "title": "QUY ĐỊNH VỀ TÀI KHOẢN VÀ BẢO MẬT",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Hạng mục",
+      "Quy định",
+      "Mức"
+     ],
+     "rows": [
+      [
+       "Quyền",
+       "Mọi người đăng nhập sửa được mọi trang. Chỉ Admin quản lý tài khoản.",
+       "Bắt buộc"
+      ],
+      [
+       "Họ tên",
+       "Bắt buộc, tối đa 100 ký tự.",
+       "Bắt buộc"
+      ],
+      [
+       "Email đăng nhập",
+       "Đúng định dạng, tối đa 254 ký tự, không trùng, không đổi được sau khi tạo.",
+       "Bắt buộc"
+      ],
+      [
+       "Mật khẩu",
+       "Từ 10 đến 200 ký tự, không chỉ gồm khoảng trắng.",
+       "Bắt buộc"
+      ],
+      [
+       "Mật khẩu mạnh",
+       "Dùng cụm từ dài, không dùng lại mật khẩu nơi khác, không chia sẻ tài khoản.",
+       "Khuyến nghị"
+      ],
+      [
+       "Link đặt mật khẩu khi cấp tài khoản",
+       "Hạn 48 giờ, dùng một lần. Gửi link mới thì link cũ hết hiệu lực.",
+       "Bắt buộc"
+      ],
+      [
+       "Link cấp lại / quên mật khẩu",
+       "Hạn 1 giờ, dùng một lần.",
+       "Bắt buộc"
+      ],
+      [
+       "Phiên đăng nhập",
+       "Hết hạn sau 7 ngày. Đổi mật khẩu đăng xuất các thiết bị khác.",
+       "Bắt buộc"
+      ],
+      [
+       "Khoá tài khoản",
+       "Đăng xuất ngay mọi thiết bị. Không tự khoá mình, không khoá Admin cuối cùng.",
+       "Bắt buộc"
+      ],
+      [
+       "Đăng nhập sai",
+       "Tối đa 10 lần / 15 phút cho mỗi email trên một địa chỉ mạng; 50 lần / 15 phút cho mỗi địa chỉ mạng.",
+       "Bắt buộc"
+      ],
+      [
+       "Quên mật khẩu",
+       "Tối đa 5 lần / 15 phút mỗi địa chỉ mạng và 3 lần / giờ mỗi email.",
+       "Bắt buộc"
+      ],
+      [
+       "Mở / dùng link đặt mật khẩu",
+       "Tối đa 30 lần / 15 phút mỗi địa chỉ mạng.",
+       "Bắt buộc"
+      ],
+      [
+       "Admin gửi link",
+       "Tối đa 30 lần / 15 phút.",
+       "Bắt buộc"
+      ],
+      [
+       "Lưu nội dung",
+       "Lưu từng khối. Người khác vừa sửa cùng khối thì phải tải bản mới trước khi lưu.",
+       "Bắt buộc"
+      ],
+      [
+       "Lịch sử",
+       "Giữ 50 bản gần nhất của mỗi khối để khôi phục. Sự kiện, đối tác, ảnh không có lịch sử.",
+       "Bắt buộc"
+      ],
+      [
+       "Sao lưu",
+       "Sao lưu định kỳ cả cơ sở dữ liệu và thư mục ảnh, video.",
+       "Khuyến nghị"
+      ]
+     ],
+     "widths": [
+      32,
+      100,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Trước khi đăng",
+   "title": "TỰ KIỂM TRA TRƯỚC KHI ĐĂNG",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Khuyến nghị biên tập, hệ thống không kiểm được và KHÔNG thay thế tư vấn pháp lý. Cột \"Đã kiểm\" để bạn đánh dấu."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "STT",
+      "Việc cần kiểm",
+      "Đã kiểm"
+     ],
+     "rows": [
+      [
+       "1",
+       "Có quyền sử dụng ảnh, video, logo (bản quyền; đối tác đồng ý cho dùng logo và tên).",
+       ""
+      ],
+      [
+       "2",
+       "Người xuất hiện trong ảnh, video đã đồng ý được đăng.",
+       ""
+      ],
+      [
+       "3",
+       "Không lộ thông tin người bệnh: tên, mặt, hồ sơ, mã nghiên cứu, kết quả xét nghiệm.",
+       ""
+      ],
+      [
+       "4",
+       "Nội dung y khoa chính xác, không hứa hẹn kết quả điều trị; nhờ người phụ trách chuyên môn / pháp lý duyệt khi cần.",
+       ""
+      ],
+      [
+       "5",
+       "Không ghi đối tác tiềm năng như đối tác chính thức.",
+       ""
+      ],
+      [
+       "6",
+       "Đã thay hết chữ tạm trong ngoặc vuông [ ] và tiêu đề bỏ dở.",
+       ""
+      ],
+      [
+       "7",
+       "Đã bấm thử mọi link vừa nhập.",
+       ""
+      ],
+      [
+       "8",
+       "Đã xem lại trang trên cả máy tính và điện thoại.",
+       ""
+      ]
+     ],
+     "widths": [
+      8,
+      100,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}
