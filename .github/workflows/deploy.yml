@@ -124,7 +124,7 @@ jobs:
           API_IMAGE="$ECR_REGISTRY/medilink-api:$GITHUB_SHA"
           WEB_IMAGE="$ECR_REGISTRY/medilink-web:$GITHUB_SHA"
           DIR="/opt/medilink/releases/$GITHUB_SHA"
-          SCRIPT="set -euo pipefail; mkdir -p $DIR; aws s3 cp s3://$ARTIFACT_BUCKET/deploy/$GITHUB_SHA.tar.gz /tmp/medilink-bundle.tgz --only-show-errors; tar -xzf /tmp/medilink-bundle.tgz -C $DIR; $DIR/deploy.sh $API_IMAGE $WEB_IMAGE"
+          SCRIPT="set -eu; mkdir -p $DIR; aws s3 cp s3://$ARTIFACT_BUCKET/deploy/$GITHUB_SHA.tar.gz /tmp/medilink-bundle.tgz --only-show-errors; tar -xzf /tmp/medilink-bundle.tgz -C $DIR; $DIR/deploy.sh $API_IMAGE $WEB_IMAGE"
           PARAMS=$(jq -n --arg s "$SCRIPT" '{commands: [$s], executionTimeout: ["900"]}')
           CMD_ID=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript \
             --comment "medi-link ${GITHUB_SHA::7}" --timeout-seconds 600 \
