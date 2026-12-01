@@ -9,6 +9,62 @@ Website giới thiệu MediLink SMO – tổ chức hỗ trợ nghiên cứu lâ
 
 Kiến trúc: **Modular Monolith**, mỗi module tổ chức theo **MVC**.
 
+**Mục lục:** [Nội dung website](#nội-dung-website) · [Ngôn ngữ và công nghệ](#ngôn-ngữ-và-công-nghệ) ·
+[Chạy trên máy](#chạy-trên-máy) · [Cấu hình](#cấu-hình) ·
+[Trang quản trị](#hướng-dẫn-dùng-trang-quản-trị) · [Cấu trúc frontend](#cấu-trúc-frontend) ·
+[Thiết kế](#thiết-kế) · [Đưa lên máy chủ](#đưa-lên-máy-chủ)
+
+## Nội dung website
+
+Website dùng **tiếng Việt** (một ngôn ngữ, chưa có chuyển đổi ngôn ngữ). Đầu trang gồm logo, menu
+(Trang chủ, Các trụ cột, Đối tác, Về MEDI-LINK) và nút **Liên hệ hợp tác**; chân trang gồm giới thiệu, liên kết
+điều hướng, pháp lý và thông tin công ty. Các phần liệt kê theo thứ tự hiển thị.
+
+| Trang | Đường dẫn | Các phần |
+|---|---|---|
+| Trang chủ | `/` | Banner, Video, Sự kiện, Về chúng tôi, Ba trụ cột (mặc định đang ẩn), Mô hình Hub – Spoke, Form liên hệ |
+| Về MEDI-LINK | `/ve-medi-link` | Hero, Trích dẫn người sáng lập, Sứ mệnh – Tầm nhìn, Ảnh/video banner, Đội ngũ chuyên gia, Hub – Spoke, Sự kiện |
+| Center (SMO) | `/center` | Hero, 12 nhóm dịch vụ SMO (nút "Yêu cầu báo giá" đang ẩn) |
+| Academy | `/academy` | Hero, nội dung đào tạo CRC: mục tiêu, đối tượng, khung chương trình, lộ trình (đang ẩn khỏi menu) |
+| Đối tác | `/doi-tac` | Giới thiệu, bản đồ Việt Nam kèm chú giải, danh sách đối tác có bộ lọc |
+| Liên hệ | `/lien-he` | Giới thiệu, form gửi yêu cầu (chủ đề: Dịch vụ SMO, Academy, Hợp tác đối tác, Khác), thông tin công ty |
+| Quản trị | `/quan-tri` | Cần đăng nhập |
+
+Mục **Community** trên menu mở website riêng https://oncohub.medilinkvn.com/.
+
+**Nội dung mặc định còn là chữ hoặc ảnh tạm** (cần thay bằng thông tin thật, qua trang quản trị hoặc trong mã):
+tên và chức danh một số chuyên gia, các sự kiện mẫu, ảnh người sáng lập, liên kết "Tin tức và Tài liệu" và
+"Chính sách bảo mật và điều khoản" (đang trỏ `#`).
+
+## Ngôn ngữ và công nghệ
+
+**Ngôn ngữ lập trình:** JavaScript (ES Modules) và JSX cho cả frontend lẫn backend; SCSS cho giao diện; SQL cho
+cơ sở dữ liệu; HTML; Python (chỉ dùng cho script xuất quy định nội dung từ Excel); YAML (Docker Compose).
+
+| Phần | Công nghệ | Phiên bản | Dùng để |
+|---|---|---|---|
+| Frontend | React, React DOM | 18.3.1 | Dựng giao diện |
+| | React Router | 6.28.0 | Điều hướng giữa các trang |
+| | Bootstrap (SCSS) | 5.3.3 | Lưới và thành phần giao diện |
+| | Sass | 1.80.6 | Biên dịch SCSS |
+| | Vite, plugin React | 5.4.11, 4.3.4 | Máy chủ phát triển và đóng gói |
+| | Google Fonts: Be Vietnam Pro | — | Phông chữ |
+| Backend | Node.js | ≥ 22.9 | Môi trường chạy |
+| | Express | 5.3.0 | API |
+| | node-postgres (`pg`) | 8.23.1 | Truy vấn PostgreSQL bằng SQL, không dùng ORM |
+| | Zod | 4.6.7 | Kiểm tra dữ liệu |
+| | Helmet, express-rate-limit | 8.3.0, 8.7.5 | Header bảo mật, giới hạn số lần gọi |
+| | Multer, Sharp | 2.5.0, 0.35.6 | Nhận tệp tải lên, xử lý ảnh |
+| | Nodemailer | 10.6.1 | Gửi email |
+| | scrypt (có sẵn trong Node.js) | — | Băm mật khẩu |
+| Cơ sở dữ liệu | PostgreSQL | 17 | Lưu dữ liệu |
+| Phát triển và kiểm thử | Docker Compose, Mailpit | — | Chạy PostgreSQL và hộp thư thử |
+| | `node:test`, Supertest | —, 7.3.2 | Kiểm thử backend |
+
+Dữ liệu trong PostgreSQL: tài khoản và phiên đăng nhập (`users`, `sessions`, `password_tokens`), nội dung và lịch
+sử (`content_blocks`, `content_revisions`), ảnh và video (`media`), sự kiện (`events`, `event_placements`), đối tác
+(`partners`), liên hệ và cài đặt (`contact_requests`, `settings`).
+
 ## Chạy trên máy
 
 Cần Node.js ≥ 22.9 và Docker Desktop.
@@ -41,6 +97,39 @@ Lệnh `create-admin` gửi link đặt mật khẩu vào Mailpit và in link ra
 
 Cổng dùng: 5173, 4000, 5433 (PostgreSQL), 1025 và 8025 (Mailpit). Nếu trùng cổng, đặt `MEDILINK_DB_PORT`,
 `MEDILINK_SMTP_PORT`, `MEDILINK_MAIL_UI_PORT` trước khi chạy `docker compose` và sửa `backend/.env` cho khớp.
+
+## Cấu hình
+
+### Tệp cấu hình
+
+| Tệp | Nội dung |
+|---|---|
+| `backend/.env` (chép từ `.env.example`) | Biến môi trường của backend. Không đưa lên git |
+| `backend/src/core/config.js` | Đọc biến môi trường, giá trị mặc định, thời hạn phiên và link, giới hạn số lần gọi |
+| `docker-compose.yml` | PostgreSQL và Mailpit, chỉ mở cổng trên `127.0.0.1` |
+| `frontend/vite.config.js` | Chuyển `/api`, `/uploads` sang backend cổng 4000; bí danh `@core`, `@modules` |
+| `frontend/index.html` | Ngôn ngữ, mô tả trang, favicon, phông chữ, thẻ `noindex` |
+| `frontend/src/core/config/site.js` | Menu, chân trang, thương hiệu và thông tin công ty mặc định |
+| `frontend/src/core/styles/_tokens.scss` | Màu, phông chữ, kích thước dùng chung |
+
+### Biến môi trường của backend
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `NODE_ENV` | `development` | Đặt `production` khi chạy thật |
+| `PORT` | `4000` | Cổng của API |
+| `DATABASE_URL` | PostgreSQL trên máy, cổng 5433 | Địa chỉ cơ sở dữ liệu (bắt buộc ở production) |
+| `APP_URL` | `http://localhost:5173` | Địa chỉ website, dùng cho link trong email và kiểm tra Origin (bắt buộc ở production) |
+| `ALLOWED_ORIGINS` | trống | Địa chỉ khác được phép gửi yêu cầu, cách nhau bằng dấu phẩy |
+| `SMTP_HOST`, `SMTP_PORT` | `127.0.0.1`, `1025` | Máy chủ gửi email (`SMTP_HOST` bắt buộc ở production) |
+| `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | `false`, trống, trống | Kết nối và đăng nhập SMTP |
+| `MAIL_FROM` | `MEDI-LINK <no-reply@medilinkvn.com>` | Người gửi (bắt buộc ở production) |
+| `COOKIE_SECURE` | bật khi production | Chỉ gửi cookie qua HTTPS |
+| `TRUST_PROXY` | `0` | Số lớp reverse proxy phía trước |
+| `UPLOAD_DIR` | `backend/uploads` | Thư mục lưu ảnh, video |
+| `MAX_VIDEO_MB` | `100` | Dung lượng video tối đa |
+
+Phiên đăng nhập hạn 7 ngày, link cấp tài khoản 48 giờ, link đặt lại mật khẩu 1 giờ.
 
 ## Hướng dẫn dùng trang quản trị
 
@@ -110,6 +199,9 @@ Tab **Hình ảnh** của từng trang: tải lên, sửa mô tả, thay, xoá.
 Menu **Sự kiện & Video → Video**: hai khối video của website (Trang chủ, Về MEDI-LINK) và danh sách video đã tải.
 Bấm **Chọn video** để tải từ máy (MP4 H.264 hoặc WebM, tối đa 100 MB), hoặc dán link YouTube. Video tải lên
 được ưu tiên hơn link YouTube. Video đang được dùng thì không xoá được.
+
+Khi có video, khung hiển thị theo tỉ lệ **16:9** và tự thu vừa chiều cao màn hình. Sơ đồ Hub – Spoke chia đôi
+với phần chữ trên màn hình rộng và giữ đúng tỉ lệ ảnh tải lên, không cắt.
 
 ### Sự kiện
 
