@@ -292,32 +292,20 @@ Tỉ lệ: trên màn ≥ 1200px website hiển thị **85%** so với Figma (`h
 Xem mục "Triển khai" trong [`backend/README.md`](backend/README.md). Nhớ xoá thẻ `noindex` trong
 `frontend/index.html` khi website chính thức hoạt động.
 
-### CI/CD tự động (AWS)
+### CI/CD
 
-`.github/workflows/deploy.yml`: mọi pull request đều chạy test backend và build frontend. **Merge (push) vào
-`main`** thì thêm các bước:
+Workflow `.github/workflows/deploy.yml`:
 
-1. Build 2 image ARM (`deploy/api.Dockerfile`, `deploy/web.Dockerfile`) và đẩy lên ECR `medilink-api`,
-   `medilink-web`, tag là mã commit.
-2. Gửi lệnh qua SSM tới EC2 `medilink-web` (không mở SSH). Máy chạy `deploy/deploy.sh`: lấy bí mật từ
-   Parameter Store `/medilink/prod/*`, migrate, chạy bản mới, kiểm tra `/api/health`. Lỗi thì tự quay lại bản trước.
-3. Kiểm tra lại https://medilinkvn.com/api/health.
+- Pull request: chạy test backend và build frontend.
+- Merge vào `main`: build image, đẩy lên registry và triển khai lên máy chủ (`deploy/deploy.sh`). Triển khai lỗi thì
+  tự quay lại bản trước.
 
-GitHub đăng nhập AWS bằng OIDC (role `medilink-github-deploy`, chỉ nhánh `main`), không lưu access key.
+Cần khai báo trong *Settings → Secrets and variables → Actions*: `AWS_ROLE_ARN`, `ARTIFACT_BUCKET`.
 
-| Thành phần | Vị trí |
-|---|---|
-| Máy chủ | EC2 `medilink-web` (t4g.small, ap-southeast-1), IP 52.221.136.69, quản trị qua SSM Session Manager |
-| Thư mục | `/opt/medilink`: `app.env`, `images.env`, `current/` (bản đang chạy), `data/` (PostgreSQL, ảnh, chứng chỉ) |
-| Reverse proxy + HTTPS | Caddy (image `medilink-web`), tự cấp chứng chỉ Let's Encrypt; `www` chuyển về tên miền chính |
-| Bí mật | SSM Parameter Store: `/medilink/prod/DB_PASSWORD`, `/medilink/prod/SMTP_PASS` |
-| Sao lưu | 02:30 hằng ngày lên S3 `medilink-174516978975-ap-southeast-1/backups/` (DB giữ 30 ngày) |
-
-Lệnh hay dùng trên máy chủ (mở bằng SSM Session Manager, `sudo -i`, `cd /opt/medilink`):
+Trên máy chủ (`/opt/medilink`):
 
 ```bash
 docker compose -f current/compose.yml --env-file images.env ps
 docker compose -f current/compose.yml --env-file images.env logs -f api
 docker compose -f current/compose.yml --env-file images.env exec api node src/scripts/create-admin.js ban@congty.vn "Họ Tên"
-systemctl start medilink-backup   # sao lưu ngay
 ```
