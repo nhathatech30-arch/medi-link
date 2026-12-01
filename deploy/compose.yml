@@ -37,16 +37,15 @@ services:
   web:
     image: ${WEB_IMAGE:?WEB_IMAGE is required}
     restart: unless-stopped
-    environment:
-      SITE_DOMAIN: ${SITE_DOMAIN:-medilinkvn.com}
-    ports:
-      - '80:80'
-      - '443:443'
-      - '443:443/udp'
-    volumes:
-      - /opt/medilink/data/caddy:/data
-      - /opt/medilink/data/caddy-config:/config
+    networks:
+      default:
+      edge:
+        aliases: [medilink-web]
     depends_on:
       api:
         condition: service_healthy
     logging: *logging
+
+networks:
+  edge:
+    external: true
