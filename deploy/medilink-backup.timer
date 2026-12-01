@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily MEDI-LINK backup
+
+[Timer]
+# 02:30 giờ Việt Nam
+OnCalendar=*-*-* 19:30:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target
