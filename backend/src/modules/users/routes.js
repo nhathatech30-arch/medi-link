@@ -15,6 +15,7 @@ export function createUsersRouter() {
   router.patch('/:id', controller.update);
   router.post('/:id/lock', controller.lock);
   router.post('/:id/unlock', controller.unlock);
+  router.post('/:id/password', controller.setPassword);
   router.post('/:id/reset-password', sendLink, controller.resetPassword);
   router.post('/:id/resend-link', sendLink, controller.resendLink);
   return router;

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { Alert, LoadState, Modal, Select, TextInput, formatDate, useConfirm, useLoad } from '../ui.jsx';
+import { NewPasswordFields, PASSWORD_HINT, mismatch } from './AuthPages.jsx';
 
 const ROLES = [
   { value: 'editor', label: 'Người sửa nội dung' },
@@ -22,6 +23,8 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
     fullName: user?.fullName ?? '',
     email: user?.email ?? '',
     role: user?.role ?? 'editor',
+    password: '',
+    again: '',
   });
   const [errors, setErrors] = useState({});
   const [error, setError] = useState('');
@@ -32,22 +35,33 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
     e.preventDefault();
     setBusy(true);
     setError('');
+    setErrors({});
     try {
       if (user) {
         const { fullName, role } = form;
         await api(`/admin/users/${user.id}`, { method: 'PATCH', body: { fullName, role } });
         onSaved({ kind: 'success', text: 'Đã lưu tài khoản.' }, user.id);
       } else {
-        const result = await api('/admin/users', { method: 'POST', body: form });
-        onSaved(
-          result.emailSent
-            ? { kind: 'success', text: `Đã tạo tài khoản và gửi link đặt mật khẩu (hạn 48 giờ) tới ${form.email}.` }
-            : { kind: 'warning', text: 'Đã tạo tài khoản nhưng CHƯA gửi được email. Hãy bấm "Gửi lại link".' },
-        );
+        const { password, again, ...account } = form;
+        if ((password || again) && password !== again) throw mismatch();
+        const body = password ? { ...account, password } : account;
+        const result = await api('/admin/users', { method: 'POST', body });
+        if (password) {
+          onSaved({
+            kind: 'success',
+            text: `Đã tạo tài khoản ${form.email}. Hãy đưa mật khẩu cho người dùng qua kênh riêng.`,
+          });
+        } else {
+          onSaved(
+            result.emailSent
+              ? { kind: 'success', text: `Đã tạo tài khoản và gửi link đặt mật khẩu (hạn 48 giờ) tới ${form.email}.` }
+              : { kind: 'warning', text: 'Đã tạo tài khoản nhưng CHƯA gửi được email. Hãy bấm "Đặt mật khẩu".' },
+          );
+        }
       }
     } catch (err) {
       setError(err.message);
-      setErrors(err.fields);
+      setErrors(err.fields ?? {});
       setBusy(false);
     }
   };
@@ -65,11 +79,33 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
           onChange={set('email')}
           error={errors.email}
           disabled={Boolean(user)}
+          autoComplete="off"
         />
         {isSelf ? (
           <p className="text-secondary">Vai trò: Admin (không tự đổi vai trò của mình).</p>
         ) : (
           <Select label="Vai trò" options={ROLES} value={form.role} onChange={set('role')} error={errors.role} />
+        )}
+        {!user && (
+          <>
+            <TextInput
+              label="Mật khẩu"
+              type="password"
+              autoComplete="new-password"
+              hint={`${PASSWORD_HINT} Để trống thì hệ thống gửi link đặt mật khẩu qua email.`}
+              value={form.password}
+              onChange={set('password')}
+              error={errors.password}
+            />
+            <TextInput
+              label="Nhập lại mật khẩu"
+              type="password"
+              autoComplete="new-password"
+              value={form.again}
+              onChange={set('again')}
+              error={errors.again}
+            />
+          </>
         )}
         <div className="d-flex justify-content-end gap-2">
           <button type="button" className="btn btn-outline-secondary" onClick={onClose}>
@@ -84,10 +120,60 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
   );
 }
 
+// Admin đặt mật khẩu cho người khác, không cần email.
+function PasswordForm({ user, onClose, onSaved }) {
+  const [value, setValue] = useState({ password: '', again: '' });
+  const [errors, setErrors] = useState({});
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    setErrors({});
+    try {
+      if (value.password !== value.again) throw mismatch();
+      await api(`/admin/users/${user.id}/password`, { method: 'POST', body: { password: value.password } });
+      onSaved({
+        kind: 'success',
+        text: `Đã đặt mật khẩu cho ${user.email}. Hãy đưa mật khẩu cho người dùng qua kênh riêng.`,
+      });
+    } catch (err) {
+      setError(err.message);
+      setErrors(err.fields ?? {});
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal title="Đặt mật khẩu" onClose={onClose}>
+      <p>
+        Tài khoản <strong>{user.email}</strong>. Mật khẩu cũ (nếu có) hết hiệu lực và người này bị đăng xuất trên mọi
+        thiết bị.
+      </p>
+      <Alert>{error}</Alert>
+      <form onSubmit={submit} noValidate>
+        <input type="email" name="username" autoComplete="username" value={user.email} readOnly hidden />
+        <NewPasswordFields value={value} onChange={setValue} errors={errors} errorKey="password" />
+        <div className="d-flex justify-content-end gap-2">
+          <button type="button" className="btn btn-outline-secondary" onClick={onClose}>
+            Huỷ
+          </button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>
+            {busy ? 'Đang lưu…' : 'Lưu mật khẩu'}
+          </button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
 export default function UsersPage() {
   const { user: me, setUser } = useAuth();
   const state = useLoad(() => api('/admin/users'), []);
   const [editing, setEditing] = useState(null);
+  const [passwordFor, setPasswordFor] = useState(null);
   const [message, setMessage] = useState(null);
   const [busy, setBusy] = useState(false);
   const confirm = useConfirm();
@@ -100,7 +186,7 @@ export default function UsersPage() {
       const result = await api(`/admin/users/${user.id}/${action}`, { method: 'POST', body: {} });
       setMessage(
         result.emailSent === false
-          ? { kind: 'warning', text: 'CHƯA gửi được email. Hãy bấm "Gửi lại link" sau ít phút.' }
+          ? { kind: 'warning', text: 'CHƯA gửi được email. Hãy bấm "Đặt mật khẩu", hoặc "Gửi lại link" sau.' }
           : { kind: 'success', text: done },
       );
     } catch (err) {
@@ -144,6 +230,7 @@ export default function UsersPage() {
                 </div>
                 <div className="adm-row__actions">
                   {button('Sửa', () => setEditing(u), 'primary')}
+                  {!self && u.status !== 'locked' && button('Đặt mật khẩu', () => setPasswordFor(u), 'primary')}
                   {u.status !== 'locked' &&
                     !u.hasPassword &&
                     button('Gửi lại link', () => act(u, 'resend-link', null, `Đã gửi link mới tới ${u.email}.`))}
@@ -188,6 +275,17 @@ export default function UsersPage() {
           })}
         </ul>
       </LoadState>
+      {passwordFor && (
+        <PasswordForm
+          user={passwordFor}
+          onClose={() => setPasswordFor(null)}
+          onSaved={async (result) => {
+            setPasswordFor(null);
+            setMessage(result);
+            await state.reload();
+          }}
+        />
+      )}
       {editing && (
         <UserForm
           user={editing === 'new' ? null : editing}

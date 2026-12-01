@@ -3,6 +3,8 @@ import { createApp } from './app.js';
 import { drain } from './core/background.js';
 import { config } from './core/config.js';
 import { pool } from './core/db.js';
+import { DEFAULT_ADMIN } from './modules/users/services/defaultAdmin.js';
+import { ensureDefaultAdmin } from './modules/users/services/users.service.js';
 
 try {
   await pool.query('SELECT 1 FROM users LIMIT 1');
@@ -10,6 +12,15 @@ try {
   console.error('Chưa dùng được cơ sở dữ liệu:', err.message || err.code);
   console.error('Hãy chạy "docker compose up -d" rồi "npm run setup" (xem backend/README.md).');
   process.exit(1);
+}
+
+try {
+  if (await ensureDefaultAdmin(DEFAULT_ADMIN)) {
+    console.log(`Đã tạo tài khoản Admin mặc định ${DEFAULT_ADMIN.email}. Hãy đăng nhập và đổi mật khẩu.`);
+  }
+} catch (err) {
+  // Không chặn website chỉ vì chưa tạo được tài khoản.
+  console.error('Không tạo được tài khoản Admin mặc định:', err.message || err.code);
 }
 
 // Mặc định chỉ nghe trên máy này; đặt HOST=0.0.0.0 nếu reverse proxy nằm ở máy khác.

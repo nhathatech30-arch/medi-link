@@ -139,7 +139,8 @@ Mọi người đăng nhập đều sửa được mọi trang. Chỉ **Admin** 
 
 | Việc | Cách làm |
 |---|---|
-| Cấp tài khoản | Tài khoản → **+ Cấp tài khoản**. Người được cấp nhận email chứa link đặt mật khẩu (hạn 48 giờ) |
+| Cấp tài khoản | Tài khoản → **+ Cấp tài khoản**. Nhập mật khẩu để dùng được ngay (không cần email), hoặc để trống để gửi link đặt mật khẩu (hạn 48 giờ) |
+| Đặt mật khẩu cho người khác | **Đặt mật khẩu**: không cần email, người đó bị đăng xuất trên mọi thiết bị |
 | Chưa nhận được link / link hết hạn | **Gửi lại link** |
 | Cấp lại mật khẩu | **Cấp lại mật khẩu**: mật khẩu cũ hết hiệu lực ngay, link mới hạn 1 giờ |
 | Khoá / mở khoá | Khoá là đăng xuất ngay mọi thiết bị. Không tự khoá mình, không khoá được Admin cuối cùng |
@@ -147,6 +148,11 @@ Mọi người đăng nhập đều sửa được mọi trang. Chỉ **Admin** 
 | Đổi mật khẩu | **Tài khoản của tôi** |
 
 Mất hết quyền Admin: chạy lại `npm run create-admin` ở backend.
+
+**Tài khoản mặc định (tạm thời).** Khi khởi động, backend tạo Admin khai báo trong
+`backend/src/modules/users/services/defaultAdmin.js` nếu email đó chưa có. File chỉ chứa mã băm của mật khẩu ban
+đầu; đăng nhập lần đầu xong hãy đổi mật khẩu ở **Tài khoản của tôi**. Khi siết lại đăng nhập thì xoá file này và
+lời gọi trong `server.js` (tài khoản đã tạo vẫn còn, khoá hoặc giữ tuỳ bạn).
 
 ### Sửa nội dung
 

@@ -2,6 +2,7 @@
 import { pool, withTransaction } from '../../../core/db.js';
 import { badRequest, conflict, forbidden, notFound } from '../../../core/errors.js';
 import * as auth from '../../auth/services/auth.service.js';
+import { hashPassword } from '../../auth/services/password.js';
 import * as users from '../models/user.model.js';
 
 export const listUsers = () => users.list(pool);
@@ -29,13 +30,29 @@ async function assertNotLastAdmin(db, user) {
   }
 }
 
-export async function createUser(actorId, { email, fullName, role }) {
+// Có `password`: Admin đặt mật khẩu luôn, không gửi email. Không có: gửi link đặt mật khẩu.
+export async function createUser(actorId, { email, fullName, role, password }) {
+  const passwordHash = password ? await hashPassword(password) : null;
   const { user, token } = await asAdmin(actorId, async (db) => {
     const created = await users.insert(db, { email, fullName, role });
     if (!created) throw badRequest('Email này đã có tài khoản.', { email: 'Email này đã có tài khoản.' });
+    if (passwordHash) return { user: await users.setPasswordHash(db, created.id, passwordHash) };
     return { user: created, token: await auth.issuePasswordToken(db, created.id, 'invite') };
   });
+  if (passwordHash) return { user, emailSent: null };
   return { user, emailSent: await auth.mailPasswordLink(user, token, 'invite') };
+}
+
+// Admin đặt mật khẩu cho người khác (dùng khi không gửi được email). Đăng xuất mọi thiết bị của họ.
+export async function setUserPassword(actorId, id, password) {
+  const passwordHash = await hashPassword(password);
+  return asAdmin(actorId, async (db) => {
+    if (id === actorId) throw badRequest('Hãy đổi mật khẩu của bạn ở "Tài khoản của tôi".');
+    const user = await target(db, id);
+    if (user.status === 'locked') throw badRequest('Hãy mở khoá tài khoản trước.');
+    await auth.revokeAllAccess(db, id);
+    return users.setPasswordHash(db, id, passwordHash);
+  });
 }
 
 export function updateUser(actorId, id, changes) {
@@ -91,6 +108,16 @@ export async function resendLink(actorId, id) {
     return { user, purpose, token: await auth.issuePasswordToken(db, id, purpose) };
   });
   return { user: result.user, emailSent: await auth.mailPasswordLink(result.user, result.token, result.purpose) };
+}
+
+// Chạy lúc khởi động: tạo tài khoản Admin mặc định nếu email chưa có. Đã có thì giữ nguyên.
+// Trả về tài khoản vừa tạo, hoặc null.
+export function ensureDefaultAdmin({ email, fullName, passwordHash }) {
+  return withTransaction(async (db) => {
+    await db.query("SELECT pg_advisory_xact_lock(hashtext('medilink:users'))");
+    const created = await users.insert(db, { email, fullName, role: 'admin' });
+    return created ? users.setPasswordHash(db, created.id, passwordHash) : null;
+  });
 }
 
 // Dùng cho `npm run create-admin`: tạo Admin mới, hoặc khôi phục một tài khoản thành Admin.

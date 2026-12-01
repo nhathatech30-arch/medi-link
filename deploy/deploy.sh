@@ -25,6 +25,10 @@ done < <(aws ssm get-parameters-by-path --region "$REGION" --path "$PARAM_PATH" 
   --query 'Parameters[].[Name,Value]' --output text)
 [[ -n "${P[DB_PASSWORD]:-}" ]] || { echo "Thiếu tham số ${PARAM_PATH}DB_PASSWORD"; exit 1; }
 
+# Máy chủ mail mail.medilinkvn.com nhận gửi ở cổng 465 (TLS ngay từ đầu); cổng 587 không mở.
+SMTP_PORT=${P[SMTP_PORT]:-465}
+SMTP_SECURE=${P[SMTP_SECURE]:-$([[ $SMTP_PORT == 465 ]] && echo true || echo false)}
+
 cat > app.env.next <<EOF
 NODE_ENV=production
 HOST=0.0.0.0
@@ -39,8 +43,8 @@ TRUST_PROXY=2
 UPLOAD_DIR=/data/uploads
 MAX_VIDEO_MB=100
 SMTP_HOST=${P[SMTP_HOST]:-mail.medilinkvn.com}
-SMTP_PORT=${P[SMTP_PORT]:-587}
-SMTP_SECURE=${P[SMTP_SECURE]:-false}
+SMTP_PORT=${SMTP_PORT}
+SMTP_SECURE=${SMTP_SECURE}
 SMTP_USER=${P[SMTP_USER]:-no-reply@medilinkvn.com}
 SMTP_PASS=${P[SMTP_PASS]:-}
 MAIL_FROM=MEDI-LINK <no-reply@medilinkvn.com>

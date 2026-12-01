@@ -27,7 +27,7 @@ Module: `auth`, `users`, `content`, `media`, `events`, `partners`, `contact`.
 | Lệnh | Việc |
 |---|---|
 | `npm run dev` | Chạy, tự khởi động lại khi sửa mã |
-| `npm start` | Chạy |
+| `npm start` | Chạy. Tạo tài khoản Admin mặc định nếu chưa có (`modules/users/services/defaultAdmin.js`) |
 | `npm run migrate` | Tạo / cập nhật bảng |
 | `npm run seed` | Nạp nội dung ban đầu. Chỉ thêm phần còn thiếu, không ghi đè |
 | `npm run setup` | `migrate` + `seed` |
@@ -45,7 +45,7 @@ không kết thúc bằng `_test`. Đổi địa chỉ bằng `TEST_DATABASE_URL
 | `GET /api/public/pages/:page` | công khai | Nội dung một trang (`home`, `about`, `center`, `partners`, `contact`) |
 | `POST /api/contact` | công khai | Gửi form liên hệ |
 | `/api/auth/*` | công khai / đăng nhập | `login`, `logout`, `me`, `forgot`, `password/check`, `password/set`, `password/change` |
-| `/api/admin/users` | Admin | Cấp, sửa, khoá, mở khoá, cấp lại mật khẩu, gửi lại link |
+| `/api/admin/users` | Admin | Cấp (kèm hoặc không kèm mật khẩu), sửa, khoá, mở khoá, đặt / cấp lại mật khẩu, gửi lại link |
 | `/api/admin/pages` | đăng nhập | Xem, lưu (kèm `version`), lịch sử, khôi phục |
 | `/api/admin/media` | đăng nhập | Thư viện ảnh |
 | `/api/admin/events`, `/partners`, `/contacts` | đăng nhập | Sự kiện, đối tác, yêu cầu liên hệ |
