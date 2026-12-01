@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { Alert, LoadState, Modal, Select, TextInput, formatDate, useConfirm, useLoad } from '../ui.jsx';
-import { NewPasswordFields, PASSWORD_HINT, mismatch } from './AuthPages.jsx';
+import { NewPasswordFields, mismatch } from './AuthPages.jsx';
 
 const ROLES = [
   { value: 'editor', label: 'Người sửa nội dung' },
@@ -11,21 +11,26 @@ const ROLES = [
 ];
 const roleName = (role) => ROLES.find((r) => r.value === role)?.label ?? role;
 
+// Mật khẩu đầu tiên: ngẫu nhiên, 3 nhóm 4 ký tự, bỏ những ký tự dễ đọc nhầm (0 O 1 l I).
+const PASSWORD_CHARS = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function generatePassword() {
+  const random = crypto.getRandomValues(new Uint32Array(12));
+  const chars = Array.from(random, (n) => PASSWORD_CHARS[n % PASSWORD_CHARS.length]).join('');
+  return chars.match(/.{4}/g).join('-');
+}
+
 function status(user) {
   if (user.status === 'locked') return ['danger', 'Đã khoá'];
   if (user.status === 'invited') return ['warning', 'Chờ đặt mật khẩu'];
   if (!user.hasPassword) return ['warning', 'Chờ đặt lại mật khẩu'];
-  if (user.mustChangePassword) return ['info', 'Chờ đổi mật khẩu tạm'];
   return ['success', 'Đang hoạt động'];
 }
 
-function UserForm({ user, isSelf, onClose, onSaved }) {
+function UserForm({ user, isSelf, onClose, onSaved, onCreated }) {
   const [form, setForm] = useState({
     fullName: user?.fullName ?? '',
     email: user?.email ?? '',
     role: user?.role ?? 'editor',
-    password: '',
-    again: '',
   });
   const [errors, setErrors] = useState({});
   const [error, setError] = useState('');
@@ -43,22 +48,9 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
         await api(`/admin/users/${user.id}`, { method: 'PATCH', body: { fullName, role } });
         onSaved({ kind: 'success', text: 'Đã lưu tài khoản.' }, user.id);
       } else {
-        const { password, again, ...account } = form;
-        if ((password || again) && password !== again) throw mismatch();
-        const body = password ? { ...account, password } : account;
-        const result = await api('/admin/users', { method: 'POST', body });
-        if (password) {
-          onSaved({
-            kind: 'success',
-            text: `Đã tạo tài khoản ${form.email}. Hãy đưa mật khẩu tạm cho người dùng qua kênh riêng; họ phải đổi khi đăng nhập lần đầu.`,
-          });
-        } else {
-          onSaved(
-            result.emailSent
-              ? { kind: 'success', text: `Đã tạo tài khoản và gửi link đặt mật khẩu (hạn 48 giờ) tới ${form.email}.` }
-              : { kind: 'warning', text: 'Đã tạo tài khoản nhưng CHƯA gửi được email. Hãy bấm "Đặt mật khẩu".' },
-          );
-        }
+        const password = generatePassword();
+        const result = await api('/admin/users', { method: 'POST', body: { ...form, password } });
+        onCreated({ ...result.user, password });
       }
     } catch (err) {
       setError(err.message);
@@ -88,25 +80,7 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
           <Select label="Vai trò" options={ROLES} value={form.role} onChange={set('role')} error={errors.role} />
         )}
         {!user && (
-          <>
-            <TextInput
-              label="Mật khẩu"
-              type="password"
-              autoComplete="new-password"
-              hint={`Mật khẩu tạm, người dùng phải đổi khi đăng nhập. ${PASSWORD_HINT} Để trống thì hệ thống gửi link qua email.`}
-              value={form.password}
-              onChange={set('password')}
-              error={errors.password}
-            />
-            <TextInput
-              label="Nhập lại mật khẩu"
-              type="password"
-              autoComplete="new-password"
-              value={form.again}
-              onChange={set('again')}
-              error={errors.again}
-            />
-          </>
+          <p className="form-text">Hệ thống tự tạo mật khẩu và hiện ra sau khi cấp, để bạn chép gửi cho người dùng.</p>
         )}
         <div className="d-flex justify-content-end gap-2">
           <button type="button" className="btn btn-outline-secondary" onClick={onClose}>
@@ -117,6 +91,63 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
           </button>
         </div>
       </form>
+    </Modal>
+  );
+}
+
+// Hiện thông tin đăng nhập của tài khoản vừa cấp. Máy chủ chỉ lưu mã băm nên không xem lại được.
+function NewAccountDialog({ account, onClose }) {
+  const [copied, setCopied] = useState('');
+  const [error, setError] = useState('');
+  const loginUrl = `${window.location.origin}/quan-tri/dang-nhap`;
+  const everything = [
+    'Tài khoản quản trị website MEDI-LINK',
+    `Đăng nhập tại: ${loginUrl}`,
+    `Email: ${account.email}`,
+    `Mật khẩu: ${account.password}`,
+  ].join('\n');
+
+  const copy = async (key, text) => {
+    setError('');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(key);
+    } catch {
+      setCopied('');
+      setError('Trình duyệt không cho chép tự động. Hãy bôi đen mật khẩu và chép.');
+    }
+  };
+
+  const copyButton = (key, text, label, tone) => (
+    <button type="button" className={`btn btn-${tone}`} onClick={() => copy(key, text)}>
+      {copied === key ? 'Đã chép ✓' : label}
+    </button>
+  );
+
+  return (
+    <Modal title="Đã tạo tài khoản" onClose={onClose}>
+      <p>
+        Chép thông tin này gửi cho <strong>{account.fullName}</strong> qua kênh riêng.
+      </p>
+      <TextInput label="Email" value={account.email} onChange={() => {}} readOnly />
+      <TextInput
+        label="Mật khẩu"
+        value={account.password}
+        onChange={() => {}}
+        onFocus={(e) => e.target.select()}
+        readOnly
+      />
+      <Alert kind="warning">
+        Mật khẩu chỉ hiện lần này. Đóng hộp rồi mà quên chép thì bấm "Đặt mật khẩu" để đặt mật khẩu khác.
+      </Alert>
+      <Alert>{error}</Alert>
+      <div className="d-flex flex-wrap justify-content-end gap-2">
+        {copyButton('password', account.password, 'Chép mật khẩu', 'outline-primary')}
+        {copyButton('all', everything, 'Chép cả thông tin đăng nhập', 'primary')}
+        <button type="button" className="btn btn-outline-secondary" onClick={onClose}>
+          Đóng
+        </button>
+      </div>
     </Modal>
   );
 }
@@ -138,7 +169,7 @@ function PasswordForm({ user, onClose, onSaved }) {
       await api(`/admin/users/${user.id}/password`, { method: 'POST', body: { password: value.password } });
       onSaved({
         kind: 'success',
-        text: `Đã đặt mật khẩu tạm cho ${user.email}. Hãy đưa cho người dùng qua kênh riêng; họ phải đổi khi đăng nhập.`,
+        text: `Đã đặt mật khẩu cho ${user.email}. Hãy đưa mật khẩu cho người dùng qua kênh riêng.`,
       });
     } catch (err) {
       setError(err.message);
@@ -151,7 +182,7 @@ function PasswordForm({ user, onClose, onSaved }) {
     <Modal title="Đặt mật khẩu" onClose={onClose}>
       <p>
         Tài khoản <strong>{user.email}</strong>. Mật khẩu cũ (nếu có) hết hiệu lực và người này bị đăng xuất trên mọi
-        thiết bị. Mật khẩu bạn đặt là tạm: họ phải đổi khi đăng nhập.
+        thiết bị.
       </p>
       <Alert>{error}</Alert>
       <form onSubmit={submit} noValidate>
@@ -175,6 +206,7 @@ export default function UsersPage() {
   const state = useLoad(() => api('/admin/users'), []);
   const [editing, setEditing] = useState(null);
   const [passwordFor, setPasswordFor] = useState(null);
+  const [created, setCreated] = useState(null);
   const [message, setMessage] = useState(null);
   const [busy, setBusy] = useState(false);
   const confirm = useConfirm();
@@ -187,7 +219,7 @@ export default function UsersPage() {
       const result = await api(`/admin/users/${user.id}/${action}`, { method: 'POST', body: {} });
       setMessage(
         result.emailSent === false
-          ? { kind: 'warning', text: 'CHƯA gửi được email. Hãy bấm "Đặt mật khẩu", hoặc "Gửi lại link" sau.' }
+          ? { kind: 'warning', text: 'CHƯA gửi được email. Hãy bấm "Đặt mật khẩu" để người đó đăng nhập được.' }
           : { kind: 'success', text: done },
       );
     } catch (err) {
@@ -276,6 +308,7 @@ export default function UsersPage() {
           })}
         </ul>
       </LoadState>
+      {created && <NewAccountDialog account={created} onClose={() => setCreated(null)} />}
       {passwordFor && (
         <PasswordForm
           user={passwordFor}
@@ -292,6 +325,12 @@ export default function UsersPage() {
           user={editing === 'new' ? null : editing}
           isSelf={editing.id === me.id}
           onClose={() => setEditing(null)}
+          onCreated={async (account) => {
+            setEditing(null);
+            setCreated(account);
+            setMessage({ kind: 'success', text: `Đã tạo tài khoản ${account.email}.` });
+            await state.reload();
+          }}
           onSaved={async (result, id) => {
             setEditing(null);
             setMessage(result);

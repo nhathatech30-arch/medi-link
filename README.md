@@ -139,8 +139,8 @@ Mọi người đăng nhập đều sửa được mọi trang. Chỉ **Admin** 
 
 | Việc | Cách làm |
 |---|---|
-| Cấp tài khoản | Tài khoản → **+ Cấp tài khoản**. Nhập mật khẩu tạm (không cần email, người đó phải đổi khi đăng nhập lần đầu), hoặc để trống để gửi link đặt mật khẩu (hạn 48 giờ) |
-| Đặt mật khẩu cho người khác | **Đặt mật khẩu**: không cần email, người đó bị đăng xuất trên mọi thiết bị và phải đổi mật khẩu khi đăng nhập |
+| Cấp tài khoản | Tài khoản → **+ Cấp tài khoản**. Hệ thống tự tạo mật khẩu và hiện ra **một lần**: chép gửi cho người dùng qua kênh riêng. Không cần email; đổi mật khẩu hay không là tuỳ họ |
+| Đặt mật khẩu cho người khác | **Đặt mật khẩu**: không cần email, người đó bị đăng xuất trên mọi thiết bị |
 | Chưa nhận được link / link hết hạn | **Gửi lại link** |
 | Cấp lại mật khẩu | **Cấp lại mật khẩu**: mật khẩu cũ hết hiệu lực ngay, link mới hạn 1 giờ |
 | Khoá / mở khoá | Khoá là đăng xuất ngay mọi thiết bị. Không tự khoá mình, không khoá được Admin cuối cùng |

@@ -66,10 +66,6 @@ export async function changePassword(user, sessionToken, currentPassword, newPas
   if (!(await verifyPassword(currentPassword, user.password_hash))) {
     throw badRequest('Mật khẩu hiện tại không đúng.', { currentPassword: 'Mật khẩu hiện tại không đúng.' });
   }
-  if (newPassword === currentPassword) {
-    const message = 'Mật khẩu mới phải khác mật khẩu hiện tại.';
-    throw badRequest(message, { newPassword: message });
-  }
   const hash = await hashPassword(newPassword);
   await withTransaction(async (db) => {
     const current = await accounts.findById(db, user.id, { lock: true });

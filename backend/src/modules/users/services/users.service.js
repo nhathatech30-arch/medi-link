@@ -36,9 +36,7 @@ export async function createUser(actorId, { email, fullName, role, password }) {
   const { user, token } = await asAdmin(actorId, async (db) => {
     const created = await users.insert(db, { email, fullName, role });
     if (!created) throw badRequest('Email này đã có tài khoản.', { email: 'Email này đã có tài khoản.' });
-    if (passwordHash) {
-      return { user: await users.setPasswordHash(db, created.id, passwordHash, { temporary: true }) };
-    }
+    if (passwordHash) return { user: await users.setPasswordHash(db, created.id, passwordHash) };
     return { user: created, token: await auth.issuePasswordToken(db, created.id, 'invite') };
   });
   if (passwordHash) return { user, emailSent: null };
@@ -53,7 +51,7 @@ export async function setUserPassword(actorId, id, password) {
     const user = await target(db, id);
     if (user.status === 'locked') throw badRequest('Hãy mở khoá tài khoản trước.');
     await auth.revokeAllAccess(db, id);
-    return users.setPasswordHash(db, id, passwordHash, { temporary: true });
+    return users.setPasswordHash(db, id, passwordHash);
   });
 }
 
