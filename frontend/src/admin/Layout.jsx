@@ -4,6 +4,7 @@ import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react
 import { brand } from '@core/config/site.js';
 import { useAuth } from './auth.jsx';
 import { LINK_LIST_ID, LINK_SUGGESTIONS } from './linkSuggestions.js';
+import { ChangeRequiredPage } from './pages/AuthPages.jsx';
 import { SITE_PAGES } from './sitePages.js';
 import { useConfirm, useDirtyRegistry } from './ui.jsx';
 
@@ -58,6 +59,8 @@ export default function Layout() {
       </NavLink>
     </li>
   );
+
+  if (user.mustChangePassword) return <ChangeRequiredPage onLogout={signOut} logoutError={error} />;
 
   const pageItems = (group) =>
     Object.entries(SITE_PAGES)

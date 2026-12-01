@@ -115,6 +115,47 @@ export function ForgotPage() {
   );
 }
 
+// Đang dùng mật khẩu tạm (do Admin đặt): phải đổi xong mới vào được trang quản trị.
+export function ChangeRequiredPage({ onLogout, logoutError }) {
+  const { user, setUser } = useAuth();
+  const [value, setValue] = useState({ currentPassword: '', password: '', again: '' });
+  const form = useSubmit(async () => {
+    if (value.password !== value.again) throw mismatch();
+    await api('/auth/password/change', {
+      method: 'POST',
+      body: { currentPassword: value.currentPassword, newPassword: value.password },
+    });
+    setUser({ ...user, mustChangePassword: false });
+  });
+
+  return (
+    <AuthCard title="Đổi mật khẩu tạm">
+      <p>
+        Tài khoản <strong>{user.email}</strong> đang dùng mật khẩu tạm. Hãy đặt mật khẩu của riêng bạn để tiếp tục.
+      </p>
+      <Alert>{form.error || logoutError}</Alert>
+      <form onSubmit={form.submit} noValidate>
+        <input type="email" name="username" autoComplete="username" value={user.email} readOnly hidden />
+        <TextInput
+          label="Mật khẩu tạm"
+          type="password"
+          autoComplete="current-password"
+          value={value.currentPassword}
+          onChange={(currentPassword) => setValue({ ...value, currentPassword })}
+          error={form.errors.currentPassword}
+        />
+        <NewPasswordFields value={value} onChange={setValue} errors={form.errors} errorKey="newPassword" />
+        <button type="submit" className="btn btn-primary w-100" disabled={form.busy}>
+          {form.busy ? 'Đang lưu…' : 'Đổi mật khẩu'}
+        </button>
+      </form>
+      <button type="button" className="btn btn-link w-100 mt-2" onClick={onLogout}>
+        Đăng xuất
+      </button>
+    </AuthCard>
+  );
+}
+
 // Hai ô mật khẩu mới + kiểm nhập lại.
 export function NewPasswordFields({ value, onChange, errors, errorKey }) {
   return (

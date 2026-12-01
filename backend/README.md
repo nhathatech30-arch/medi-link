@@ -27,7 +27,7 @@ Module: `auth`, `users`, `content`, `media`, `events`, `partners`, `contact`.
 | Lệnh | Việc |
 |---|---|
 | `npm run dev` | Chạy, tự khởi động lại khi sửa mã |
-| `npm start` | Chạy. Tạo tài khoản Admin mặc định nếu chưa có (`modules/users/services/defaultAdmin.js`) |
+| `npm start` | Chạy |
 | `npm run migrate` | Tạo / cập nhật bảng |
 | `npm run seed` | Nạp nội dung ban đầu. Chỉ thêm phần còn thiếu, không ghi đè |
 | `npm run setup` | `migrate` + `seed` |
@@ -55,6 +55,8 @@ Lỗi trả về `{ "error": { "code", "message", "fields"? } }`. Sửa trên b�
 ## Bảo mật
 
 - Mật khẩu băm bằng scrypt; mật khẩu tối thiểu 10 ký tự.
+- Mật khẩu do Admin đặt là tạm: chưa đổi thì `/api/admin/*` trả `403 password_change_required`. Mật khẩu mới
+  phải khác mật khẩu cũ.
 - Cookie phiên `httpOnly`, `SameSite=Strict`, hạn 7 ngày. DB chỉ lưu mã băm của phiên và link đặt mật khẩu.
 - Link đặt mật khẩu dùng một lần; token đặt sau dấu `#` nên không vào nhật ký máy chủ web.
 - Mọi yêu cầu thay đổi dữ liệu phải có `Origin` nằm trong `APP_URL` / `ALLOWED_ORIGINS`.

@@ -5,7 +5,7 @@ import { config } from './core/config.js';
 import { pool } from './core/db.js';
 import { errorHandler, notFoundHandler } from './core/errors.js';
 import { originCheck } from './core/security.js';
-import { requireAuth } from './modules/auth/middleware.js';
+import { requireAuth, requirePasswordChanged } from './modules/auth/middleware.js';
 import { createAuthRouter } from './modules/auth/routes.js';
 import { createAdminContactRouter, createContactRouter } from './modules/contact/routes.js';
 import { createAdminContentRouter, createPublicContentRouter } from './modules/content/routes.js';
@@ -43,7 +43,7 @@ export function createApp() {
   api.use('/contact', createContactRouter());
 
   const admin = express.Router();
-  admin.use(requireAuth);
+  admin.use(requireAuth, requirePasswordChanged);
   admin.use('/users', createUsersRouter());
   admin.use('/pages', createAdminContentRouter());
   admin.use('/media', createMediaRouter());

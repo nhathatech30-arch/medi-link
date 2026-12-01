@@ -15,6 +15,7 @@ function status(user) {
   if (user.status === 'locked') return ['danger', 'Đã khoá'];
   if (user.status === 'invited') return ['warning', 'Chờ đặt mật khẩu'];
   if (!user.hasPassword) return ['warning', 'Chờ đặt lại mật khẩu'];
+  if (user.mustChangePassword) return ['info', 'Chờ đổi mật khẩu tạm'];
   return ['success', 'Đang hoạt động'];
 }
 
@@ -49,7 +50,7 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
         if (password) {
           onSaved({
             kind: 'success',
-            text: `Đã tạo tài khoản ${form.email}. Hãy đưa mật khẩu cho người dùng qua kênh riêng.`,
+            text: `Đã tạo tài khoản ${form.email}. Hãy đưa mật khẩu tạm cho người dùng qua kênh riêng; họ phải đổi khi đăng nhập lần đầu.`,
           });
         } else {
           onSaved(
@@ -92,7 +93,7 @@ function UserForm({ user, isSelf, onClose, onSaved }) {
               label="Mật khẩu"
               type="password"
               autoComplete="new-password"
-              hint={`${PASSWORD_HINT} Để trống thì hệ thống gửi link đặt mật khẩu qua email.`}
+              hint={`Mật khẩu tạm, người dùng phải đổi khi đăng nhập. ${PASSWORD_HINT} Để trống thì hệ thống gửi link qua email.`}
               value={form.password}
               onChange={set('password')}
               error={errors.password}
@@ -137,7 +138,7 @@ function PasswordForm({ user, onClose, onSaved }) {
       await api(`/admin/users/${user.id}/password`, { method: 'POST', body: { password: value.password } });
       onSaved({
         kind: 'success',
-        text: `Đã đặt mật khẩu cho ${user.email}. Hãy đưa mật khẩu cho người dùng qua kênh riêng.`,
+        text: `Đã đặt mật khẩu tạm cho ${user.email}. Hãy đưa cho người dùng qua kênh riêng; họ phải đổi khi đăng nhập.`,
       });
     } catch (err) {
       setError(err.message);
@@ -150,7 +151,7 @@ function PasswordForm({ user, onClose, onSaved }) {
     <Modal title="Đặt mật khẩu" onClose={onClose}>
       <p>
         Tài khoản <strong>{user.email}</strong>. Mật khẩu cũ (nếu có) hết hiệu lực và người này bị đăng xuất trên mọi
-        thiết bị.
+        thiết bị. Mật khẩu bạn đặt là tạm: họ phải đổi khi đăng nhập.
       </p>
       <Alert>{error}</Alert>
       <form onSubmit={submit} noValidate>

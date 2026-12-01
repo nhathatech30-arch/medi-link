@@ -6,6 +6,7 @@ export const toUser = (row) => ({
   role: row.role,
   status: row.status,
   hasPassword: Boolean(row.password_hash),
+  mustChangePassword: row.must_change_password,
   lastLoginAt: row.last_login_at,
   createdAt: row.created_at,
 });

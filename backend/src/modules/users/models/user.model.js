@@ -39,14 +39,16 @@ export async function updateStatus(db, id, status) {
   return rows[0];
 }
 
-export async function setPasswordHash(db, id, hash) {
+// `temporary`: mật khẩu do người khác đặt, chủ tài khoản phải đổi ở lần đăng nhập sau.
+export async function setPasswordHash(db, id, hash, { temporary = false } = {}) {
   const { rows } = await db.query(
     `UPDATE users
         SET password_hash = $2,
+            must_change_password = $3,
             status = CASE WHEN status = 'invited' AND $2::text IS NOT NULL THEN 'active' ELSE status END,
             updated_at = now()
       WHERE id = $1 RETURNING *`,
-    [id, hash],
+    [id, hash, temporary],
   );
   return rows[0];
 }

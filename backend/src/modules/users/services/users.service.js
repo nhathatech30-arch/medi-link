@@ -36,7 +36,9 @@ export async function createUser(actorId, { email, fullName, role, password }) {
   const { user, token } = await asAdmin(actorId, async (db) => {
     const created = await users.insert(db, { email, fullName, role });
     if (!created) throw badRequest('Email này đã có tài khoản.', { email: 'Email này đã có tài khoản.' });
-    if (passwordHash) return { user: await users.setPasswordHash(db, created.id, passwordHash) };
+    if (passwordHash) {
+      return { user: await users.setPasswordHash(db, created.id, passwordHash, { temporary: true }) };
+    }
     return { user: created, token: await auth.issuePasswordToken(db, created.id, 'invite') };
   });
   if (passwordHash) return { user, emailSent: null };
@@ -51,7 +53,7 @@ export async function setUserPassword(actorId, id, password) {
     const user = await target(db, id);
     if (user.status === 'locked') throw badRequest('Hãy mở khoá tài khoản trước.');
     await auth.revokeAllAccess(db, id);
-    return users.setPasswordHash(db, id, passwordHash);
+    return users.setPasswordHash(db, id, passwordHash, { temporary: true });
   });
 }
 
@@ -108,16 +110,6 @@ export async function resendLink(actorId, id) {
     return { user, purpose, token: await auth.issuePasswordToken(db, id, purpose) };
   });
   return { user: result.user, emailSent: await auth.mailPasswordLink(result.user, result.token, result.purpose) };
-}
-
-// Chạy lúc khởi động: tạo tài khoản Admin mặc định nếu email chưa có. Đã có thì giữ nguyên.
-// Trả về tài khoản vừa tạo, hoặc null.
-export function ensureDefaultAdmin({ email, fullName, passwordHash }) {
-  return withTransaction(async (db) => {
-    await db.query("SELECT pg_advisory_xact_lock(hashtext('medilink:users'))");
-    const created = await users.insert(db, { email, fullName, role: 'admin' });
-    return created ? users.setPasswordHash(db, created.id, passwordHash) : null;
-  });
 }
 
 // Dùng cho `npm run create-admin`: tạo Admin mới, hoặc khôi phục một tài khoản thành Admin.

@@ -1,5 +1,5 @@
 import { config } from '../../core/config.js';
-import { forbidden, unauthorized } from '../../core/errors.js';
+import { forbidden, HttpError, unauthorized } from '../../core/errors.js';
 import { userForSession } from './services/auth.service.js';
 
 export const SESSION_COOKIE = 'ml_session';
@@ -29,6 +29,13 @@ export async function requireAuth(req, res, next) {
   req.user = user;
   req.sessionToken = token;
   return next();
+}
+
+// Còn dùng mật khẩu tạm thì chỉ được xem mình là ai, đổi mật khẩu và đăng xuất.
+export function requirePasswordChanged(req, res, next) {
+  return req.user.must_change_password
+    ? next(new HttpError(403, 'password_change_required', 'Hãy đổi mật khẩu tạm trước khi tiếp tục.'))
+    : next();
 }
 
 export function requireAdmin(req, res, next) {
