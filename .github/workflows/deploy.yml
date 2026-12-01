@@ -109,7 +109,7 @@ jobs:
           ARTIFACT_BUCKET: ${{ secrets.ARTIFACT_BUCKET }}
         run: |
           chmod +x deploy/*.sh
-          tar -czf bundle.tar.gz -C deploy compose.yml deploy.sh backup.sh medilink-backup.service medilink-backup.timer
+          tar -czf bundle.tar.gz -C deploy compose.yml deploy.sh backup.sh medilink-backup.service medilink-backup.timer edge
           aws s3 cp bundle.tar.gz "s3://$ARTIFACT_BUCKET/deploy/$GITHUB_SHA.tar.gz" --only-show-errors
       - name: Deploy via SSM
         env:

@@ -13,7 +13,7 @@ PARAM_PATH=/medilink/prod/
 SITE_DOMAIN=${SITE_DOMAIN:-medilinkvn.com}
 
 cd "$ROOT"
-install -d -m 700 data data/postgres data/caddy data/caddy-config
+install -d -m 700 data data/postgres
 install -d -m 755 -o 1000 -g 1000 data/uploads
 
 # --- Bí mật (DB_PASSWORD, SMTP_PASS, ...) từ Parameter Store -> app.env (chỉ root đọc được) ---
@@ -35,7 +35,7 @@ POSTGRES_PASSWORD=${P[DB_PASSWORD]}
 DATABASE_URL=postgres://medilink:${P[DB_PASSWORD]}@db:5432/medilink
 APP_URL=https://${SITE_DOMAIN}
 ALLOWED_ORIGINS=https://www.${SITE_DOMAIN}
-TRUST_PROXY=1
+TRUST_PROXY=2
 UPLOAD_DIR=/data/uploads
 MAX_VIDEO_MB=100
 SMTP_HOST=${P[SMTP_HOST]:-mail.medilinkvn.com}
@@ -47,6 +47,16 @@ MAIL_FROM=MEDI-LINK <no-reply@medilinkvn.com>
 EOF
 mv app.env.next app.env
 umask 022
+
+# --- Reverse proxy dùng chung (/opt/edge) ---
+docker network inspect edge >/dev/null 2>&1 || docker network create edge >/dev/null
+install -d -m 755 /opt/edge /opt/edge/conf /opt/edge/conf/sites
+install -d -m 700 /opt/edge/data /opt/edge/config
+install -m 644 "$RELEASE/edge/compose.yml" /opt/edge/compose.yml
+install -m 644 "$RELEASE/edge/Caddyfile" /opt/edge/conf/Caddyfile
+install -m 644 "$RELEASE/edge/medilink.caddy" /opt/edge/conf/sites/medilink.caddy
+# Chuyển chứng chỉ đã cấp từ Caddy cũ sang edge (chỉ một lần).
+if [[ -d data/caddy/caddy && ! -d /opt/edge/data/caddy ]]; then cp -a data/caddy/. /opt/edge/data/; fi
 
 # --- Image ---
 REGISTRY=${API_IMAGE%%/*}
@@ -62,6 +72,8 @@ compose images.env.next pull --quiet api web
 rollback() {
   echo "!! Triển khai lỗi, quay lại bản trước"
   if [[ -f images.previous.env && -L current ]]; then
+    # Bản cũ tự giữ cổng 80/443 (trước khi có edge) thì phải tắt edge trước.
+    if grep -q "'443:443'" current/compose.yml; then docker compose -f /opt/edge/compose.yml down || true; fi
     docker compose -f current/compose.yml --env-file images.previous.env up -d --remove-orphans || true
   fi
   exit 1
@@ -78,8 +90,10 @@ fi
 
 # --- Chạy bản mới ---
 compose images.env.next up -d --wait --wait-timeout 180 --remove-orphans
-docker compose -f "$RELEASE/compose.yml" --env-file images.env.next exec -T api \
-  node -e "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+docker compose -f /opt/edge/compose.yml up -d --wait
+docker compose -f /opt/edge/compose.yml exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+curl -fsS --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null \
+  --resolve "${SITE_DOMAIN}:443:127.0.0.1" "https://${SITE_DOMAIN}/api/health"
 trap - ERR
 
 mv images.env.next images.env

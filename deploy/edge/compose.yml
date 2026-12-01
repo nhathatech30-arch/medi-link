@@ -1,0 +1,27 @@
+# Reverse proxy dùng chung trên máy chủ: giữ cổng 80/443, tự cấp HTTPS và chuyển tiếp tới từng website.
+# Mỗi website thêm một file cấu hình vào /opt/edge/conf/sites/ và tham gia mạng Docker `edge`.
+name: edge
+
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - /opt/edge/conf:/etc/caddy:ro
+      - /opt/edge/data:/data
+      - /opt/edge/config:/config
+    networks:
+      - edge
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+networks:
+  edge:
+    external: true

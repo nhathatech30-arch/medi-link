@@ -1,12 +1,11 @@
 {
-	email {$ACME_EMAIL:admin@medilinkvn.com}
+	auto_https off
+	servers {
+		trusted_proxies static private_ranges
+	}
 }
 
-www.{$SITE_DOMAIN:medilinkvn.com} {
-	redir https://{$SITE_DOMAIN:medilinkvn.com}{uri} permanent
-}
-
-{$SITE_DOMAIN:medilinkvn.com} {
+:80 {
 	encode zstd gzip
 
 	# Video tải lên tối đa 100 MB (MAX_VIDEO_MB) + phần đầu multipart.
@@ -14,10 +13,7 @@ www.{$SITE_DOMAIN:medilinkvn.com} {
 		max_size 110MB
 	}
 
-	header {
-		Strict-Transport-Security "max-age=31536000"
-		-Server
-	}
+	header -Server
 
 	# /api và /uploads phải đứng trước quy tắc trả mọi đường dẫn về index.html.
 	handle /api/* {
