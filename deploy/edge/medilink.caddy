@@ -1,0 +1,14 @@
+www.medilinkvn.com {
+	redir https://medilinkvn.com{uri} permanent
+}
+
+medilinkvn.com {
+	request_body {
+		max_size 110MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy medilink-web:80
+}
