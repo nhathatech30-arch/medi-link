@@ -7,8 +7,8 @@ export default function ContactInfoSection({ cards }) {
     <section className="ml-cpage-info section-x" aria-label="Thông tin liên hệ">
       <ul className="ml-cpage-info__grid section-inner">
         {cards.map((card) => {
-          const value = card.lines.map((line) => (
-            <span key={line} className="d-block">
+          const value = card.lines.map((line, i) => (
+            <span key={i} className="d-block">
               {line}
             </span>
           ));

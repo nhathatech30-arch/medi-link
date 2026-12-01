@@ -1,0 +1,18 @@
+export const toRequest = (row, names) => ({
+  id: row.id,
+  source: row.source,
+  lastName: row.last_name,
+  firstName: row.first_name,
+  email: row.email,
+  phone: row.phone,
+  topicLabel: row.topic_label,
+  message: row.message,
+  status: row.status,
+  note: row.note,
+  handledBy: names.get(row.handled_by) ?? null,
+  handledAt: row.handled_at,
+  emailStatus: row.email_status,
+  emailError: row.email_error,
+  emailSentAt: row.email_sent_at,
+  createdAt: row.created_at,
+});

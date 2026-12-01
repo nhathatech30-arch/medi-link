@@ -1,4 +1,5 @@
-// Thông tin thương hiệu + menu dùng chung cho Header/Footer (Figma page "Medilink", frame 281:463).
+// Nội dung MẶC ĐỊNH của Header/Footer (Figma page "Medilink", frame 281:463). Khi backend chạy, website dùng
+// nội dung sửa ở trang quản trị (Danh mục → Header & Footer).
 // Các liên kết trỏ tới route riêng hoặc id section trên trang chủ; khi có trang riêng
 // thì đổi `href` sang đường dẫn route.
 

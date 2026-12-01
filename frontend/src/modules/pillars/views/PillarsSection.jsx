@@ -4,17 +4,17 @@ import { usePillars } from '../controllers/usePillars.js';
 import './pillars.scss';
 
 export default function PillarsSection() {
-  const { section, items, count } = usePillars();
+  const { section, items, two } = usePillars();
 
-  // Cờ ẩn/hiện trong pillars.model.js (`pillarsSection.hidden`).
+  // Cờ ẩn/hiện: trang quản trị (Trang chủ → 3 trụ cột), mặc định trong pillars.model.js.
   if (section.hidden) return null;
 
   return (
     <section id="ba-tru-cot" className="ml-pillars">
       <div className="ml-pillars__head section-x">
         <h2 className="ml-pillars__title">
-          {section.title.map((part) => (
-            <span key={part.text} className={part.accent ? 'text-accent' : undefined}>
+          {section.title.map((part, i) => (
+            <span key={i} className={part.accent ? 'text-accent' : undefined}>
               {part.text}
             </span>
           ))}
@@ -26,7 +26,7 @@ export default function PillarsSection() {
         </p>
       </div>
 
-      <div className={`ml-pillars__stage${count === 2 ? ' ml-pillars__stage--two' : ''}`}>
+      <div className={`ml-pillars__stage${two ? ' ml-pillars__stage--two' : ''}`}>
         <img className="ml-pillars__wave" src={section.wave} alt="" width="1611.97" height="153.257" />
 
         {items.map((p) => (

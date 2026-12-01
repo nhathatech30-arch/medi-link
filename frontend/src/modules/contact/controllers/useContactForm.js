@@ -2,6 +2,7 @@
 // - Bấm gửi: kiểm tra toàn bộ, đưa con trỏ tới ô lỗi đầu tiên.
 // - Sau lần bấm gửi đầu tiên: kiểm tra lại từng ô khi người dùng rời ô / sửa ô đang lỗi.
 import { useCallback, useState } from 'react';
+import { HONEYPOT_NAME } from '@core/ui/Honeypot.jsx';
 import { validateContact, validateField, cleanContactValues } from '../models/contact.validation.js';
 import { submitContact } from '../services/contact.service.js';
 
@@ -48,9 +49,10 @@ export function useContactForm({ fields, idPrefix, source, initialValues }) {
       document.getElementById(`${idPrefix}-${firstError.name}`)?.focus();
       return;
     }
+    const website = e.target.elements.namedItem(HONEYPOT_NAME)?.value ?? '';
     setStatus('sending');
     try {
-      await submitContact({ source, ...cleanContactValues(values) });
+      await submitContact({ source, ...cleanContactValues(values), website });
       setValues({ ...emptyValuesOf(fields), ...initialValues });
       setSubmitted(false);
       setStatus('sent');

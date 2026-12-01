@@ -1,0 +1,23 @@
+CREATE TABLE partners (
+  id            integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  slug          text NOT NULL UNIQUE,
+  name          text NOT NULL,
+  region        text NOT NULL CHECK (region IN ('bac', 'trung', 'tayNguyen', 'nam')),
+  province      text NOT NULL,
+  type          text NOT NULL CHECK (type IN ('sponsor', 'spoke', 'potential')),
+  category      text NOT NULL,
+  legend_id     text NOT NULL,
+  card_label    text NOT NULL DEFAULT '',
+  summary       text NOT NULL DEFAULT '',
+  description   text NOT NULL DEFAULT '',
+  detail_url    text NOT NULL DEFAULT '',
+  logo_id       integer REFERENCES media (id) ON DELETE RESTRICT,
+  logo_round_id integer REFERENCES media (id) ON DELETE RESTRICT,
+  logo_text     text NOT NULL DEFAULT '',
+  coming_soon   boolean NOT NULL DEFAULT false,
+  hidden        boolean NOT NULL DEFAULT false,
+  position      integer NOT NULL,
+  version       integer NOT NULL DEFAULT 1,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  updated_at    timestamptz NOT NULL DEFAULT now()
+);

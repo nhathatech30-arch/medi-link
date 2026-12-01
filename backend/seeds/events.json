@@ -1,0 +1,24 @@
+[
+  {
+    "meta": "[Năm] · [Lĩnh vực]",
+    "title": "[Tiêu đề câu chuyện thành công]",
+    "excerpt": "[Mô tả ngắn 2 dòng về nghiên cứu hoặc thành tựu.]",
+    "href": "#",
+    "imageId": null,
+    "placements": [
+      "home",
+      "about"
+    ]
+  },
+  {
+    "meta": "[Năm] · [Lĩnh vực]",
+    "title": "[Tiêu đề câu chuyện thành công]",
+    "excerpt": "[Mô tả ngắn 2 dòng về nghiên cứu hoặc thành tựu.]",
+    "href": "#",
+    "imageId": null,
+    "placements": [
+      "home",
+      "about"
+    ]
+  }
+]

@@ -45,16 +45,14 @@ export const potentialNote = {
   text: 'Các đơn vị đang được kết nối, chưa phải đối tác chính thức của MEDI-LINK.',
 };
 
-// Chú giải màu dưới bản đồ (281:2788). `pin`: chấm ghim trên bản đồ cùng màu.
+// Chú giải màu dưới bản đồ (281:2788). `color` tô cả tỉnh và chấm ghim của đối tác thuộc nhóm đó.
 // `textColor` (không bắt buộc): màu chữ "MIỀN · Tỉnh" ở thẻ danh sách, mặc định xanh thương hiệu.
-// Lưu ý: màu các tỉnh nằm sẵn trong vietnam-map.svg (export từ Figma) — đổi màu ở đây thì export lại bản đồ.
 export const mapLegend = [
   {
     id: 'mien-trung',
     color: '#164e70',
     label: 'Miền Trung',
     text: 'BV Ung bướu ĐN, BV ĐK Hòa Xuân ĐN, BV ĐK Quốc tế Huế',
-    pin: '/images/partners/pin-mien-trung.svg',
   },
   {
     id: 'tay-nguyen',
@@ -62,28 +60,24 @@ export const mapLegend = [
     textColor: '#8a6a25',
     label: 'Tây Nguyên',
     text: 'Bệnh viện Đại học Y Dược Buôn Ma Thuột',
-    pin: '/images/partners/pin-tay-nguyen.svg',
   },
   {
     id: 'mien-bac',
     color: '#2e8b8b',
     label: 'Miền Bắc',
     text: 'Công ty Cổ phần Đầu tư DDA Việt Nam',
-    pin: '/images/partners/pin-mien-bac.svg',
   },
   {
     id: 'mien-nam',
     color: '#5b9a6b',
     label: 'Miền Nam',
     text: 'BV Đa khoa Đồng Nai (tiềm năng)',
-    pin: '/images/partners/pin-mien-nam.svg',
   },
   {
     id: 'tiem-nang',
     color: '#9fc3d6',
     label: 'Tiềm năng',
     text: 'TP. Hồ Chí Minh',
-    pin: '/images/partners/pin-sap-ra-mat.svg',
   },
 ];
 
@@ -102,12 +96,12 @@ export const partnerMap = {
   },
   // `pin`: góc trên trái chấm ghim 18 × 18; `tag`: góc trên trái nhãn tên.
   pins: [
-    { label: 'Hà Nội', legendId: 'mien-bac', pin: [138, 82], tag: [160, 75] },
-    { label: 'Huế', legendId: 'mien-trung', pin: [205, 248], tag: [240, 212] },
-    { label: 'Đà Nẵng', legendId: 'mien-trung', pin: [225.7, 259], tag: [249, 252] },
-    { label: 'Đắk Lắk', legendId: 'tay-nguyen', pin: [220.3, 381], tag: [246, 374] },
-    { label: 'Đồng Nai', legendId: 'mien-nam', pin: [184, 421], tag: [212, 412] },
-    { label: 'TP. Hồ Chí Minh', legendId: 'tiem-nang', pin: [182, 462], tag: [212, 458] },
+    { label: 'Hà Nội', pin: [138, 82], tag: [160, 75] },
+    { label: 'Huế', pin: [205, 248], tag: [240, 212] },
+    { label: 'Đà Nẵng', pin: [225.7, 259], tag: [249, 252] },
+    { label: 'Đắk Lắk', pin: [220.3, 381], tag: [246, 374] },
+    { label: 'Đồng Nai', pin: [184, 421], tag: [212, 412] },
+    { label: 'TP. Hồ Chí Minh', pin: [182, 462], tag: [212, 458] },
   ],
   // `edge: 'right'`: chú thích chạm mép phải khung — trên điện thoại canh theo mép phải để không tràn.
   captions: [

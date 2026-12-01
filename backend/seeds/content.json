@@ -1,0 +1,756 @@
+[
+  {
+    "page": "layout",
+    "key": "brand",
+    "data": {
+      "logo": {
+        "$media": "m1"
+      },
+      "nameGreen": "Medi-",
+      "nameGold": "Link",
+      "fullName": "MEDI-LINK"
+    }
+  },
+  {
+    "page": "layout",
+    "key": "header",
+    "data": {
+      "nav": [
+        {
+          "id": "trang-chu",
+          "label": "Trang chủ",
+          "href": "/",
+          "hidden": false,
+          "children": []
+        },
+        {
+          "id": "cac-tru-cot",
+          "label": "Các trụ cột",
+          "href": "",
+          "hidden": false,
+          "children": [
+            {
+              "id": "center-smo",
+              "label": "Center (SMO)",
+              "description": "Trung tâm vận hành nghiên cứu",
+              "href": "/center",
+              "hidden": false
+            },
+            {
+              "id": "academy",
+              "label": "Academy",
+              "description": "Đào tạo CRC và nghiên cứu viên",
+              "href": "/academy",
+              "hidden": true
+            },
+            {
+              "id": "community",
+              "label": "Community",
+              "description": "Cộng đồng bệnh nhân và chuyên gia",
+              "href": "https://oncohub.medilinkvn.com/",
+              "hidden": false
+            }
+          ]
+        },
+        {
+          "id": "doi-tac",
+          "label": "Đối tác",
+          "href": "/doi-tac",
+          "hidden": false,
+          "children": []
+        },
+        {
+          "id": "ve-medi-link",
+          "label": "Về MEDI-LINK",
+          "href": "/ve-medi-link",
+          "hidden": false,
+          "children": []
+        }
+      ],
+      "cta": {
+        "label": "Liên hệ hợp tác",
+        "href": "/lien-he",
+        "hidden": false
+      }
+    }
+  },
+  {
+    "page": "layout",
+    "key": "footer",
+    "data": {
+      "tagline": "Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư",
+      "navTitle": "ĐIỀU HƯỚNG",
+      "links": [
+        {
+          "id": "gioi-thieu",
+          "label": "Giới thiệu",
+          "href": "/#gioi-thieu",
+          "hidden": false
+        },
+        {
+          "id": "center",
+          "label": "Center",
+          "href": "/center",
+          "hidden": false
+        },
+        {
+          "id": "academy",
+          "label": "Academy",
+          "href": "/academy",
+          "hidden": true
+        },
+        {
+          "id": "community",
+          "label": "Community",
+          "href": "https://oncohub.medilinkvn.com/",
+          "hidden": false
+        },
+        {
+          "id": "doi-tac",
+          "label": "Đối tác",
+          "href": "/doi-tac",
+          "hidden": false
+        },
+        {
+          "id": "tin-tuc-va-tai-lieu",
+          "label": "Tin tức và Tài liệu",
+          "href": "#",
+          "hidden": false
+        },
+        {
+          "id": "lien-he",
+          "label": "Liên hệ",
+          "href": "/lien-he",
+          "hidden": false
+        }
+      ],
+      "legalTitle": "PHÁP LÝ",
+      "legalLinks": [
+        {
+          "id": "chinh-sach-bao-mat-va-dieu-khoan",
+          "label": "Chính sách bảo mật và điều khoản",
+          "href": "#",
+          "hidden": false
+        }
+      ],
+      "contactTitle": "LIÊN HỆ"
+    }
+  },
+  {
+    "page": "home",
+    "key": "hero",
+    "data": {
+      "title": "Tổ chức hỗ trợ **thử nghiệm** **lâm sàng** độc lập về ung thư",
+      "lead": "Chúng tôi xây dựng đội ngũ hỗ trợ không phiền toái cho nghiên cứu của bạn.",
+      "description": "MEDI-LINK đồng hành cùng Sponsor/CRO, site nghiên cứu và cộng đồng người bệnh: minh bạch, đúng quy định, không thay thế vai trò CRO.",
+      "image": {
+        "$media": "m2"
+      }
+    }
+  },
+  {
+    "page": "home",
+    "key": "video",
+    "data": {
+      "title": "Lễ ký kết về Vitamin.....",
+      "src": null,
+      "youtubeId": "",
+      "image": null,
+      "placeholder": "Video"
+    }
+  },
+  {
+    "page": "home",
+    "key": "pillars",
+    "data": {
+      "hidden": true,
+      "title": "Ba trụ cột MEDI-LINK hướng đến và **đang thực hiện**",
+      "description": "Từ dịch vụ hỗ trợ nghiên cứu, đào tạo nhân lực đến nâng cao nhận thức cộng đồng, MEDI-LINK triển khai đồng thời cả ba trụ cột.",
+      "hint": "(click vào từng mục để xem chi tiết)",
+      "items": [
+        {
+          "id": "center",
+          "name": "Center",
+          "kicker": "TRỤ CỘT 1",
+          "description": "Cung cấp các dịch vụ SMO cho site và Sponsor/CRO theo ba gói: cơ bản, đầy đủ, cao cấp.",
+          "hidden": false
+        },
+        {
+          "id": "academy",
+          "name": "Academy",
+          "kicker": "TRỤ CỘT 2",
+          "description": "Đào tạo điều phối viên nghiên cứu lâm sàng (CRC) và nhân sự nghiên cứu.",
+          "hidden": true
+        },
+        {
+          "id": "oncohub",
+          "name": "ONCOHUB",
+          "kicker": "TRỤ CỘT 3",
+          "description": "Nâng cao nhận thức cộng đồng về thử nghiệm lâm sàng trong ung thư.",
+          "hidden": false
+        }
+      ]
+    }
+  },
+  {
+    "page": "home",
+    "key": "whoWeAre",
+    "data": {
+      "title": "Về chúng tôi",
+      "description": "Ung thư không chỉ là hành trình điều trị bệnh, mà còn là hành trình tìm kiếm hy vọng, thông tin và sự đồng hành. MEDI-LINK Onco mong muốn thu hẹp khoảng cách giữa bệnh nhân Việt Nam với những tiến bộ y học.",
+      "checklist": [
+        "Mở rộng cơ hội tiếp cận",
+        "Cùng mô hình với MEDI-LINK Global (Úc)",
+        "Hệ sinh thái ung thư hàng đầu",
+        "Kết nối · Tri thức · Cộng đồng"
+      ],
+      "cta": {
+        "label": "Tìm hiểu MEDI-LINK",
+        "href": "/ve-medi-link"
+      },
+      "image": {
+        "$media": "m3"
+      }
+    }
+  },
+  {
+    "page": "home",
+    "key": "contactForm",
+    "data": {
+      "title": "Liên hệ với chúng tôi",
+      "subtitle": "Đội ngũ MEDI-LINK luôn sẵn sàng lắng nghe và hỗ trợ bạn!",
+      "hint": "Cho chúng tôi biết lĩnh vực nghiên cứu lâm sàng bạn quan tâm (nếu có).",
+      "submitLabel": "Gửi",
+      "sendingLabel": "Đang gửi…",
+      "successMessage": "Cảm ơn bạn! MEDI-LINK đã nhận được thông tin và sẽ liên hệ lại sớm.",
+      "errorMessage": "Gửi chưa thành công, vui lòng thử lại.",
+      "image": {
+        "$media": "m4"
+      },
+      "fieldText": {
+        "lastName": {
+          "label": "Họ"
+        },
+        "firstName": {
+          "label": "Tên"
+        },
+        "email": {
+          "label": "Email"
+        },
+        "phone": {
+          "label": "Số điện thoại (không bắt buộc)"
+        },
+        "message": {
+          "label": "Bạn cần hỗ trợ gì?"
+        }
+      }
+    }
+  },
+  {
+    "page": "about",
+    "key": "hero",
+    "data": {
+      "title": "**MEDI-LINK** – đồng hành cùng |thử nghiệm lâm sàng ung thư",
+      "description": "Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư, kết nối bệnh viện, nhà nghiên cứu, đơn vị tài trợ và cộng đồng người bệnh."
+    }
+  },
+  {
+    "page": "about",
+    "key": "quote",
+    "data": {
+      "quote": "Tại sao có MEDI-LINK? Vì cơ hội sống của một người bệnh ung thư không nên bị quyết định bởi nơi họ sinh ra hay nơi họ đang sống.",
+      "author": "Nguyễn Nguyên Ngọc Thuần (Judy Sturrock), Người sáng lập – MEDI-LINK",
+      "portraitPlaceholder": "HÌNH ẢNH",
+      "portrait": null
+    }
+  },
+  {
+    "page": "about",
+    "key": "missionVision",
+    "data": {
+      "items": [
+        {
+          "id": "su-menh",
+          "label": "SỨ MỆNH",
+          "title": "Hỗ trợ triển khai nghiên cứu lâm sàng đúng quy trình",
+          "text": "Mở rộng thử nghiệm lâm sàng ung thư chất lượng cao ra ngoài Hà Nội và TP.HCM, bắt đầu từ Đà Nẵng; chuẩn hóa năng lực GCP cho y tế địa phương và đồng hành cùng bệnh nhân."
+        },
+        {
+          "id": "tam-nhin",
+          "label": "TẦM NHÌN",
+          "title": "Mạng lưới nghiên cứu lâm sàng ung thư đáng tin cậy",
+          "text": "Trở thành hệ sinh thái ung thư tư nhân hàng đầu khu vực miền Trung và Việt Nam, nơi mọi bệnh nhân đều có cơ hội tiếp cận thử nghiệm lâm sàng, thuốc mới và sự hỗ trợ toàn diện."
+        }
+      ]
+    }
+  },
+  {
+    "page": "about",
+    "key": "banner",
+    "data": {
+      "title": "Lễ ký kết về Vitamin.....",
+      "src": null,
+      "youtubeId": "",
+      "image": null,
+      "placeholder": "HÌNH ẢNH"
+    }
+  },
+  {
+    "page": "about",
+    "key": "experts",
+    "data": {
+      "title": "Đội ngũ **chuyên gia** đồng hành của MEDI-LINK",
+      "description": "Các chuyên gia về nghiên cứu lâm sàng, y khoa và vận hành giúp MEDI-LINK bảo đảm chất lượng và tính minh bạch trong từng hoạt động.",
+      "background": {
+        "$media": "m5"
+      },
+      "items": [
+        {
+          "id": "chuyen-gia-2",
+          "name": "[Họ tên chuyên gia]",
+          "role": "[Chức danh · Lĩnh vực chuyên môn]",
+          "photo": null,
+          "mobileLast": false
+        },
+        {
+          "id": "chuyen-gia-3",
+          "name": "[Họ tên chuyên gia]",
+          "role": "[Chức danh · Lĩnh vực chuyên môn]",
+          "photo": null,
+          "mobileLast": false
+        },
+        {
+          "id": "timmy-lam",
+          "name": "Timmy Lam",
+          "role": "NCS Tiến sĩ công nghệ y tế – Cố vấn về quy trình và hệ thống nghiên cứu lâm sàng",
+          "photo": {
+            "$media": "m6"
+          },
+          "mobileLast": true
+        },
+        {
+          "id": "chuyen-gia-4",
+          "name": "[Họ tên chuyên gia]",
+          "role": "[Chức danh · Lĩnh vực chuyên môn]",
+          "photo": null,
+          "mobileLast": false
+        },
+        {
+          "id": "chuyen-gia-5",
+          "name": "[Họ tên chuyên gia]",
+          "role": "[Chức danh · Lĩnh vực chuyên môn]",
+          "photo": null,
+          "mobileLast": false
+        }
+      ]
+    }
+  },
+  {
+    "page": "about",
+    "key": "hubSpoke",
+    "data": {
+      "title": "Mô hình **Hub – Spoke**: kết nối để cùng phục vụ người bệnh",
+      "description": "MEDI-LINK đóng vai trò đầu mối trung lập, kết nối các bệnh viện trong mạng lưới để người bệnh ung thư dễ tiếp cận thông tin và cơ hội điều trị phù hợp. MEDI-LINK không thay thế và không cạnh tranh với bất kỳ bệnh viện nào.",
+      "image": {
+        "$media": "m7"
+      },
+      "roles": [
+        {
+          "id": "hub",
+          "tag": "HUB",
+          "tone": "hub",
+          "name": "MEDI-LINK",
+          "text": "Đầu mối trung tâm tiếp nhận nhu cầu, điều phối thông tin và kết nối người bệnh với bệnh viện phù hợp một cách trung lập, minh bạch."
+        },
+        {
+          "id": "spoke",
+          "tag": "SPOKE",
+          "tone": "spoke",
+          "name": "Bệnh viện",
+          "text": "Các bệnh viện liên kết giữ vai trò chuyên môn và tự chủ trong chẩn đoán, điều trị. Qua MEDI-LINK, mỗi bệnh viện chia sẻ nguồn lực và thông tin chuyên môn, mở rộng cơ hội tiếp cận điều trị cho người bệnh."
+        },
+        {
+          "id": "principle",
+          "tag": "NGUYÊN TẮC",
+          "tone": "principle",
+          "name": "Trung lập – Minh bạch",
+          "text": "Mọi kết nối dựa trên nhu cầu và mức độ phù hợp về chuyên môn, không dựa trên số lượng người bệnh của từng bệnh viện. Quyết định điều trị luôn thuộc về người bệnh và bác sĩ điều trị."
+        }
+      ],
+      "cta": {
+        "label": "Xem bản đồ mạng lưới",
+        "href": "/doi-tac#ban-do"
+      }
+    }
+  },
+  {
+    "page": "center",
+    "key": "hero",
+    "data": {
+      "title": "Dịch vụ SMO **trọn gói** tại site nghiên cứu",
+      "description": "Mười hai nhóm dịch vụ và ba gói cho Sponsor/CRO và các site, để nghiên cứu vận hành đúng quy trình.",
+      "cta": {
+        "label": "Yêu cầu báo giá",
+        "href": "/lien-he?chu-de=smo",
+        "hidden": true
+      }
+    }
+  },
+  {
+    "page": "center",
+    "key": "services",
+    "data": {
+      "title": "12 **dịch vụ SMO**",
+      "description": "Mỗi nhóm gồm các hạng mục chính; phạm vi cụ thể được thống nhất theo từng nghiên cứu.",
+      "background": {
+        "$media": "m8"
+      },
+      "items": [
+        {
+          "id": "de-cuong",
+          "title": "Tư vấn hướng dẫn viết và hoàn thiện đề cương nghiên cứu",
+          "description": "Giấy tờ pháp lý, xin giấy phép hội đồng đạo đức",
+          "icon": {
+            "$media": "m9"
+          }
+        },
+        {
+          "id": "dieu-phoi-vien",
+          "title": "Cung cấp điều phối viên thử nghiệm lâm sàng",
+          "description": "Đạt tiêu chuẩn GCP, có kinh nghiệm thực chiến theo tiêu chuẩn của Úc",
+          "icon": {
+            "$media": "m10"
+          }
+        },
+        {
+          "id": "trung-tam-nghien-cuu",
+          "title": "Các bệnh viện hoặc trung tâm nghiên cứu",
+          "description": "",
+          "icon": {
+            "$media": "m11"
+          }
+        },
+        {
+          "id": "ho-so-tai-lieu",
+          "title": "Quản lý hồ sơ và tài liệu nghiên cứu",
+          "description": "",
+          "icon": {
+            "$media": "m12"
+          }
+        },
+        {
+          "id": "du-lieu",
+          "title": "Hỗ trợ nhập và quản lý dữ liệu nghiên cứu (CRF/eCRF)",
+          "description": "",
+          "icon": {
+            "$media": "m13"
+          }
+        },
+        {
+          "id": "query",
+          "title": "Hỗ trợ xử lý Query",
+          "description": "",
+          "icon": {
+            "$media": "m14"
+          }
+        },
+        {
+          "id": "tuyen-chon",
+          "title": "Hỗ trợ tuyển và theo dõi người tham gia nghiên cứu",
+          "description": "",
+          "icon": {
+            "$media": "m15"
+          }
+        },
+        {
+          "id": "thu-tuc",
+          "title": "Hỗ trợ thủ tục liên quan đến hội đồng đạo đức và cơ quan quản lý",
+          "description": "",
+          "icon": {
+            "$media": "m16"
+          }
+        },
+        {
+          "id": "kiem-dinh",
+          "title": "Quản lý, kiểm tra và kiểm định TNLS",
+          "description": "",
+          "icon": {
+            "$media": "m17"
+          }
+        },
+        {
+          "id": "lich",
+          "title": "Quản lý lịch nghiên cứu, lịch bệnh nhân và đầu việc hành chính",
+          "description": "",
+          "icon": {
+            "$media": "m18"
+          }
+        },
+        {
+          "id": "chat-luong",
+          "title": "Các hoạt động kiểm soát và đảm bảo chất lượng thuộc phạm vi SMO",
+          "description": "",
+          "icon": {
+            "$media": "m19"
+          }
+        },
+        {
+          "id": "ngoai-pham-vi",
+          "title": "Xác định các công việc không thuộc phạm vi SMO",
+          "description": "Trách nhiệm của PI, nghiên cứu viên, Sponsor và CRO",
+          "icon": {
+            "$media": "m20"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "page": "partners",
+    "key": "intro",
+    "data": {
+      "title": "Các đối tác của MEDI-LINK",
+      "description": "Bệnh viện, doanh nghiệp và tổ chức cùng chia sẻ nguồn lực, thông tin chuyên môn và cơ hội tiếp cận điều trị cho người bệnh."
+    }
+  },
+  {
+    "page": "partners",
+    "key": "legend",
+    "data": {
+      "items": [
+        {
+          "id": "mien-trung",
+          "label": "Miền Trung",
+          "text": "BV Ung bướu ĐN, BV ĐK Hòa Xuân ĐN, BV ĐK Quốc tế Huế",
+          "color": "#164e70",
+          "textColor": ""
+        },
+        {
+          "id": "tay-nguyen",
+          "label": "Tây Nguyên",
+          "text": "Bệnh viện Đại học Y Dược Buôn Ma Thuột",
+          "color": "#c2a05a",
+          "textColor": "#8a6a25"
+        },
+        {
+          "id": "mien-bac",
+          "label": "Miền Bắc",
+          "text": "Công ty Cổ phần Đầu tư DDA Việt Nam",
+          "color": "#2e8b8b",
+          "textColor": ""
+        },
+        {
+          "id": "mien-nam",
+          "label": "Miền Nam",
+          "text": "BV Đa khoa Đồng Nai (tiềm năng)",
+          "color": "#5b9a6b",
+          "textColor": ""
+        },
+        {
+          "id": "tiem-nang",
+          "label": "Tiềm năng",
+          "text": "TP. Hồ Chí Minh",
+          "color": "#9fc3d6",
+          "textColor": ""
+        }
+      ]
+    }
+  },
+  {
+    "page": "partners",
+    "key": "categories",
+    "data": {
+      "items": [
+        {
+          "id": "all",
+          "label": "Tất cả",
+          "hidden": false
+        },
+        {
+          "id": "hospital",
+          "label": "Bệnh viện",
+          "hidden": false
+        },
+        {
+          "id": "sponsor-cro",
+          "label": "Nhà tài trợ & CRO",
+          "hidden": false
+        },
+        {
+          "id": "organization",
+          "label": "Tổ chức & Hiệp hội",
+          "hidden": true
+        },
+        {
+          "id": "potential",
+          "label": "Đối tác tiềm năng",
+          "hidden": false
+        }
+      ]
+    }
+  },
+  {
+    "page": "partners",
+    "key": "texts",
+    "data": {
+      "potentialNote": {
+        "title": "Đối tác tiềm năng",
+        "text": "Các đơn vị đang được kết nối, chưa phải đối tác chính thức của MEDI-LINK."
+      },
+      "emptyCategoryText": "Chưa có đối tác trong nhóm này.",
+      "comingSoon": {
+        "linkText": "Coming soon",
+        "mapNote": "Tiềm năng"
+      }
+    }
+  },
+  {
+    "page": "partners",
+    "key": "map",
+    "data": {
+      "eyebrow": "BẢN ĐỒ KHU VỰC",
+      "title": "Khu vực mạng lưới kết nối",
+      "pins": [
+        {
+          "id": "ha-noi",
+          "province": "Hà Nội",
+          "pinX": 138,
+          "pinY": 82,
+          "tagX": 160,
+          "tagY": 75
+        },
+        {
+          "id": "hue",
+          "province": "Huế",
+          "pinX": 205,
+          "pinY": 248,
+          "tagX": 240,
+          "tagY": 212
+        },
+        {
+          "id": "da-nang",
+          "province": "Đà Nẵng",
+          "pinX": 225.7,
+          "pinY": 259,
+          "tagX": 249,
+          "tagY": 252
+        },
+        {
+          "id": "dak-lak",
+          "province": "Đắk Lắk",
+          "pinX": 220.3,
+          "pinY": 381,
+          "tagX": 246,
+          "tagY": 374
+        },
+        {
+          "id": "dong-nai",
+          "province": "Đồng Nai",
+          "pinX": 184,
+          "pinY": 421,
+          "tagX": 212,
+          "tagY": 412
+        },
+        {
+          "id": "tp-ho-chi-minh",
+          "province": "TP. Hồ Chí Minh",
+          "pinX": 182,
+          "pinY": 462,
+          "tagX": 212,
+          "tagY": 458
+        }
+      ]
+    }
+  },
+  {
+    "page": "contact",
+    "key": "intro",
+    "data": {
+      "eyebrow": "LIÊN HỆ",
+      "title": "Liên hệ với MEDI-LINK",
+      "description": "Đội ngũ MEDI-LINK luôn sẵn sàng lắng nghe và hỗ trợ bạn về triển khai nghiên cứu lâm sàng, đào tạo và hợp tác."
+    }
+  },
+  {
+    "page": "contact",
+    "key": "form",
+    "data": {
+      "title": "Gửi yêu cầu cho chúng tôi",
+      "description": "Điền thông tin bên dưới, MEDI-LINK sẽ phản hồi trong vòng 1–2 ngày làm việc.",
+      "submitLabel": "Gửi yêu cầu",
+      "sendingLabel": "Đang gửi…",
+      "consent": "Bằng việc gửi biểu mẫu, bạn đồng ý để MEDI-LINK liên hệ lại. Thông tin của bạn được bảo mật.",
+      "errorSummary": "Vui lòng kiểm tra lại các ô được đánh dấu đỏ ở trên.",
+      "errorMessage": "Gửi chưa thành công, vui lòng thử lại sau ít phút hoặc gọi cho chúng tôi.",
+      "success": {
+        "title": "Đã gửi yêu cầu thành công!",
+        "message": "Cảm ơn bạn đã liên hệ. MEDI-LINK đã nhận được thông tin và sẽ phản hồi trong vòng 1–2 ngày làm việc.",
+        "again": "Gửi yêu cầu khác"
+      },
+      "image": {
+        "$media": "m21"
+      },
+      "fieldText": {
+        "lastName": {
+          "label": "Họ",
+          "placeholder": "Nguyễn"
+        },
+        "firstName": {
+          "label": "Tên",
+          "placeholder": "Văn A"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "email@congty.vn"
+        },
+        "phone": {
+          "label": "Số điện thoại",
+          "placeholder": "Không bắt buộc"
+        },
+        "topic": {
+          "label": "Bạn quan tâm đến"
+        },
+        "message": {
+          "label": "Nội dung cần hỗ trợ",
+          "placeholder": "Mô tả ngắn lĩnh vực nghiên cứu lâm sàng bạn quan tâm…"
+        }
+      }
+    }
+  },
+  {
+    "page": "contact",
+    "key": "topics",
+    "data": {
+      "items": [
+        {
+          "id": "smo",
+          "label": "Dịch vụ SMO"
+        },
+        {
+          "id": "academy",
+          "label": "Academy"
+        },
+        {
+          "id": "doi-tac",
+          "label": "Hợp tác đối tác"
+        },
+        {
+          "id": "khac",
+          "label": "Khác"
+        }
+      ]
+    }
+  },
+  {
+    "page": "contact",
+    "key": "company",
+    "data": {
+      "company": "CÔNG TY TNHH ĐẦU TƯ Y TẾ MEDI - LINK",
+      "taxCode": "0402365152",
+      "phone": "0901 141 599",
+      "email": "Info@medilinkvn.com",
+      "address": "Số 08 Trần Nam Trung, Phường Hòa Xuân, Thành phố Đà Nẵng, Việt Nam",
+      "copyright": "© 2026 MEDI-LINK – Công ty TNHH Đầu tư Y tế Medi - Link. Nội dung trên website mang tính thông tin, không thay thế tư vấn y khoa."
+    }
+  }
+]

@@ -1,6 +1,7 @@
 // Figma: "Liên hệ (form)" (283:258) – thẻ gồm ảnh bên trái (281:2468) và form bên phải (283:260).
 // Chủ đề là nhóm radio hiển thị dạng chip (dùng phím mũi tên để đổi). Gửi xong: form được thay bằng khối cảm ơn.
 import { useEffect, useRef } from 'react';
+import Honeypot from '@core/ui/Honeypot.jsx';
 import { CONTACT_PAGE_ID_PREFIX } from '../controllers/useContactPage.js';
 
 const fieldId = (name) => `${CONTACT_PAGE_ID_PREFIX}-${name}`;
@@ -140,6 +141,7 @@ export default function ContactFormSection({
             <SuccessPanel success={content.success} onAgain={sendAnother} />
           ) : (
             <form className="ml-cform" noValidate onSubmit={onSubmit} aria-busy={sending}>
+              <Honeypot />
               <div className="ml-cform__heading">
                 <h2 className="ml-cform__title">{content.title}</h2>
                 <p className="ml-cform__desc">{content.description}</p>

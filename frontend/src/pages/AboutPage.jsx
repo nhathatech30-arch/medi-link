@@ -20,7 +20,7 @@ export default function AboutPage() {
       <FeaturedVideoSection source="about" spaced />
       <ExpertsSection />
       <HubSpokeSection />
-      <EventsSection compact />
+      <EventsSection page="about" compact />
     </>
   );
 }
