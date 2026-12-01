@@ -1,0 +1,144 @@
+name: CI / Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: ap-southeast-1
+  INSTANCE_TAG: medilink-web
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: medilink
+          POSTGRES_PASSWORD: medilink
+          POSTGRES_DB: medilink
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U medilink" --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - name: Backend tests
+        working-directory: backend
+        run: |
+          npm ci
+          npm test
+      - name: Frontend build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+  build:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - uses: docker/setup-buildx-action@v3
+      - name: Build & push API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/api.Dockerfile
+          platforms: linux/arm64
+          push: true
+          tags: ${{ steps.ecr.outputs.registry }}/medilink-api:${{ github.sha }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+          provenance: false
+      - name: Build & push web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/web.Dockerfile
+          platforms: linux/arm64
+          push: true
+          tags: ${{ steps.ecr.outputs.registry }}/medilink-web:${{ github.sha }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+          provenance: false
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Upload deploy bundle
+        env:
+          ARTIFACT_BUCKET: ${{ secrets.ARTIFACT_BUCKET }}
+        run: |
+          chmod +x deploy/*.sh
+          tar -czf bundle.tar.gz -C deploy compose.yml deploy.sh backup.sh medilink-backup.service medilink-backup.timer
+          aws s3 cp bundle.tar.gz "s3://$ARTIFACT_BUCKET/deploy/$GITHUB_SHA.tar.gz" --only-show-errors
+      - name: Deploy via SSM
+        env:
+          ARTIFACT_BUCKET: ${{ secrets.ARTIFACT_BUCKET }}
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          set -euo pipefail
+          INSTANCE_ID=$(aws ec2 describe-instances \
+            --filters "Name=tag:Name,Values=$INSTANCE_TAG" "Name=instance-state-name,Values=running" \
+            --query 'Reservations[0].Instances[0].InstanceId' --output text)
+          [[ "$INSTANCE_ID" == i-* ]] || { echo "Không tìm thấy EC2 $INSTANCE_TAG đang chạy"; exit 1; }
+          API_IMAGE="$ECR_REGISTRY/medilink-api:$GITHUB_SHA"
+          WEB_IMAGE="$ECR_REGISTRY/medilink-web:$GITHUB_SHA"
+          DIR="/opt/medilink/releases/$GITHUB_SHA"
+          SCRIPT="set -euo pipefail; mkdir -p $DIR; aws s3 cp s3://$ARTIFACT_BUCKET/deploy/$GITHUB_SHA.tar.gz /tmp/medilink-bundle.tgz --only-show-errors; tar -xzf /tmp/medilink-bundle.tgz -C $DIR; $DIR/deploy.sh $API_IMAGE $WEB_IMAGE"
+          PARAMS=$(jq -n --arg s "$SCRIPT" '{commands: [$s], executionTimeout: ["900"]}')
+          CMD_ID=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript \
+            --comment "medi-link ${GITHUB_SHA::7}" --timeout-seconds 600 \
+            --parameters "$PARAMS" --query Command.CommandId --output text)
+          echo "SSM command $CMD_ID on $INSTANCE_ID"
+          for _ in $(seq 1 90); do
+            sleep 10
+            STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" \
+              --query Status --output text 2>/dev/null || echo Pending)
+            case "$STATUS" in Pending|InProgress|Delayed) continue ;; *) break ;; esac
+          done
+          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" \
+            --query '[StandardOutputContent,StandardErrorContent]' --output text || true
+          echo "Status: $STATUS"
+          [[ "$STATUS" == Success ]]
+      - name: Smoke test
+        run: curl -fsS --retry 6 --retry-delay 10 --retry-all-errors https://medilinkvn.com/api/health

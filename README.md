@@ -291,3 +291,21 @@ Tỉ lệ: trên màn ≥ 1200px website hiển thị **85%** so với Figma (`h
 
 Xem mục "Triển khai" trong [`backend/README.md`](backend/README.md). Nhớ xoá thẻ `noindex` trong
 `frontend/index.html` khi website chính thức hoạt động.
+
+### CI/CD
+
+Workflow `.github/workflows/deploy.yml`:
+
+- Pull request: chạy test backend và build frontend.
+- Merge vào `main`: build image, đẩy lên registry và triển khai lên máy chủ (`deploy/deploy.sh`). Triển khai lỗi thì
+  tự quay lại bản trước.
+
+Cần khai báo trong *Settings → Secrets and variables → Actions*: `AWS_ROLE_ARN`, `ARTIFACT_BUCKET`.
+
+Trên máy chủ (`/opt/medilink`):
+
+```bash
+docker compose -f current/compose.yml --env-file images.env ps
+docker compose -f current/compose.yml --env-file images.env logs -f api
+docker compose -f current/compose.yml --env-file images.env exec api node src/scripts/create-admin.js ban@congty.vn "Họ Tên"
+```

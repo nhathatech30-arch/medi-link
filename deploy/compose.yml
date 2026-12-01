@@ -1,0 +1,52 @@
+# Production trên EC2 medilink-web. Chạy bởi deploy.sh trong /opt/medilink:
+#   docker compose -f current/compose.yml --env-file images.env ...
+# app.env (sinh từ SSM Parameter Store) và dữ liệu nằm ngoài thư mục release.
+name: medilink
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: /opt/medilink/app.env
+    volumes:
+      - /opt/medilink/data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U medilink -d medilink']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *logging
+
+  api:
+    image: ${API_IMAGE:?API_IMAGE is required}
+    restart: unless-stopped
+    env_file: /opt/medilink/app.env
+    volumes:
+      - /opt/medilink/data/uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: *logging
+
+  web:
+    image: ${WEB_IMAGE:?WEB_IMAGE is required}
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-medilinkvn.com}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - /opt/medilink/data/caddy:/data
+      - /opt/medilink/data/caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    logging: *logging
