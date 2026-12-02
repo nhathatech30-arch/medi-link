@@ -8,7 +8,7 @@
 
 .ml-header__bar {
   max-width: 1440px;
-  min-height: var(--ml-header-height);
+  min-height: sz(97); // 20 + logo 57 + 20 (biến --ml-header-height còn cộng thêm dải ngôn ngữ ở màn hẹp)
   margin: 0 auto;
   padding: sz(20) sz(90);
 
@@ -32,6 +32,10 @@
   align-items: center;
   gap: sz(36);
 
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    gap: sz(24);
+  }
+
   .nav-link {
     color: var(--ml-ink);
     font-size: sz(16);
@@ -54,6 +58,11 @@
   flex: none;
   margin-left: sz(36);
   white-space: nowrap;
+
+  // 992 – 1199px (logo 65 + nút liên hệ chiếm nhiều chỗ): thu khoảng cách để 4 mục menu vẫn nằm trên một hàng.
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    margin-left: sz(20);
+  }
 }
 
 // Menu do người quản trị đặt: nhiều mục quá thì xuống dòng thay vì tràn ngang.
@@ -198,9 +207,16 @@
   }
 }
 
+// 992 – 1199px: thanh menu 97 + dải ngôn ngữ 34,25.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  :root {
+    --ml-header-height: #{sz(131.25)};
+  }
+}
+
 @media (max-width: 991.98px) {
   :root {
-    --ml-header-height: #{sz(123)}; // tablet: 12 + logo 57 + 8 + 34 + 12; dùng cho scroll-padding-top khi cuộn tới #section
+    --ml-header-height: #{sz(157.25)}; // tablet: dải ngôn ngữ 34,25 + (12 + logo 57 + 8 + 34 + 12); dùng cho scroll-padding-top khi cuộn tới #section
   }
 
   .ml-header__bar {
@@ -270,7 +286,7 @@
 
 @media (max-width: 575.98px) {
   :root {
-    --ml-header-height: #{sz(108.75)}; // mobile: 12 + logo 42,75 + 8 + 34 + 12 (Figma gốc 105 với logo 39)
+    --ml-header-height: #{sz(143)}; // mobile: dải ngôn ngữ 34,25 + (12 + logo 42,75 + 8 + 34 + 12) (Figma gốc 105 với logo 39)
   }
 
   .ml-header__bar {

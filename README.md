@@ -222,6 +222,17 @@ Liên hệ → tab **Yêu cầu**: lọc, tìm, ghi chú, đánh dấu đã xử
 (để trống thì gửi về email công ty). Yêu cầu luôn được lưu trước khi gửi email; thư lỗi có nhãn
 **Gửi email lỗi** và nút **Gửi lại email**.
 
+### Chuyển ngôn ngữ Việt ⇄ Anh
+
+Nút **VI | EN** ở đầu trang (dải trên cùng khi màn dưới 1200px). Chọn **EN** thì trang được **dịch tự động ngay trên trình duyệt người xem** bằng Google Website Translator (`frontend/src/core/i18n/`):
+
+- Không cần khoá API, không lưu bản dịch vào database; chữ sửa ở trang quản trị cũng được dịch theo.
+- Chỉ khi người xem chọn tiếng Anh mới tải script của Google; người dùng tiếng Việt không tải thêm gì. Lựa chọn được nhớ trong cookie `googtrans`.
+- Link `/?lang=en` hoặc `/?lang=vi` (có thể gắn sau mọi địa chỉ, ví dụ `/doi-tac?lang=en`) để gửi người khác.
+- Bản dịch là tự động nên có thể chưa chuẩn thuật ngữ y khoa. Không có địa chỉ riêng cho bản tiếng Anh (công cụ tìm kiếm chỉ thấy tiếng Việt).
+- Không bị dịch: tên thương hiệu ở logo, nút VI | EN và toàn bộ trang quản trị (`translate="no"`). Muốn giữ nguyên một đoạn chữ khác, thêm `translate="no"` vào thẻ chứa nó.
+- Không tải được Google (mạng chặn…) thì tự quay về tiếng Việt.
+
 ### Hướng dẫn: đường dẫn và quy định
 
 Nhóm **Hướng dẫn** trên menu quản trị:

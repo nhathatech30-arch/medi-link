@@ -70,7 +70,11 @@ export default function AdminApp() {
   // Trang quản trị dùng cỡ chữ gốc 100% (website công khai thu còn 85% trên màn rộng).
   useEffect(() => {
     document.documentElement.classList.add('adm-root');
-    return () => document.documentElement.classList.remove('adm-root');
+    document.documentElement.setAttribute('translate', 'no'); // không để trình duyệt dịch trang quản trị
+    return () => {
+      document.documentElement.classList.remove('adm-root');
+      document.documentElement.removeAttribute('translate');
+    };
   }, []);
 
   return (

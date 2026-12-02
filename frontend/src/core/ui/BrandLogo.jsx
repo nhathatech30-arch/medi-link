@@ -13,7 +13,7 @@ export default function BrandLogo({ tone = 'light' }) {
       <span className={`ml-logo__mark${custom ? ' ml-logo__mark--custom' : ''}`}>
         <img src={brand.logo} alt="" width={custom ? 65 : 256} height={custom ? 57 : 256} />
       </span>
-      <span className="ml-logo__wordmark">
+      <span className="ml-logo__wordmark" translate="no">
         <span className="is-green">{brand.nameGreen}</span>
         {brand.nameGold && <span className="is-gold">{brand.nameGold}</span>}
       </span>

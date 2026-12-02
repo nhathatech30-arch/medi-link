@@ -4,6 +4,7 @@
 // Hàng 2 là chính khối `navbar-collapse` (luôn hiện) được Bootstrap đẩy xuống dòng dưới 992px.
 // Menu và nút lấy từ trang quản trị (useSiteLayout); nhiều mục quá thì menu xuống dòng.
 import { useBrand, useHeader } from '@core/content/useSiteLayout.js';
+import LanguageSwitch, { useSiteLanguage } from '@core/i18n/LanguageSwitch.jsx';
 import BrandLogo from '@core/ui/BrandLogo.jsx';
 import SmartLink from '@core/ui/SmartLink.jsx';
 import NavDropdown from './NavDropdown.jsx';
@@ -11,9 +12,14 @@ import NavDropdown from './NavDropdown.jsx';
 export default function Header() {
   const brand = useBrand();
   const { nav, cta } = useHeader();
+  const lang = useSiteLanguage();
 
   return (
     <header className="ml-header sticky-top">
+      {/* Dưới 1200px: nút ngôn ngữ nằm trên cùng (hàng menu không còn chỗ). Từ 1200px: trong hàng menu. */}
+      <div className="ml-header__langbar d-xl-none">
+        <LanguageSwitch lang={lang} />
+      </div>
       <nav className="ml-header__bar navbar navbar-expand-lg" aria-label="Điều hướng chính">
         <SmartLink className="ml-header__brand navbar-brand" href="/" aria-label={brand.fullName}>
           <BrandLogo />
@@ -39,6 +45,9 @@ export default function Header() {
                 </li>
               ),
             )}
+            <li className="nav-item ml-lang d-none d-xl-flex">
+              <LanguageSwitch lang={lang} />
+            </li>
           </ul>
           {/* Desktop: nút liên hệ ở cuối hàng menu (ẩn dưới 992px, xem layout.scss). */}
           {cta && (
