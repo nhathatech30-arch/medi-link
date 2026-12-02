@@ -274,16 +274,16 @@
       [
        "Trang chủ",
        "Banner",
-       "468",
-       "497",
+       "640",
+       "680",
        "0,94",
-       "936",
-       "994",
-       "Cắt cho đầy khung",
-       "Máy tính bảng: khung 16:10. Điện thoại: cao 372, rộng theo màn hình.",
+       "1280",
+       "1360",
+       "Cắt cho đầy khung (giữ tỉ lệ 468 : 497)",
+       "Máy tính bảng: khung 16:10. Điện thoại: cao 372, rộng theo màn hình. Máy tính: khung to nhỏ theo bề rộng màn hình, nằm giữa cột phải.",
        "Có",
-       "468 × 497",
-       "Máy tính cắt lệch về phía trái ảnh; để chủ thể không sát mép."
+       "1280 × 1360",
+       "Khung to nhỏ theo màn hình, tối đa 640 × 680 (tỉ lệ 468 : 497). Ảnh dọc, cắt lệch về phía trái; để chủ thể không sát mép."
       ],
       [
        "Trang chủ",
@@ -437,7 +437,7 @@
        "Khung cao 160 (điện thoại 80), rộng theo thẻ.",
        "Không",
        "480 × 270",
-       "Logo ngang, nền trắng hoặc trong suốt."
+       "Logo ngang khoảng 480 × 270 (16 : 9), nền trắng hoặc trong suốt. Luôn hiện trọn, không bị kéo giãn."
       ],
       [
        "Đối tác",
@@ -451,7 +451,7 @@
        "56 × 56 trên điện thoại.",
        "Không",
        "144 × 144",
-       "Ảnh vuông, logo nằm giữa; bốn góc bị cắt tròn."
+       "Ảnh vuông 1 : 1, nên 144 × 144 trở lên, logo nằm giữa. Ảnh không vuông bị cắt cho vừa vòng tròn, không bị kéo giãn; bốn góc bị cắt tròn."
       ],
       [
        "Liên hệ",
@@ -890,7 +890,7 @@
        "",
        "",
        "",
-       "Kích thước gợi ý: 468 × 497 (ảnh dọc)."
+       "Kích thước gợi ý: 1280 × 1360 (ảnh dọc, tỉ lệ 468 : 497; khung tự to nhỏ theo màn hình, tối đa 640 × 680)."
       ],
       [
        "Video",

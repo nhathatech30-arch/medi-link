@@ -114,7 +114,7 @@ export const BLOCKS = [
       title: richTitle(),
       lead: f.text('Câu dẫn'),
       description: f.textarea('Mô tả'),
-      image: photo('Ảnh', '468 × 497 (ảnh dọc)', { required: true }),
+      image: photo('Ảnh', '1280 × 1360 (ảnh dọc, tỉ lệ 468 : 497; khung tự to nhỏ theo màn hình, tối đa 640 × 680)', { required: true }),
     },
   },
   // section 'video': sửa ở mục "Video" của menu quản trị thay vì trong tab Nội dung của trang.

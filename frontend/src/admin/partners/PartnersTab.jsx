@@ -156,8 +156,8 @@ function PartnerForm({ partner, options, onClose, onSaved }) {
         {text('description', 'Mô tả (lưới thẻ)', { multiline: true, maxLength: 500, hint: LINE_BREAK_HINT })}
         {text('detailUrl', 'Link "Xem chi tiết"', { placeholder: 'https://… hoặc #' })}
         <div className="row">
-          <div className="col-md-6">{logo('logoId', 'Logo trên thẻ', 'Kích thước gợi ý: logo ngang khoảng 480 × 270, nền trắng.')}</div>
-          <div className="col-md-6">{logo('logoRoundId', 'Logo tròn (cạnh bản đồ)', 'Kích thước gợi ý: vuông 144 × 144, logo nằm giữa.')}</div>
+          <div className="col-md-6">{logo('logoId', 'Logo trên thẻ', 'Logo ngang khoảng 480 × 270 (16 : 9), nền trắng. Logo luôn hiện trọn, không bị kéo giãn.')}</div>
+          <div className="col-md-6">{logo('logoRoundId', 'Logo tròn (cạnh bản đồ)', 'Ảnh vuông 1 : 1, nên 144 × 144 trở lên, logo nằm giữa. Ảnh không vuông sẽ bị cắt cho vừa vòng tròn (không bị kéo giãn).')}</div>
         </div>
         {text('logoText', 'Chữ trong ô khi chưa có logo', { placeholder: '[Logo]', maxLength: 60 })}
         <Check

@@ -25,17 +25,19 @@
   }
 }
 
+// Hai cột: chữ bên trái, ảnh bên phải. Ảnh to nhỏ theo bề rộng cột (tối đa 640) và nằm giữa cột phải.
 .ml-hero__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between; // ảnh luôn sát lề phải như Figma
-  gap: sz(112);
+  column-gap: sz(64);
 
   @media (max-width: 1199.98px) {
-    gap: sz(56);
+    column-gap: sz(40);
   }
 
   @media (max-width: 991.98px) {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: sz(40);
@@ -49,7 +51,7 @@
 .ml-hero__copy {
   flex: 1 1 0;
   min-width: 0;
-  max-width: sz(660); // khối chữ Figma rộng 660 → tiêu đề xuống 3 dòng như thiết kế
+  max-width: sz(700); // màn rất rộng: chữ không giãn quá 700, ảnh vẫn nằm giữa cột phải
   display: flex;
   flex-direction: column;
   gap: sz(26);
@@ -97,10 +99,12 @@
 }
 
 .ml-hero__media {
-  flex: 0 0 sz(468);
-  height: sz(497);
+  justify-self: center;
+  width: 100%;
+  max-width: sz(640);
+  aspect-ratio: 468 / 497; // giữ đúng tỉ lệ khung Figma, to nhỏ theo bề rộng cột
   overflow: hidden;
-  border-top-left-radius: sz(130);
+  border-top-left-radius: 27.8% 26.2%; // = 130px ở cỡ 468 × 497, to nhỏ cùng khung (bán kính ngang, dọc)
 
   img {
     width: 100%;
@@ -110,17 +114,10 @@
     object-position: 10% center; // khớp vùng cắt ảnh trong Figma
   }
 
-  @media (max-width: 1199.98px) {
-    flex-basis: sz(400);
-    height: sz(440);
-  }
-
   // Mobile/tablet: khung ảnh ngang, thấp để cả hero vừa khoảng một màn hình.
   @media (max-width: 991.98px) {
-    flex-basis: auto;
     width: 100%;
     max-width: sz(560);
-    height: auto;
     aspect-ratio: 16 / 10;
     align-self: center;
     border-top-left-radius: sz(96);

@@ -450,6 +450,8 @@ $partners-card-shadow: 0 sz(10) sz(28) rgba(23, 79, 112, 0.12);
   width: sz(72);
   height: sz(72);
   border-radius: 50%;
+  background: #fff;
+  object-fit: cover; // ảnh không vuông thì cắt bớt, không bị kéo dọc / ngang
 
   @media (max-width: 575.98px) {
     width: sz(56);
