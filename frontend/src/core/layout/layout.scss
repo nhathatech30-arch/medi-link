@@ -200,7 +200,7 @@
 
 @media (max-width: 991.98px) {
   :root {
-    --ml-header-height: #{sz(118)}; // tablet (logo 52px); dùng cho scroll-padding-top khi cuộn tới #section
+    --ml-header-height: #{sz(123)}; // tablet: 12 + logo 57 + 8 + 34 + 12; dùng cho scroll-padding-top khi cuộn tới #section
   }
 
   .ml-header__bar {
@@ -270,7 +270,7 @@
 
 @media (max-width: 575.98px) {
   :root {
-    --ml-header-height: #{sz(105)}; // Figma mobile: 12 + 39 + 8 + 34 + 12
+    --ml-header-height: #{sz(108.75)}; // mobile: 12 + logo 42,75 + 8 + 34 + 12 (Figma gốc 105 với logo 39)
   }
 
   .ml-header__bar {

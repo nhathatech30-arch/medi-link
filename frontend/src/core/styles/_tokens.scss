@@ -33,7 +33,7 @@ $ml-container: 1240px; // nội dung 1440 – 2 × 100px lề
   --ml-surface-soft: #{$ml-surface-soft};
   --ml-arch: #{$ml-arch};
   --ml-shadow-button: #{$ml-shadow-button};
-  --ml-header-height: #{sz(92)};
+  --ml-header-height: #{sz(97)}; // 20 + logo 57 + 20
   --ml-logo-green: #5c947c;  // chữ "Medi-" trong logo
   --ml-logo-green-on-dark: #8cc5aa; // "Medi-" trên nền footer tối
   --ml-gold-logo: #f0b030;   // chữ "Link" trong logo

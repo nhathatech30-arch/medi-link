@@ -49,7 +49,7 @@ export const BLOCKS = [
       logo: f.image('Logo', {
         required: true,
         output: 'url',
-        hint: 'Ảnh vuông, nên từ 104 × 104, PNG nền trong suốt.',
+        hint: 'Hiện trọn trong khung 65 × 57, không bị kéo giãn. Nên tải PNG nền trong suốt từ 130 × 114 trở lên; ảnh vuông sẽ hiện cao 57.',
       }),
       nameGreen: f.text('Tên – phần màu xanh', { max: 30 }),
       nameGold: f.text('Tên – phần màu vàng', { max: 30, required: false }),

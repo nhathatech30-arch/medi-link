@@ -260,16 +260,16 @@
       [
        "Header & Footer",
        "Logo",
-       "52",
-       "52",
-       "1",
-       "104",
-       "104",
+       "65",
+       "57",
+       "1,14",
+       "130",
+       "114",
        "Giữ trọn ảnh (có khoảng trống nếu khác tỉ lệ)",
-       "Điện thoại: 39 × 39.",
+       "Điện thoại: 48,75 × 42,75.",
        "Có",
-       "104 × 104",
-       "PNG vuông nền trong suốt. Dùng cho cả đầu trang và chân trang."
+       "130 × 114",
+       "PNG nền trong suốt. Hiện trọn trong khung, không bị kéo giãn (ảnh vuông hiện cao 57). Dùng cho cả đầu trang và chân trang."
       ],
       [
        "Trang chủ",
@@ -518,7 +518,7 @@
        "",
        "",
        "",
-       "Ảnh vuông, nên từ 104 × 104, PNG nền trong suốt."
+       "Hiện trọn trong khung 65 × 57, không bị kéo giãn. Nên tải PNG nền trong suốt từ 130 × 114 trở lên; ảnh vuông sẽ hiện cao 57."
       ],
       [
        "Header & Footer",
