@@ -344,16 +344,16 @@
       [
        "Về MEDI-LINK",
        "Chân dung người sáng lập",
-       "300",
-       "300",
+       "480",
+       "480",
        "1",
-       "600",
-       "600",
+       "960",
+       "960",
        "Cắt cho đầy khung",
-       "Hiển thị hình tròn, 220–240 trên màn nhỏ.",
+       "Hiển thị hình tròn, ảnh nằm dưới chữ; to nhỏ nhẹ theo độ dài chữ (220–340).",
        "Không",
-       "600 × 600",
-       "Khuôn mặt ở chính giữa, bốn góc bị che."
+       "960 × 960",
+       "Khung 480 là cỡ lớn nhất: ảnh tự phóng to, thu nhỏ từ 260 đến 480 theo chiều cao đoạn trích dẫn (chữ dài thì ảnh to). Khuôn mặt ở chính giữa, bốn góc bị che."
       ],
       [
        "Về MEDI-LINK",
@@ -1346,7 +1346,7 @@
        "",
        "",
        "",
-       "Kích thước gợi ý: 600 × 600 (vuông, hiển thị hình tròn)."
+       "Kích thước gợi ý: 960 × 960 (vuông, hiển thị hình tròn; tự to nhỏ theo độ dài câu trích dẫn)."
       ],
       [
        "Về MEDI-LINK",
@@ -2862,9 +2862,9 @@
       ],
       [
        "Chữ",
-       "Xuống dòng trong đoạn văn",
-       "Được lưu",
-       "Website gộp thành một đoạn liền."
+       "Enter hoặc dấu |  (ô nhiều dòng)",
+       "Được",
+       "Xuống dòng. Chừa một dòng trống thì tách đoạn. Ô một dòng (tiêu đề, tên…) không xuống dòng; trong tiêu đề, dấu | tách đoạn tô màu."
       ]
      ],
      "widths": [

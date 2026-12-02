@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { partnerTypes, regions } from '@modules/partners/models/partners.model.js';
 import { api } from '../api.js';
 import ImageField from '../media/ImageField.jsx';
-import { Alert, Check, LoadState, Modal, MoveButtons, Select, TextInput, moveItem, useLoad } from '../ui.jsx';
+import { Alert, Check, LoadState, Modal, MoveButtons, Select, TextInput, moveItem, useLoad, LINE_BREAK_HINT } from '../ui.jsx';
 
 const toOptions = (map, label = (v) => v) => Object.entries(map).map(([value, v]) => ({ value, label: label(v) }));
 const REGION_OPTIONS = toOptions(regions);
@@ -153,7 +153,7 @@ function PartnerForm({ partner, options, onClose, onSaved }) {
         </div>
         {text('cardLabel', 'Dòng nhãn trên thẻ', { placeholder: 'BỆNH VIỆN · MIỀN TRUNG', maxLength: 100 })}
         {text('summary', 'Mô tả ngắn (danh sách cạnh bản đồ)', { maxLength: 200 })}
-        {text('description', 'Mô tả (lưới thẻ)', { multiline: true, maxLength: 500 })}
+        {text('description', 'Mô tả (lưới thẻ)', { multiline: true, maxLength: 500, hint: LINE_BREAK_HINT })}
         {text('detailUrl', 'Link "Xem chi tiết"', { placeholder: 'https://… hoặc #' })}
         <div className="row">
           <div className="col-md-6">{logo('logoId', 'Logo trên thẻ', 'Kích thước gợi ý: logo ngang khoảng 480 × 270, nền trắng.')}</div>

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { LINK_LIST_ID } from '../linkSuggestions.js';
 import ImageField from '../media/ImageField.jsx';
 import VideoField from '../media/VideoField.jsx';
-import { Check, Field, MoveButtons, Select, TextInput, moveItem, useConfirm } from '../ui.jsx';
+import { Check, Field, MoveButtons, Select, TextInput, moveItem, useConfirm, LINE_BREAK_HINT } from '../ui.jsx';
 
 const newId = () => `i-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
@@ -154,7 +154,8 @@ function List({ def, value, onChange, error, errors, path, context }) {
 
 function OneField({ def, value, onChange, errors, path, context }) {
   const error = errors[path];
-  const common = { label: def.label, hint: def.hint, error };
+  const hint = def.type === 'textarea' ? [def.hint, LINE_BREAK_HINT].filter(Boolean).join(' ') : def.hint;
+  const common = { label: def.label, hint, error };
 
   switch (def.type) {
     case 'bool':

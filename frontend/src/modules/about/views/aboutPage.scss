@@ -150,14 +150,38 @@
   // Figma mobile (423:1140) cũng 18/1.5 nên không thu nhỏ trên điện thoại.
 }
 
-// Ảnh chân dung tròn 300 × 300, viền trắng 4px.
+// Ảnh chân dung tròn, viền trắng 4px, tự phóng to / thu nhỏ theo chiều cao khối chữ (--quote-text-height,
+// do FounderQuoteSection đo): ngang bằng khối chữ, nhưng không nhỏ hơn 260 và không to hơn 480.
+// Khi chưa đo được (lần vẽ đầu) dùng 380.
+.ml-quote {
+  --quote-portrait: clamp(#{sz(260)}, var(--quote-text-height, #{sz(380)}), #{sz(480)});
+
+  // Điện thoại / máy tính bảng: ảnh nằm dưới chữ, chỉ co giãn nhẹ theo độ dài chữ (220 – 340).
+  @media (max-width: 991.98px) {
+    --quote-portrait: clamp(#{sz(220)}, calc(var(--quote-text-height, #{sz(400)}) * 0.55), #{sz(340)});
+  }
+}
+
+// Chỗ dành cho ảnh có bề rộng cố định bằng ảnh lớn nhất: ảnh to nhỏ không làm cột chữ đổi bề rộng
+// (nếu đổi, chữ xuống dòng khác đi, chiều cao đổi theo và ảnh lại đổi cỡ liên tục).
+.ml-quote__slot {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: sz(480);
+
+  @media (max-width: 991.98px) {
+    width: auto;
+  }
+}
+
 .ml-quote__portrait {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: sz(300);
-  height: sz(300);
+  width: var(--quote-portrait);
+  height: var(--quote-portrait);
   overflow: hidden;
   background: var(--ml-video-bg);
   border: 4px solid #fff;
@@ -168,17 +192,6 @@
     height: 100%;
     display: block;
     object-fit: cover;
-  }
-
-  @media (max-width: 991.98px) {
-    width: sz(220);
-    height: sz(220);
-  }
-
-  // Figma mobile (423:1141): 240 × 240.
-  @media (max-width: 575.98px) {
-    width: sz(240);
-    height: sz(240);
   }
 }
 

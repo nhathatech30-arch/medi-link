@@ -192,7 +192,7 @@ export const BLOCKS = [
     fields: {
       quote: f.textarea('Câu trích dẫn', { max: 600 }),
       author: f.text('Người nói'),
-      portrait: photo('Ảnh chân dung', '600 × 600 (vuông, hiển thị hình tròn)'),
+      portrait: photo('Ảnh chân dung', '960 × 960 (vuông, hiển thị hình tròn; tự to nhỏ theo độ dài câu trích dẫn)'),
       portraitPlaceholder: f.text('Chữ hiện khi chưa có ảnh', { max: 40 }),
     },
   },

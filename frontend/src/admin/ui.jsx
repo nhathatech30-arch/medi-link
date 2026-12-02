@@ -47,6 +47,9 @@ export function LoadState({ loading, error, data, reload, children }) {
   );
 }
 
+// Gợi ý dưới mọi ô nhập nhiều dòng.
+export const LINE_BREAK_HINT = 'Xuống dòng: nhấn Enter hoặc gõ dấu |. Chừa một dòng trống để tách đoạn.';
+
 export const Spinner = () => (
   <div className="text-center py-5" role="status">
     <span className="spinner-border text-primary" aria-hidden="true" />

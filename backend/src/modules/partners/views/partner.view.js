@@ -1,3 +1,4 @@
+import { toLines } from '../../../core/text.js';
 import { toMedia } from '../../media/views/media.view.js';
 
 const shared = (row) => ({
@@ -18,6 +19,7 @@ const shared = (row) => ({
 // Dạng website dùng (giống partners.model.js của frontend).
 export const toPublicPartner = (row, images) => ({
   ...shared(row),
+  description: toLines(row.description),
   logoText: row.logo_text || undefined,
   detailUrl: row.detail_url || null,
   logo: images.get(row.logo_id)?.url ?? null,

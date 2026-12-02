@@ -3,6 +3,7 @@
 //   2. định dạng JSON cho website (toPublic)
 //   3. vẽ form trên trang quản trị (gửi nguyên khai báo cho frontend)
 import { z } from 'zod';
+import { toLines } from '../../../core/text.js';
 import { isSafeLink } from '../../../core/validate.js';
 
 const field = (type, defaults) => (label, options = {}) => ({ type, label, ...defaults, ...options });
@@ -167,6 +168,7 @@ export function toPublic(fields, data, media) {
     if (value === undefined) continue; // thiếu thì frontend dùng nội dung mặc định
     if (def.type === 'rich') out[key] = richToParts(value);
     else if (def.type === 'youtube') out[key] = youtubeId(value);
+    else if (def.type === 'textarea') out[key] = typeof value === 'string' ? toLines(value) : value;
     else if (def.type === 'group') out[key] = toPublic(def.fields, value, media);
     else if (def.type === 'list') {
       out[key] = value.map((item) => ({ id: item.id, ...toPublic(def.fields, item, media) }));

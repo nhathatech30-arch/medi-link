@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { api } from '../api.js';
 import ImageField from '../media/ImageField.jsx';
-import { Alert, Check, LoadState, Modal, MoveButtons, TextInput, moveItem, useConfirm, useLoad } from '../ui.jsx';
+import { Alert, Check, LoadState, Modal, MoveButtons, TextInput, moveItem, useConfirm, useLoad, LINE_BREAK_HINT } from '../ui.jsx';
 
 const PAGE_NAMES = { home: 'Trang chủ', about: 'Về MEDI-LINK' };
 
@@ -63,6 +63,7 @@ function EventForm({ event, page, onClose, onSaved }) {
         <TextInput
           label="Mô tả ngắn"
           multiline
+          hint={LINE_BREAK_HINT}
           value={form.excerpt}
           onChange={set('excerpt')}
           error={errors.excerpt}

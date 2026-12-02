@@ -65,6 +65,13 @@ img {
   }
 }
 
+// Đoạn chữ do người quản trị nhập: Enter hoặc dấu | là xuống dòng, dòng trống tách đoạn
+// (backend đã đổi | thành xuống dòng). Dòng tự cuộn theo bề rộng như bình thường.
+main p,
+footer p {
+  white-space: pre-line;
+}
+
 .section-inner {
   max-width: 1440px;
   margin-left: auto;
