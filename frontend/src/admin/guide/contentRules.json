@@ -203,9 +203,9 @@
       [
        "Video",
        "Hiển thị",
-       "Hiện trọn khung hình, không tự phát. Video 16:9 có dải đen hai bên vì khung website rất ngang.",
+       "Khung hiện theo đúng tỉ lệ của video (ngang, dọc hay vuông), không cắt và không tự phát. Chiều cao tối đa bằng chiều cao màn hình; video dọc thì khung hẹp lại, căn giữa.",
        "Khuyến nghị",
-       "Video tỉ lệ gần 1240 × 380 sẽ lấp đầy khung trên máy tính."
+       "Video YouTube luôn có khung 16:9."
       ],
       [
        "Video",
@@ -321,11 +321,11 @@
        "3,26",
        "2400",
        "735",
-       "Cắt cho đầy khung",
-       "Điện thoại: khung khoảng 350 × 179 (trang Về: 350 × 171), cắt bớt hai bên.",
+       "Hiện trọn theo tỉ lệ ảnh (không cắt)",
+       "Cùng cách hiển thị; khung theo bề rộng màn hình.",
        "Không",
-       "1240 × 380",
-       "Chữ quan trọng đặt ở giữa ảnh."
+       "Tỉ lệ bất kỳ, nên rộng từ 1240",
+       "Ảnh ngang, dọc hay vuông đều được. Ảnh dọc hẹp lại và căn giữa vì chiều cao tối đa bằng màn hình. 1240 × 380 chỉ là khung chờ khi chưa có ảnh."
       ],
       [
        "Trang chủ / Về MEDI-LINK",
@@ -938,7 +938,7 @@
        "",
        "",
        "",
-       "Kích thước gợi ý: 1240 × 380. Hiện khi chưa có video; có video từ máy thì làm ảnh chờ trước khi phát."
+       "Ảnh hiện trọn, đúng tỉ lệ của ảnh (không bị cắt), tối đa bằng chiều cao màn hình. Hiện khi chưa có video; có video từ máy thì làm ảnh chờ trước khi phát."
       ],
       [
        "Video",
@@ -1454,7 +1454,7 @@
        "",
        "",
        "",
-       "Kích thước gợi ý: 1240 × 380. Hiện khi chưa có video; có video từ máy thì làm ảnh chờ trước khi phát."
+       "Ảnh hiện trọn, đúng tỉ lệ của ảnh (không bị cắt), tối đa bằng chiều cao màn hình. Hiện khi chưa có video; có video từ máy thì làm ảnh chờ trước khi phát."
       ],
       [
        "Video",

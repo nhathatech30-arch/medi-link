@@ -31,7 +31,7 @@
   }
 }
 
-// Figma mobile trang Về MEDI-LINK (423:1155): khung ảnh 350 × 171.
+// Figma mobile trang Về MEDI-LINK (423:1155): khung chờ 350 × 171.
 .ml-video--spaced .ml-video__frame {
   @media (max-width: 575.98px) {
     aspect-ratio: 350 / 171;
@@ -84,7 +84,7 @@
     object-fit: cover;
   }
 
-  // Video tải lên: hiện trọn khung hình (nền đen hai bên), không cắt mất hình.
+  // Video tải lên: hiện trọn khung hình, không cắt mất hình.
   video {
     object-fit: contain;
   }
@@ -96,13 +96,27 @@
   }
 }
 
-// Có video (YouTube hoặc file tải lên): khung 16:9 khớp trình phát, không còn viền đen hai bên.
-// Bề rộng được giới hạn để cả khung nằm gọn trong màn hình, dưới header.
-.ml-video .ml-video__frame--player {
-  width: min(100%, calc((100vh - var(--ml-header-height) - #{sz(32)}) * 16 / 9));
+// Có ảnh hoặc video: khung theo đúng tỉ lệ của nó (--ratio = rộng / cao), nên không bị cắt.
+// Bề rộng được giới hạn để cả khung nằm gọn trong màn hình, dưới header (ảnh dọc thì khung hẹp lại, căn giữa).
+.ml-video .ml-video__frame--fit {
+  width: min(100%, calc((100vh - var(--ml-header-height) - #{sz(32)}) * var(--ratio)));
   min-height: 0;
   margin-inline: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--ratio);
+  background: transparent;
+
+  img,
+  video {
+    background: transparent;
+  }
+
+  video {
+    background: #000;
+  }
+
+  img {
+    object-fit: contain;
+  }
 }
 
 .ml-video__placeholder {

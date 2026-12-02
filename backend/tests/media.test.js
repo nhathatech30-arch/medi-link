@@ -109,7 +109,12 @@ describe('thư viện ảnh', () => {
     assert.equal(replaced.status, 200);
     assert.notEqual(replaced.body.media.url, media.url);
     const shown = (await browser(app).get('/api/public/pages/home')).body.blocks.hero.image;
-    assert.deepEqual(shown, { src: replaced.body.media.url, alt: 'Mô tả mới' });
+    assert.deepEqual(shown, {
+      src: replaced.body.media.url,
+      alt: 'Mô tả mới',
+      width: replaced.body.media.width,
+      height: replaced.body.media.height,
+    });
     assert.equal(await exists(media.url), false);
     assert.equal(await exists(replaced.body.media.url), true);
   });

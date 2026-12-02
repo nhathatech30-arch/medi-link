@@ -176,7 +176,9 @@ export function toPublic(fields, data, media) {
       const found = value === null ? null : media.get(value);
       if (!found) {
         if (!def.required) out[key] = null;
-      } else out[key] = def.output === 'url' ? found.url : { src: found.url, alt: found.alt };
+      } else if (def.output === 'url') out[key] = found.url;
+      // Kèm kích thước để website dựng khung đúng tỉ lệ ảnh ngay từ đầu (không nhảy trang khi ảnh tải xong).
+      else out[key] = { src: found.url, alt: found.alt, width: found.width, height: found.height };
     } else out[key] = value;
   }
   return out;

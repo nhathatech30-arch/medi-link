@@ -21,7 +21,7 @@ const mediaBlock = () => ({
   src: f.video('Video từ máy', { hint: VIDEO_HINT }),
   youtubeId: f.youtube('Hoặc link YouTube', { hint: YOUTUBE_HINT }),
   image: f.image('Ảnh', {
-    hint: 'Kích thước gợi ý: 1240 × 380. Hiện khi chưa có video; có video từ máy thì làm ảnh chờ trước khi phát.',
+    hint: 'Ảnh hiện trọn, đúng tỉ lệ của ảnh (không bị cắt), tối đa bằng chiều cao màn hình. Hiện khi chưa có video; có video từ máy thì làm ảnh chờ trước khi phát.',
   }),
   placeholder: f.text('Chữ hiện khi chưa có video / ảnh', { max: 40 }),
 });
