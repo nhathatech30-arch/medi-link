@@ -222,6 +222,14 @@ Liên hệ → tab **Yêu cầu**: lọc, tìm, ghi chú, đánh dấu đã xử
 (để trống thì gửi về email công ty). Yêu cầu luôn được lưu trước khi gửi email; thư lỗi có nhãn
 **Gửi email lỗi** và nút **Gửi lại email**.
 
+### Cỡ chữ và màu chữ
+
+Dưới mỗi ô chữ trong các khối nội dung (tiêu đề, mô tả, nút, tên, chức danh…) có nút **Cỡ chữ và màu**: bấm để chọn **cỡ** (Mặc định, Nhỏ 85%, Lớn 120%, Rất lớn 150%) và **màu** (màu của MEDI-LINK hoặc mã `#rrggbb`), rồi **Lưu** khối như thường. **Đặt lại về mặc định** để bỏ.
+
+- Không đổi database: lựa chọn lưu cùng dữ liệu khối. Mỗi ô chữ mới thêm vào `backend/src/modules/content/models/blocks.js` tự có tuỳ chọn này (`withTextStyles` trong `fields.js`); không cần sửa view.
+- Website áp bằng cách tìm phần tử đang hiện đúng đoạn chữ đó (`frontend/src/core/content/useContentStyles.js`). Hai ô có chữ giống hệt nhau dùng chung cách hiển thị; ô để trống thì không có gì để áp.
+- Cỡ chữ dùng thuộc tính `zoom` nên tự co theo màn hình như chữ khác. Không có ở menu, logo, chân trang (mục Header & Footer), ô chờ, thông báo gửi form, sự kiện và đối tác. Vùng không muốn áp style: thêm `data-no-style` vào thẻ bao ngoài.
+
 ### Chuyển ngôn ngữ Việt ⇄ Anh
 
 Nút **VI | EN** ở đầu trang (dải trên cùng khi màn dưới 1200px). Chọn **EN** thì trang được **dịch tự động ngay trên trình duyệt người xem** bằng Google Website Translator (`frontend/src/core/i18n/`):

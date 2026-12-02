@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { LINK_LIST_ID } from '../linkSuggestions.js';
 import ImageField from '../media/ImageField.jsx';
+import StyleField from './StyleField.jsx';
 import VideoField from '../media/VideoField.jsx';
 import { Check, Field, MoveButtons, Select, TextInput, moveItem, useConfirm, LINE_BREAK_HINT } from '../ui.jsx';
 
@@ -13,6 +14,7 @@ function blankValue(def) {
   if (def.type === 'number') return def.min ?? 0;
   if (def.type === 'select') return def.options[0].value;
   if (def.type === 'color') return def.required ? '#164e70' : '';
+  if (def.type === 'style') return { size: '', color: '' };
   if (def.type === 'strings' || def.type === 'list') return [];
   if (def.type === 'group') return blankItem(def.fields);
   return '';
@@ -158,6 +160,8 @@ function OneField({ def, value, onChange, errors, path, context }) {
   const common = { label: def.label, hint, error };
 
   switch (def.type) {
+    case 'style':
+      return <StyleField def={def} value={value} onChange={onChange} />;
     case 'bool':
       return <Check label={def.label} checked={Boolean(value)} onChange={onChange} />;
     case 'select':

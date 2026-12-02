@@ -29,7 +29,13 @@ export async function getPublicBlocks(page) {
   const known = rows.map((row) => ({ row, def: findBlock(row.page, row.key) })).filter((x) => x.def);
   const ids = known.flatMap(({ row, def }) => [...collectMediaIds(def.fields, row.data)]);
   const images = await media.getMany(ids);
-  return Object.fromEntries(known.map(({ row, def }) => [row.key, toPublic(def.fields, row.data, images)]));
+  return Object.fromEntries(
+    known.map(({ row, def }) => {
+      const styled = [];
+      const data = toPublic(def.fields, row.data, images, styled);
+      return [row.key, styled.length ? { ...data, $styled: styled } : data];
+    }),
+  );
 }
 
 export async function getAdminPage(page) {

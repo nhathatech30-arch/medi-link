@@ -1,6 +1,6 @@
 // Danh sách khối nội dung sửa được, theo từng trang. Tên trường trùng với model ở
 // frontend/src/modules/<module>/models để website ghép thẳng dữ liệu từ API lên nội dung mặc định.
-import { f } from '../services/fields.js';
+import { f, withTextStyles } from '../services/fields.js';
 import { PROVINCES } from '../../partners/models/provinces.js';
 import { PAGES } from './pages.js';
 
@@ -38,7 +38,7 @@ const menuLink = (label) => ({
   hidden: f.bool('Ẩn mục này'),
 });
 
-export const BLOCKS = [
+const RAW_BLOCKS = [
   // ---------------- Header & Footer (toàn website) ----------------
   {
     page: 'layout',
@@ -440,6 +440,9 @@ export const BLOCKS = [
     },
   },
 ];
+
+// Mỗi ô chữ có thêm tuỳ chọn cỡ chữ và màu chữ (xem withTextStyles).
+export const BLOCKS = withTextStyles(RAW_BLOCKS);
 
 const byId = new Map(BLOCKS.map((b) => [`${b.page}/${b.key}`, b]));
 

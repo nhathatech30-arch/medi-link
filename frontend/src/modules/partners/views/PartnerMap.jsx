@@ -119,6 +119,7 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
 
       <div
         className="ml-partner-map__canvas"
+        data-no-style="" // tên tỉnh, ghim và chú thích trên bản đồ không phải ô chữ nhập ở trang quản trị
         onPointerDown={(e) => (pointerType.current = e.pointerType)}
         onPointerOver={(e) => e.pointerType === 'mouse' && setHovered(provinceOf(e))}
         onPointerLeave={() => setHovered(null)}
@@ -227,7 +228,7 @@ export default function PartnerMap({ selection, onSelect, onClear }) {
           <li key={item.id}>
             <span className="ml-partner-map__swatch" style={{ background: item.color }} aria-hidden="true" />
             <span>
-              {item.label} · {item.text}
+              <span>{item.label}</span> · <span>{item.text}</span>
             </span>
           </li>
         ))}

@@ -423,6 +423,52 @@ html.adm-root {
   overflow-wrap: anywhere;
 }
 
+// ---------- Cỡ chữ và màu chữ của từng ô ----------
+.adm-style__panel {
+  background: #f8fafb;
+}
+
+.adm-style__swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid #adb5bd;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &.is-selected {
+    outline: 3px solid $ml-primary;
+    outline-offset: 2px;
+  }
+}
+
+.adm-style__dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  vertical-align: -0.05rem;
+  border: 1px solid #adb5bd;
+  border-radius: 50%;
+}
+
+.adm-style__hex {
+  width: 6.5rem;
+  font-family: monospace;
+}
+
+.adm-style__preview {
+  padding: 0.25rem 0.75rem;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+
+  &.is-dark {
+    background: $ml-primary-dark;
+    border-color: $ml-primary-dark;
+  }
+}
+
 // ---------- Quy định nội dung ----------
 // Bảng dài: cuộn trong khung, dòng tên cột đứng yên.
 .adm-rules {

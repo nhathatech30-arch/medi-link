@@ -20,9 +20,9 @@ export default function PillarsSection() {
           ))}
         </h2>
         <p className="ml-pillars__desc">
-          {section.description}
+          <span>{section.description}</span>
           <br />
-          {section.hint}
+          <span>{section.hint}</span>
         </p>
       </div>
 

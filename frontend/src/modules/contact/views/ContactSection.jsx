@@ -10,7 +10,7 @@ function Field({ field, value, error, onChange, onBlur }) {
     <div className={`ml-field${field.multiline ? ' ml-field--multiline' : ''}`}>
       <label htmlFor={id}>
         {field.label}
-        {field.required && ' *'}
+        {field.required && <span aria-hidden="true"> *</span>}
       </label>
       <Control
         id={id}

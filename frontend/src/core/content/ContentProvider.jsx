@@ -52,6 +52,18 @@ export function usePageData(page) {
   return useContext(ContentContext)[page];
 }
 
+// Các ô chữ có cỡ chữ / màu riêng (khối nào cũng có thể gửi kèm `$styled`), để useContentStyles áp lên trang.
+export function useStyledTexts() {
+  const pages = useContext(ContentContext);
+  return useMemo(
+    () =>
+      Object.entries(pages).flatMap(([pageId, page]) =>
+        Object.values(page.blocks ?? {}).flatMap((block) => (block.$styled ?? []).map((s) => ({ ...s, page: pageId }))),
+      ),
+    [pages],
+  );
+}
+
 // Một khối nội dung: dữ liệu từ API đè lên nội dung mặc định.
 // `fallback` phải là hằng số khai báo ngoài component.
 export function useBlock(page, key, fallback) {

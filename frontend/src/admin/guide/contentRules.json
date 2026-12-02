@@ -2865,6 +2865,30 @@
        "Enter hoặc dấu |  (ô nhiều dòng)",
        "Được",
        "Xuống dòng. Chừa một dòng trống thì tách đoạn. Ô một dòng (tiêu đề, tên…) không xuống dòng; trong tiêu đề, dấu | tách đoạn tô màu."
+      ],
+      [
+       "Chữ",
+       "Cỡ chữ: Nhỏ / Lớn / Rất lớn",
+       "Được",
+       "Nút \"Cỡ chữ và màu\" dưới mỗi ô chữ. Nhỏ 85%, Lớn 120%, Rất lớn 150% so với cỡ mặc định, tự co theo màn hình. Cỡ rất lớn làm chữ xuống nhiều dòng hơn: nên xem thử trên điện thoại."
+      ],
+      [
+       "Chữ",
+       "Màu chữ: màu có sẵn hoặc #rrggbb",
+       "Được",
+       "Chọn màu của MEDI-LINK hoặc nhập mã #rrggbb. Đoạn tô màu nhấn trong tiêu đề giữ màu nhấn riêng. Màu quá nhạt trên nền sáng thì khó đọc."
+      ],
+      [
+       "Chữ",
+       "Hai ô có đúng cùng một đoạn chữ",
+       "Dùng chung",
+       "Cùng một trang thì hai ô có chữ giống hệt nhau dùng chung cách hiển thị theo thứ tự trên trang. Đổi một chữ khác đi là tách riêng."
+      ],
+      [
+       "Chữ",
+       "Menu, logo, chân trang (mục Header & Footer)",
+       "Không",
+       "Không chỉnh cỡ chữ và màu được; giữ đồng bộ toàn website. Thông tin công ty ở chân trang thì chỉnh được ở mục Liên hệ."
       ]
      ],
      "widths": [

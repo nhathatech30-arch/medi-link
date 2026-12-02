@@ -21,6 +21,8 @@ export const f = {
   video: field('video', {}),
   link: field('link', { required: true, max: 500 }),
   color: field('color', { required: true }),
+  // Cỡ chữ và màu chữ của MỘT ô chữ (đi kèm ô đó, tên `<ô>Style`; được thêm tự động bởi withTextStyles).
+  style: field('style', { required: false }),
   number: field('number', { min: 0, max: 100000 }),
   select: (label, options, extra = {}) => ({ type: 'select', label, options, ...extra }),
   strings: field('strings', { max: 200, maxItems: 20 }),
@@ -69,6 +71,44 @@ export function richToParts(value) {
     .filter((part) => part.text !== '');
 }
 
+// ---------- Cỡ chữ và màu chữ cho từng ô chữ ----------
+
+// Mức cỡ chữ so với cỡ mặc định của website (frontend áp dụng bằng `zoom`, tự co theo màn hình).
+export const TEXT_SCALES = { sm: 0.85, lg: 1.2, xl: 1.5 };
+
+const STYLEABLE = new Set(['text', 'textarea', 'rich']);
+// Ô chữ chỉ hiện ở một trạng thái nhất định (ô chờ, báo gửi form…) hoặc chỉ cho trình đọc màn hình: không chỉnh được.
+const NOT_STYLEABLE = new Set([
+  'placeholder',
+  'portraitPlaceholder',
+  'fullName',
+  'sendingLabel',
+  'successMessage',
+  'errorMessage',
+  'errorSummary',
+  'success',
+]);
+
+// Thêm `<ô>Style` ngay sau mỗi ô chữ (tiêu đề, mô tả, nút…), kể cả ô trong nhóm và trong danh sách.
+// Khối của trang 'layout' (menu, chân trang, logo) không được thêm.
+function addTextStyles(fields) {
+  const out = {};
+  for (const [key, def] of Object.entries(fields)) {
+    if (NOT_STYLEABLE.has(key)) {
+      out[key] = def;
+    } else if (def.type === 'group' || def.type === 'list') {
+      out[key] = { ...def, fields: addTextStyles(def.fields) };
+    } else {
+      out[key] = def;
+      if (STYLEABLE.has(def.type) && def.style !== false) out[`${key}Style`] = f.style(`Cỡ chữ và màu — ${def.label}`);
+    }
+  }
+  return out;
+}
+
+export const withTextStyles = (blocks) =>
+  blocks.map((block) => (block.page === 'layout' ? block : { ...block, fields: addTextStyles(block.fields) }));
+
 // ---------- Kiểm dữ liệu ----------
 
 const wrongType = { error: 'Giá trị không hợp lệ.' };
@@ -100,6 +140,19 @@ function fieldSchema(def) {
         .regex(/^(#[0-9a-fA-F]{6})?$/, 'Màu dạng #rrggbb.');
       return def.required ? base.min(1, 'Chọn một màu.') : base;
     }
+    case 'style':
+      // size: '' (mặc định) | sm | lg | xl; color: '' (mặc định) | #rrggbb. Dữ liệu cũ chưa có thì coi như mặc định.
+      return z
+        .object({
+          size: z.enum(['', ...Object.keys(TEXT_SCALES)], wrongType).default(''),
+          color: z
+            .string(wrongType)
+            .trim()
+            .regex(/^(#[0-9a-fA-F]{6})?$/, 'Màu dạng #rrggbb.')
+            .transform((v) => v.toLowerCase())
+            .default(''),
+        })
+        .default({ size: '', color: '' });
     case 'bool':
       return z.boolean(wrongType);
     case 'number':
@@ -161,17 +214,30 @@ export function collectMediaIds(fields, data, types = ['image', 'video'], found 
 }
 
 // Đổi dữ liệu lưu trong DB thành đúng hình dạng mà các model của frontend đang dùng.
-export function toPublic(fields, data, media) {
+// Chữ thực sự hiện trên website của một ô (để frontend tìm đúng phần tử cần áp cỡ chữ / màu).
+const plainText = (value) => (Array.isArray(value) ? value.map((part) => part.text).join('') : String(value));
+
+// `styled`: nơi gom các ô có cỡ chữ / màu riêng — [{ text, size?, color? }] — gửi kèm khối dưới tên `$styled`.
+export function toPublic(fields, data, media, styled) {
   const out = {};
   for (const [key, def] of Object.entries(fields)) {
     const value = data?.[key];
     if (value === undefined) continue; // thiếu thì frontend dùng nội dung mặc định
-    if (def.type === 'rich') out[key] = richToParts(value);
+    if (def.type === 'style') {
+      // Không đưa vào dữ liệu hiển thị; chỉ ghi nhận cho ô chữ đứng ngay trước.
+      const target = key.slice(0, -'Style'.length);
+      const size = value?.size in TEXT_SCALES ? value.size : undefined;
+      const color = value?.color || undefined;
+      const text = out[target] === undefined ? '' : plainText(out[target]);
+      if (styled && text.trim() && (size || color)) {
+        styled.push({ text, ...(size ? { size } : {}), ...(color ? { color } : {}) });
+      }
+    } else if (def.type === 'rich') out[key] = richToParts(value);
     else if (def.type === 'youtube') out[key] = youtubeId(value);
     else if (def.type === 'textarea') out[key] = typeof value === 'string' ? toLines(value) : value;
-    else if (def.type === 'group') out[key] = toPublic(def.fields, value, media);
+    else if (def.type === 'group') out[key] = toPublic(def.fields, value, media, styled);
     else if (def.type === 'list') {
-      out[key] = value.map((item) => ({ id: item.id, ...toPublic(def.fields, item, media) }));
+      out[key] = value.map((item) => ({ id: item.id, ...toPublic(def.fields, item, media, styled) }));
     } else if (def.type === 'video') {
       out[key] = media.get(value)?.url ?? null;
     } else if (def.type === 'image') {
