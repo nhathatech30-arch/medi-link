@@ -54,6 +54,30 @@
   }
 }
 
+// Nút "Xem thêm" nằm bên phải, dưới lưới. Dùng `.btn-ml`, chỉ giảm đệm dọc cho gọn.
+.ml-events__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: sz(32);
+
+  @media (max-width: 575.98px) {
+    margin-top: sz(16);
+  }
+}
+
+.ml-events__all {
+  --bs-btn-padding-y: #{sz(11)};
+
+  // Mobile/tablet: vùng bấm cao 44px.
+  @media (max-width: 991.98px) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    min-height: sz(44);
+  }
+}
+
 // Thẻ: nền trắng, padding 20, bo 28, ảnh 200 × 180 + nội dung cách 24.
 // Figma mobile (423:455): vẫn ảnh trái – chữ phải; đệm 14, cách 14, ảnh 132 × 131.
 .ml-event {

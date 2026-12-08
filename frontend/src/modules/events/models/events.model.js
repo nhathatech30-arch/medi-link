@@ -5,6 +5,7 @@
 export const eventsSection = {
   title: 'Các sự kiện về MEDI-LINK',
   readMore: 'Đọc tiếp',
+  showMore: 'Xem thêm',
   imagePlaceholder: 'HÌNH ẢNH',
 };
 

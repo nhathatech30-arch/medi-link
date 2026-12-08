@@ -50,7 +50,7 @@ export const footerNav = {
     { label: 'Academy', href: '/academy', hidden: true }, // tạm ẩn, trang /academy vẫn giữ
     { label: 'Community', href: ONCOHUB_URL },
     { label: 'Đối tác', href: '/doi-tac' },
-    { label: 'Tin tức và Tài liệu', href: '#' },
+    { label: 'Tin tức', href: '/tin-tuc' },
     { label: 'Liên hệ', href: CONTACT_PATH },
   ],
 };

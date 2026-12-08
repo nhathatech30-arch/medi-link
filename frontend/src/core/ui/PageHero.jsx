@@ -4,11 +4,26 @@ import SmartLink from './SmartLink.jsx';
 import './pageHero.scss';
 
 // `className` (không bắt buộc): class riêng của từng trang để chỉnh nhỏ, ví dụ cỡ tiêu đề trên điện thoại.
-export default function PageHero({ title, description, cta, background, className }) {
+// `breadcrumb` (không bắt buộc): [{ label, href }], mục cuối không có `href` là trang đang xem.
+export default function PageHero({ title, description, cta, background, className, breadcrumb }) {
   return (
     <section id="top" className={`ml-page-hero section-x${className ? ` ${className}` : ''}`}>
       <img className="ml-page-hero__bg" src={background} alt="" aria-hidden="true" />
       <div className="ml-page-hero__inner section-inner">
+        {breadcrumb && (
+          <nav className="ml-page-hero__breadcrumb" aria-label="Breadcrumb">
+            {breadcrumb.map((item, i) => (
+              <span key={item.label}>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {item.href ? (
+                  <SmartLink href={item.href}>{item.label}</SmartLink>
+                ) : (
+                  <span aria-current="page">{item.label}</span>
+                )}
+              </span>
+            ))}
+          </nav>
+        )}
         <h1 className="ml-page-hero__title">
           {title.map((part, i) => (
             <span key={i} className={part.accent ? 'text-accent' : undefined}>

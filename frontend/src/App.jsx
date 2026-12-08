@@ -8,6 +8,7 @@ import CenterPage from './pages/CenterPage.jsx';
 import AcademyPage from './pages/AcademyPage.jsx';
 import PartnersPage from './pages/PartnersPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
+import NewsPage from './pages/NewsPage.jsx';
 
 // Trang quản trị nạp riêng, khách xem website không phải tải.
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="/academy" element={<AcademyPage />} />
         <Route path="/doi-tac" element={<PartnersPage />} />
         <Route path="/lien-he" element={<ContactPage />} />
+        <Route path="/tin-tuc" element={<NewsPage />} />
       </Route>
     </Routes>
   );

@@ -13,7 +13,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <FeaturedVideoSection />
-      <EventsSection />
+      <EventsSection limit={4} moreHref="/tin-tuc" />
       <WhoWeAreSection />
       <PillarsSection />
       <HubSpokeSection />
