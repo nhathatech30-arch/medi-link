@@ -3,7 +3,6 @@
 import { useRef } from 'react';
 import SmartLink from '@core/ui/SmartLink.jsx';
 import { useNews } from '../controllers/useNews.js';
-import { newsSection, newsTabs, newsExplore, newsContact } from '../models/news.model.js';
 import './news.scss';
 
 function Media({ image, placeholder, className }) {
@@ -31,7 +30,8 @@ function Title({ as: Tag, item, className }) {
 }
 
 export default function NewsSection() {
-  const { featured, imagePlaceholder, articles, tabId, selectTab, page, pageCount, setPage } = useNews();
+  const { featured, imagePlaceholder, section, tabs, explore, contact, articles, tabId, selectTab, page, pageCount, setPage } =
+    useNews();
   const listRef = useRef(null);
 
   const goTo = (next) => {
@@ -46,16 +46,16 @@ export default function NewsSection() {
           {featured && (
             <article className="ml-news-featured">
               <Media image={featured.image} placeholder={imagePlaceholder} className="ml-news-featured__media" />
-              <p className="ml-news-featured__label">{newsSection.featuredLabel}</p>
+              <p className="ml-news-featured__label">{section.featuredLabel}</p>
               <Title as="h2" item={featured} className="ml-news-featured__title" />
               <p className="ml-news-featured__excerpt">{featured.excerpt}</p>
             </article>
           )}
 
           <div className="ml-news__bar" ref={listRef}>
-            <h2 className="ml-news__heading">{newsSection.listTitle}</h2>
-            <div className="ml-news__tabs" role="group" aria-label={newsSection.listTitle}>
-              {newsTabs.map((tab) => (
+            <h2 className="ml-news__heading">{section.listTitle}</h2>
+            <div className="ml-news__tabs" role="group" aria-label={section.listTitle}>
+              {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
@@ -70,7 +70,7 @@ export default function NewsSection() {
           </div>
 
           {articles.length === 0 ? (
-            <p className="ml-news__empty">{newsSection.empty}</p>
+            <p className="ml-news__empty">{section.empty}</p>
           ) : (
             <div className="ml-news__list">
               {articles.map((item) => (
@@ -87,7 +87,7 @@ export default function NewsSection() {
           )}
 
           {pageCount > 1 && (
-            <nav className="ml-news__pages" aria-label={newsSection.pagination}>
+            <nav className="ml-news__pages" aria-label={section.pagination}>
               {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
                 <button
                   key={n}
@@ -102,7 +102,7 @@ export default function NewsSection() {
               <button
                 type="button"
                 className="ml-news__page"
-                aria-label={newsSection.nextPage}
+                aria-label={section.nextPage}
                 disabled={page === pageCount}
                 onClick={() => goTo(page + 1)}
               >
@@ -114,9 +114,9 @@ export default function NewsSection() {
 
         <aside className="ml-news__aside">
           <div className="ml-news-explore">
-            <h2 className="ml-news-explore__title">{newsExplore.title}</h2>
-            {newsExplore.links.map((link) => (
-              <SmartLink className="ml-news-explore__item" href={link.href} key={link.href}>
+            <h2 className="ml-news-explore__title">{explore.title}</h2>
+            {explore.links.map((link) => (
+              <SmartLink className="ml-news-explore__item" href={link.href} key={link.id}>
                 <span className="ml-news-explore__name">
                   {link.title}
                   <span aria-hidden="true">→</span>
@@ -127,10 +127,10 @@ export default function NewsSection() {
           </div>
 
           <div className="ml-news-contact">
-            <p className="ml-news-contact__label">{newsContact.label}</p>
-            <h2 className="ml-news-contact__title">{newsContact.title}</h2>
-            <SmartLink className="ml-news-contact__cta" href={newsContact.cta.href}>
-              {newsContact.cta.label}
+            <p className="ml-news-contact__label">{contact.label}</p>
+            <h2 className="ml-news-contact__title">{contact.title}</h2>
+            <SmartLink className="ml-news-contact__cta" href={contact.cta.href}>
+              {contact.cta.label}
               <span aria-hidden="true">→</span>
             </SmartLink>
           </div>

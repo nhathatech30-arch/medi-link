@@ -3,6 +3,7 @@ import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import RequestsTab from '../contact/RequestsTab.jsx';
 import ContentTab from '../content/ContentTab.jsx';
 import MediaTab from '../media/MediaTab.jsx';
+import ArticlesTab from '../news/ArticlesTab.jsx';
 import PartnersTab from '../partners/PartnersTab.jsx';
 import { SITE_PAGES } from '../sitePages.js';
 import { useConfirm, useDirtyRegistry } from '../ui.jsx';
@@ -15,6 +16,7 @@ const TABS = {
   header: ['Header', HeaderTab],
   footer: ['Footer', FooterTab],
   content: ['Nội dung', ContentTab],
+  articles: ['Bài viết', ArticlesTab],
   media: ['Hình ảnh', MediaTab],
   partners: ['Đối tác', PartnersTab],
   requests: ['Yêu cầu', RequestsTab],

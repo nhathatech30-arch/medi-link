@@ -17,7 +17,7 @@ const server = await createServer({
 
 try {
   const load = (path) => server.ssrLoadModule(path);
-  const [site, about, aboutPage, media, pillars, contact, contactPage, experts, network, center, partners, events] =
+  const [site, about, aboutPage, media, pillars, contact, contactPage, experts, network, center, partners, events, news] =
     await Promise.all(
       [
         '/src/core/config/site.js',
@@ -32,6 +32,7 @@ try {
         '/src/modules/center/models/center.model.js',
         '/src/modules/partners/models/partners.model.js',
         '/src/modules/events/models/events.model.js',
+        '/src/modules/news/models/news.model.js',
       ].map(load),
     );
 
@@ -250,6 +251,28 @@ try {
         email: site.contactInfo.email.label,
         address: site.contactInfo.address,
         copyright: site.copyright,
+      },
+    },
+    news: {
+      hero: {
+        breadcrumbHome: news.newsHero.breadcrumb[0].label,
+        breadcrumbCurrent: news.newsHero.breadcrumb[1].label,
+        title: rich(news.newsHero.title),
+        description: news.newsHero.description,
+      },
+      texts: pick(news.newsSection, ['featuredLabel', 'listTitle', 'empty', 'pagination', 'nextPage']),
+      tabs: {
+        allLabel: news.newsAllLabel,
+        items: news.newsTabs.map((t) => ({ id: t.id, label: t.label, field: t.field, hidden: false })),
+      },
+      explore: {
+        title: news.newsExplore.title,
+        links: news.newsExplore.links.map((l) => pick(l, ['id', 'title', 'description', 'href'])),
+      },
+      contact: {
+        label: news.newsContact.label,
+        title: news.newsContact.title,
+        cta: pick(news.newsContact.cta, ['label', 'href']),
       },
     },
   };

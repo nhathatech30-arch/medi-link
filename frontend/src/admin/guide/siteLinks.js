@@ -15,6 +15,7 @@ export const WEBSITE_LINK_GROUPS = [
       { path: '/academy', name: 'Academy', note: 'Nội dung trang này chưa sửa được ở trang quản trị.' },
       { path: '/doi-tac', name: 'Đối tác', edit: edit('partners') },
       { path: '/lien-he', name: 'Liên hệ', edit: edit('contact') },
+      { path: '/tin-tuc', name: 'Tin tức', edit: edit('news') },
     ],
   },
   {
@@ -59,6 +60,7 @@ export const ADMIN_LINK_GROUP = {
     { path: edit('center'), name: 'SMO' },
     { path: edit('partners'), name: 'Đối tác' },
     { path: edit('contact'), name: 'Liên hệ và yêu cầu của khách' },
+    { path: edit('news'), name: 'Tin tức' },
     { path: edit('layout'), name: 'Header & Footer' },
     { path: '/quan-tri/su-kien', name: 'Sự kiện' },
     { path: '/quan-tri/video', name: 'Video' },

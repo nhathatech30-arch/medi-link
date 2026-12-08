@@ -3,7 +3,7 @@
 // trong modules/*/models, nên backend tắt website vẫn hiện bình thường.
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-const PAGES = ['layout', 'home', 'about', 'center', 'partners', 'contact'];
+const PAGES = ['layout', 'home', 'about', 'center', 'partners', 'contact', 'news'];
 const TIMEOUT_MS = 3000;
 
 const ContentContext = createContext({});

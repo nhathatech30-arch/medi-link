@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Chạy trên EC2 (qua SSM, quyền root) sau khi CI giải nén bundle vào /opt/medilink/releases/<sha>.
 #   deploy.sh <API_IMAGE> <WEB_IMAGE>
-# Các bước: lấy bí mật từ SSM -> pull image -> migrate -> (seed lần đầu) -> chạy -> kiểm tra; lỗi thì quay lại bản cũ.
+# Các bước: lấy bí mật từ SSM -> pull image -> migrate -> nạp khối nội dung còn thiếu -> chạy -> kiểm tra; lỗi thì quay lại bản cũ.
 set -Eeuo pipefail
 
 API_IMAGE=${1:?API_IMAGE}
@@ -87,10 +87,9 @@ trap rollback ERR
 # --- Cơ sở dữ liệu ---
 compose images.env.next up -d --wait db
 compose images.env.next run --rm --no-deps api node src/scripts/migrate.js
-if [[ ! -f .seeded ]]; then
-  compose images.env.next run --rm --no-deps api node src/scripts/seed.js
-  touch .seeded
-fi
+# Nạp dữ liệu ban đầu mỗi lần triển khai: chỉ thêm khối nội dung còn thiếu (ví dụ trang mới như Tin tức) để trang
+# quản trị có sẵn chữ mặc định. Không ghi đè chữ đã sửa, không thêm lại sự kiện / đối tác đã xoá.
+compose images.env.next run --rm --no-deps api node src/scripts/seed.js
 
 # --- Chạy bản mới ---
 compose images.env.next up -d --wait --wait-timeout 180 --remove-orphans

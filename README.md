@@ -210,6 +210,15 @@ Menu **Sự kiện & Video → Sự kiện**, chọn tab Trang chủ hoặc Về
 trang tính riêng. Chưa có link thì website không hiện "Đọc tiếp". Trang không còn sự kiện nào đang hiện thì
 cả khu sự kiện được ẩn.
 
+### Tin tức (trang `/tin-tuc`)
+
+Menu **Trang website → Tin tức**, hai tab:
+
+- **Nội dung**: chữ của trang, mỗi khối một phần — Đầu trang (tiêu đề, mô tả, đường dẫn), Chữ của danh sách bài viết, **Tab lọc bài viết** (thêm, đổi tên, ẩn, sắp xếp tab), Khám phá MEDI-LINK và Khối liên hệ (cột bên phải). Mỗi ô chữ có thêm tuỳ chọn cỡ chữ và màu.
+- **Bài viết**: chỉ để xem. Bài viết của trang chính là các **sự kiện đang hiện ở Trang chủ hoặc Về MEDI-LINK** (Trang chủ xếp trước, bài ở cả hai trang chỉ hiện một lần, bài đã ẩn thì không hiện). Bài đầu tiên là **Tin nổi bật**. Thêm, sửa, ẩn, đổi thứ tự bài ở mục **Sự kiện**.
+
+Bài thuộc một tab khi "lĩnh vực" trong nhãn sự kiện (phần sau năm: nhãn "2026 · Câu chuyện" có lĩnh vực "Câu chuyện") trùng với "Lĩnh vực" của tab. Bài không trùng tab nào chỉ hiện ở tab hiện tất cả; tab "Bài viết" báo những bài đó. Nút **Xem thêm** ở khu Sự kiện của Trang chủ và Về MEDI-LINK dẫn tới `/tin-tuc`; link ở chân trang / menu thì sửa ở **Header & Footer**.
+
 ### Đối tác và bản đồ
 
 Đối tác → tab **Đối tác**: thêm, sửa, ẩn, sắp xếp (không xoá, chỉ ẩn). Chọn tỉnh trong 34 tỉnh, thành; tỉnh
@@ -317,7 +326,7 @@ Xem mục "Triển khai" trong [`backend/README.md`](backend/README.md). Nhớ x
 Workflow `.github/workflows/deploy.yml`:
 
 - Pull request: chạy test backend và build frontend.
-- Merge vào `main`: build image, đẩy lên registry và triển khai lên máy chủ (`deploy/deploy.sh`). Triển khai lỗi thì
+- Merge vào `main`: build image, đẩy lên registry và triển khai lên máy chủ (`deploy/deploy.sh`). Mỗi lần triển khai chạy `npm run seed`: chỉ thêm khối nội dung còn thiếu (ví dụ trang mới như Tin tức), không ghi đè chữ đã sửa và không thêm lại sự kiện, đối tác đã xoá. Triển khai lỗi thì
   tự quay lại bản trước.
 
 Cần khai báo trong *Settings → Secrets and variables → Actions*: `AWS_ROLE_ARN`, `ARTIFACT_BUCKET`.

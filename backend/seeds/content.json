@@ -112,9 +112,9 @@
           "hidden": false
         },
         {
-          "id": "tin-tuc-va-tai-lieu",
-          "label": "Tin tức và Tài liệu",
-          "href": "#",
+          "id": "tin-tuc",
+          "label": "Tin tức",
+          "href": "/tin-tuc",
           "hidden": false
         },
         {
@@ -751,6 +751,93 @@
       "email": "Info@medilinkvn.com",
       "address": "Số 08 Trần Nam Trung, Phường Hòa Xuân, Thành phố Đà Nẵng, Việt Nam",
       "copyright": "© 2026 MEDI-LINK – Công ty TNHH Đầu tư Y tế Medi - Link. Nội dung trên website mang tính thông tin, không thay thế tư vấn y khoa."
+    }
+  },
+  {
+    "page": "news",
+    "key": "hero",
+    "data": {
+      "breadcrumbHome": "Trang chủ",
+      "breadcrumbCurrent": "Tin tức",
+      "title": "**Tin tức**, bài báo về hoạt động của MEDI - LINK",
+      "description": "Cập nhật các bài viết, thông cáo và bài báo nhắc đến MEDI - LINK."
+    }
+  },
+  {
+    "page": "news",
+    "key": "texts",
+    "data": {
+      "featuredLabel": "TIN NỔI BẬT",
+      "listTitle": "Bài viết",
+      "empty": "Chưa có bài viết trong mục này.",
+      "pagination": "Phân trang",
+      "nextPage": "Trang sau"
+    }
+  },
+  {
+    "page": "news",
+    "key": "tabs",
+    "data": {
+      "allLabel": "Tất cả",
+      "items": [
+        {
+          "id": "cau-chuyen",
+          "label": "Câu chuyện",
+          "field": "Câu chuyện",
+          "hidden": false
+        },
+        {
+          "id": "su-kien",
+          "label": "Sự kiện",
+          "field": "Sự kiện",
+          "hidden": false
+        },
+        {
+          "id": "nghien-cuu",
+          "label": "Nghiên cứu đổi mới",
+          "field": "Nghiên cứu đổi mới",
+          "hidden": false
+        }
+      ]
+    }
+  },
+  {
+    "page": "news",
+    "key": "explore",
+    "data": {
+      "title": "Khám phá MEDI-LINK",
+      "links": [
+        {
+          "id": "tim-hieu",
+          "title": "Tìm hiểu về MEDI-LINK",
+          "description": "Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư.",
+          "href": "/ve-medi-link"
+        },
+        {
+          "id": "smo",
+          "title": "Các dịch vụ SMO",
+          "description": "12 dịch vụ hỗ trợ triển khai nghiên cứu tại site.",
+          "href": "/center#dich-vu"
+        },
+        {
+          "id": "doi-tac",
+          "title": "Mạng lưới đối tác",
+          "description": "Bản đồ và danh sách bệnh viện, đơn vị cùng triển khai nghiên cứu.",
+          "href": "/doi-tac"
+        }
+      ]
+    }
+  },
+  {
+    "page": "news",
+    "key": "contact",
+    "data": {
+      "label": "LIÊN HỆ CHÚNG TÔI",
+      "title": "Cần tư vấn nghiên cứu lâm sàng?",
+      "cta": {
+        "label": "Liên hệ hợp tác",
+        "href": "/lien-he"
+      }
     }
   }
 ]

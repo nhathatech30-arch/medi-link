@@ -20,7 +20,7 @@ export default function AboutPage() {
       <FeaturedVideoSection source="about" spaced />
       <ExpertsSection />
       <HubSpokeSection />
-      <EventsSection page="about" compact />
+      <EventsSection page="about" compact limit={4} moreHref="/tin-tuc" />
     </>
   );
 }

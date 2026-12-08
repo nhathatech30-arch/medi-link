@@ -19,9 +19,9 @@ export const newsSection = {
 
 export const NEWS_PER_PAGE = 6;
 
-// `field`: phần "lĩnh vực" trong nhãn "Năm · Lĩnh vực" của sự kiện; không có `field` là hiện tất cả.
+// Tab hiện tất cả bài; các tab dưới đây lọc theo `field` = phần "lĩnh vực" trong nhãn "Năm · Lĩnh vực" của sự kiện.
+export const newsAllLabel = 'Tất cả';
 export const newsTabs = [
-  { id: 'tat-ca', label: 'Tất cả' },
   { id: 'cau-chuyen', label: 'Câu chuyện', field: 'Câu chuyện' },
   { id: 'su-kien', label: 'Sự kiện', field: 'Sự kiện' },
   { id: 'nghien-cuu', label: 'Nghiên cứu đổi mới', field: 'Nghiên cứu đổi mới' },
@@ -31,14 +31,22 @@ export const newsExplore = {
   title: 'Khám phá MEDI-LINK',
   links: [
     {
+      id: 'tim-hieu',
       title: 'Tìm hiểu về MEDI-LINK',
       description: 'Tổ chức hỗ trợ nghiên cứu lâm sàng độc lập về ung thư.',
       href: '/ve-medi-link',
     },
     {
+      id: 'smo',
       title: 'Các dịch vụ SMO',
       description: '12 dịch vụ hỗ trợ triển khai nghiên cứu tại site.',
       href: '/center#dich-vu',
+    },
+    {
+      id: 'doi-tac',
+      title: 'Mạng lưới đối tác',
+      description: 'Bản đồ và danh sách bệnh viện, đơn vị cùng triển khai nghiên cứu.',
+      href: '/doi-tac',
     },
   ],
 };

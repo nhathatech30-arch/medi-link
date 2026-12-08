@@ -2,11 +2,11 @@ import { rm } from 'node:fs/promises';
 import { z } from 'zod';
 import { badRequest } from '../../../core/errors.js';
 import { idParam, optionalText, parse } from '../../../core/validate.js';
-import { PAGE_IDS } from '../../content/models/pages.js';
+import { MEDIA_PAGES } from '../../content/models/pages.js';
 import * as service from '../services/media.service.js';
 import { toMedia } from '../views/media.view.js';
 
-const page = z.enum(PAGE_IDS, { error: 'Trang không hợp lệ.' });
+const page = z.enum(MEDIA_PAGES, { error: 'Trang không hợp lệ.' });
 const alt = optionalText(300);
 
 function fileOf(req) {

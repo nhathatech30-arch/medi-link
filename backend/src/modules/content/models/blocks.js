@@ -439,6 +439,77 @@ const RAW_BLOCKS = [
       copyright: f.textarea('Dòng bản quyền ở chân trang', { max: 400 }),
     },
   },
+
+  // ---------------- Tin tức (/tin-tuc) ----------------
+  {
+    page: 'news',
+    key: 'hero',
+    label: 'Đầu trang',
+    fields: {
+      breadcrumbHome: f.text('Đường dẫn: chữ "Trang chủ"', { max: 40 }),
+      breadcrumbCurrent: f.text('Đường dẫn: tên trang này', { max: 40 }),
+      title: richTitle(),
+      description: f.textarea('Mô tả'),
+    },
+  },
+  {
+    page: 'news',
+    key: 'texts',
+    label: 'Chữ của danh sách bài viết',
+    note: 'Bài viết là các sự kiện đặt ở Trang chủ hoặc Về MEDI-LINK (tạo ở mục Sự kiện). Bài đầu tiên là Tin nổi bật.',
+    fields: {
+      featuredLabel: f.text('Nhãn tin nổi bật', { max: 40 }),
+      listTitle: f.text('Tiêu đề danh sách', { max: 60 }),
+      empty: f.text('Chữ khi mục chưa có bài', { max: 200 }),
+      pagination: f.text('Tên vùng phân trang (cho trình đọc màn hình)', { max: 60, style: false }),
+      nextPage: f.text('Nút trang sau (cho trình đọc màn hình)', { max: 60, style: false }),
+    },
+  },
+  {
+    page: 'news',
+    key: 'tabs',
+    label: 'Tab lọc bài viết',
+    note: 'Bài thuộc một tab khi "lĩnh vực" trong nhãn của sự kiện (phần sau năm, ví dụ "2026 · Câu chuyện" thì là "Câu chuyện") trùng với "Lĩnh vực" của tab. Bài không trùng tab nào chỉ hiện ở tab hiện tất cả.',
+    fields: {
+      allLabel: f.text('Tên tab hiện tất cả', { max: 30 }),
+      items: f.list(
+        'Tab',
+        {
+          label: f.text('Tên tab', { max: 40 }),
+          field: f.text('Lĩnh vực của sự kiện', { max: 60, style: false }),
+          hidden: f.bool('Ẩn tab này'),
+        },
+        { titleKey: 'label', maxItems: 8 },
+      ),
+    },
+  },
+  {
+    page: 'news',
+    key: 'explore',
+    label: 'Khám phá MEDI-LINK (cột bên phải)',
+    fields: {
+      title: f.text('Tiêu đề', { max: 60 }),
+      links: f.list(
+        'Liên kết',
+        {
+          title: f.text('Tên', { max: 60 }),
+          description: f.textarea('Mô tả', { max: 200 }),
+          href: f.link('Liên kết', { hint: LINK_HINT }),
+        },
+        { titleKey: 'title', maxItems: 6 },
+      ),
+    },
+  },
+  {
+    page: 'news',
+    key: 'contact',
+    label: 'Khối liên hệ (cột bên phải)',
+    fields: {
+      label: f.text('Nhãn nhỏ', { max: 40 }),
+      title: f.text('Tiêu đề', { max: 100 }),
+      cta: cta(),
+    },
+  },
 ];
 
 // Mỗi ô chữ có thêm tuỳ chọn cỡ chữ và màu chữ (xem withTextStyles).
